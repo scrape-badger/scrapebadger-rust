@@ -45,7 +45,7 @@ pub enum AccountWebhookDeliveriesError {
 }
 
 
-/// Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+/// Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
 pub async fn account_get_account_info(configuration: &configuration::Configuration, ) -> Result<models::AccountInfo, Error<AccountGetAccountInfoError>> {
     let local_var_configuration = configuration;
 

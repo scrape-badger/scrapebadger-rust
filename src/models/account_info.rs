@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// AccountInfo : Account information response.
+/// AccountInfo : Account information response: credit balances and max concurrency.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AccountInfo {
     #[serde(rename = "credits_balance")]
@@ -20,10 +20,10 @@ pub struct AccountInfo {
     pub subscription_credits_balance: i32,
     #[serde(rename = "total_credits_balance")]
     pub total_credits_balance: i32,
-    #[serde(rename = "tier", deserialize_with = "Option::deserialize")]
-    pub tier: Option<String>,
-    #[serde(rename = "rate_limit_per_minute", deserialize_with = "Option::deserialize")]
-    pub rate_limit_per_minute: Option<i32>,
+    #[serde(rename = "max_concurrency")]
+    pub max_concurrency: i32,
+    #[serde(rename = "concurrent_requests")]
+    pub concurrent_requests: i32,
     #[serde(rename = "subscription", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub subscription: Option<Option<Box<models::SubscriptionInfo>>>,
     #[serde(rename = "agent_trial", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -31,14 +31,14 @@ pub struct AccountInfo {
 }
 
 impl AccountInfo {
-    /// Account information response.
-    pub fn new(credits_balance: i32, subscription_credits_balance: i32, total_credits_balance: i32, tier: Option<String>, rate_limit_per_minute: Option<i32>) -> AccountInfo {
+    /// Account information response: credit balances and max concurrency.
+    pub fn new(credits_balance: i32, subscription_credits_balance: i32, total_credits_balance: i32, max_concurrency: i32, concurrent_requests: i32) -> AccountInfo {
         AccountInfo {
             credits_balance,
             subscription_credits_balance,
             total_credits_balance,
-            tier,
-            rate_limit_per_minute,
+            max_concurrency,
+            concurrent_requests,
             subscription: None,
             agent_trial: None,
         }

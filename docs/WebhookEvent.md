@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **request_id** | Option<**String**> |  | 
 **batch_id** | Option<**String**> |  | 
 **status** | **i32** | The call's own HTTP status. | 
-**headers** | **std::collections::HashMap<String, String>** | The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier). | 
+**headers** | **std::collections::HashMap<String, String>** | The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms). | 
 **result_url** | Option<**String**> |  | 
 **result_expires_at** | **i32** | Unix time. | 
 **body_size** | Option<**i32**> |  | 

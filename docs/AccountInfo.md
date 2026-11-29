@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **credits_balance** | **i32** |  | 
 **subscription_credits_balance** | **i32** |  | 
 **total_credits_balance** | **i32** |  | 
-**tier** | Option<**String**> |  | 
-**rate_limit_per_minute** | Option<**i32**> |  | 
+**max_concurrency** | **i32** |  | 
+**concurrent_requests** | **i32** |  | 
 **subscription** | Option<[**models::SubscriptionInfo**](SubscriptionInfo.md)> |  | [optional]
 **agent_trial** | Option<[**models::AgentTrialInfo**](AgentTrialInfo.md)> |  | [optional]
 
