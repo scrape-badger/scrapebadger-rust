@@ -256,7 +256,7 @@ pub async fn baidu_baidu_scraper_health_check_head(configuration: &configuration
     }
 }
 
-/// Baidu web SERP — organic results with real target URLs, related searches, total count.
+/// Baidu web SERP — organic results with real target URLs, Baidu's own cards (Baike, its AI answer, images, goods ...) in `cards`, related searches, total count.
 pub async fn baidu_baidu_web_search(configuration: &configuration::Configuration, query: &str, page: Option<i32>, num: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BaiduBaiduWebSearchError>> {
     let local_var_configuration = configuration;
 

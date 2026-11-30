@@ -148,7 +148,7 @@ This endpoint does not need any parameter.
 > serde_json::Value baidu_baidu_web_search(query, page, num, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Baidu web search
 
-Baidu web SERP — organic results with real target URLs, related searches, total count.
+Baidu web SERP — organic results with real target URLs, Baidu's own cards (Baike, its AI answer, images, goods ...) in `cards`, related searches, total count.
 
 ### Parameters
 
