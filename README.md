@@ -583,6 +583,7 @@ Class | Method | HTTP request | Description
 *TwitterApi* | [**twitter_search_communities**](docs/TwitterApi.md#twitter_search_communities) | **GET** /v1/twitter/communities/search | Search communities
 *TwitterApi* | [**twitter_search_list_tweets**](docs/TwitterApi.md#twitter_search_list_tweets) | **GET** /v1/twitter/lists/{list_id}/search_tweets | Search list tweets
 *TwitterApi* | [**twitter_search_places**](docs/TwitterApi.md#twitter_search_places) | **GET** /v1/twitter/geo/search | Search places
+*TwitterApi* | [**twitter_search_tweets_across_communities**](docs/TwitterApi.md#twitter_search_tweets_across_communities) | **GET** /v1/twitter/communities/search_tweets | Search tweets across communities
 *TwitterApi* | [**twitter_search_users**](docs/TwitterApi.md#twitter_search_users) | **GET** /v1/twitter/users/search_users | Search users
 *TwitterApi* | [**twitter_test_webhook_delivery**](docs/TwitterApi.md#twitter_test_webhook_delivery) | **POST** /v1/twitter/stream/webhooks/test | Test webhook delivery
 *TwitterApi* | [**twitter_twitter_scraper_health_check**](docs/TwitterApi.md#twitter_twitter_scraper_health_check) | **GET** /v1/twitter/health | Twitter scraper health check
