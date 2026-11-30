@@ -421,7 +421,7 @@ pub async fn booking_search_destinations(configuration: &configuration::Configur
     }
 }
 
-/// Search Booking.com properties by destination, with dates, occupancy, sorting and filters. Returns prices, review scores, coordinates, room configuration and photos. Paginate with `offset`.
+/// Search Booking.com properties by destination, with dates, occupancy, sorting and filters. Returns prices, review scores, coordinates, room configuration and photos. Paginate with `offset`, up to 1000: split a search with more results into narrower ones (property type, star class, a smaller destination) and merge on `property_id`.
 pub async fn booking_search_properties(configuration: &configuration::Configuration, location: Option<&str>, dest_id: Option<i32>, dest_type: Option<&str>, checkin: Option<&str>, checkout: Option<&str>, adults: Option<i32>, children: Option<&str>, rooms: Option<i32>, offset: Option<i32>, limit: Option<i32>, sort: Option<&str>, filters: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BookingSearchPropertiesError>> {
     let local_var_configuration = configuration;
 

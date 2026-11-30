@@ -242,7 +242,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value booking_search_properties(location, dest_id, dest_type, checkin, checkout, adults, children, rooms, offset, limit, sort, filters, currency, language, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Search properties
 
-Search Booking.com properties by destination, with dates, occupancy, sorting and filters. Returns prices, review scores, coordinates, room configuration and photos. Paginate with `offset`.
+Search Booking.com properties by destination, with dates, occupancy, sorting and filters. Returns prices, review scores, coordinates, room configuration and photos. Paginate with `offset`, up to 1000: split a search with more results into narrower ones (property type, star class, a smaller destination) and merge on `property_id`.
 
 ### Parameters
 
@@ -257,10 +257,10 @@ Name | Type | Description  | Required | Notes
 **adults** | Option<**i32**> |  |  |[default to 2]
 **children** | Option<**String**> | Comma-separated children ages, e.g. '4,9' |  |
 **rooms** | Option<**i32**> |  |  |[default to 1]
-**offset** | Option<**i32**> | Result offset for pagination |  |[default to 0]
+**offset** | Option<**i32**> | Result offset for pagination, 0 to 1000. Booking serves a search's first 1,000 results plus one page; a larger offset is a 400 |  |[default to 0]
 **limit** | Option<**i32**> |  |  |[default to 25]
 **sort** | Option<**String**> | popularity | price | class_descending | class_ascending | distance_from_search | bayesian_review_score | review_score_and_price | upsort_bh |  |
-**filters** | Option<**String**> | Semicolon-separated Booking filter ids, e.g. 'class=4' |  |
+**filters** | Option<**String**> | Semicolon-separated Booking filter ids, e.g. 'class=4;mealplan=1'. A filter Booking does not apply is a 400, never an unfiltered result. class takes 1 to 5: Booking has no unrated filter (unrated properties have a null star_rating) |  |
 **currency** | Option<**String**> | ISO currency, e.g. EUR, USD, GBP |  |
 **language** | Option<**String**> | Locale, e.g. en-us, fr, de, es |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
