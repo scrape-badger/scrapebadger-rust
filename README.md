@@ -421,6 +421,35 @@ Class | Method | HTTP request | Description
 *MetaAiApi* | [**meta_ai_list_meta_ai_assistant_modes**](docs/MetaAiApi.md#meta_ai_list_meta_ai_assistant_modes) | **GET** /v1/meta-ai/models | List Meta AI assistant modes
 *MetaAiApi* | [**meta_ai_meta_ai_scraper_health_check**](docs/MetaAiApi.md#meta_ai_meta_ai_scraper_health_check) | **GET** /v1/meta-ai/health | Meta AI scraper health check
 *MetaAiApi* | [**meta_ai_meta_ai_scraper_health_check_head**](docs/MetaAiApi.md#meta_ai_meta_ai_scraper_health_check_head) | **HEAD** /v1/meta-ai/health | Meta AI scraper health check
+*NaverApi* | [**naver_cafe_search**](docs/NaverApi.md#naver_cafe_search) | **GET** /v1/naver/cafe | Cafe search
+*NaverApi* | [**naver_clip_search**](docs/NaverApi.md#naver_clip_search) | **GET** /v1/naver/clip | Clip search
+*NaverApi* | [**naver_get_group_review_summary**](docs/NaverApi.md#naver_get_group_review_summary) | **GET** /v1/naver/product-groups/{group_product_no}/review-summary | Get group review summary
+*NaverApi* | [**naver_get_live_broadcast**](docs/NaverApi.md#naver_get_live_broadcast) | **GET** /v1/naver/shopping/live/broadcasts/{broadcast_id} | Get live broadcast
+*NaverApi* | [**naver_get_live_broadcast_counts**](docs/NaverApi.md#naver_get_live_broadcast_counts) | **GET** /v1/naver/shopping/live/broadcasts/{broadcast_id}/counts | Get live broadcast counts
+*NaverApi* | [**naver_get_live_channel**](docs/NaverApi.md#naver_get_live_channel) | **GET** /v1/naver/shopping/live/channels/{channel_id} | Get live channel
+*NaverApi* | [**naver_get_live_shortclip**](docs/NaverApi.md#naver_get_live_shortclip) | **GET** /v1/naver/shopping/live/shortclips/{shortclip_id} | Get live shortclip
+*NaverApi* | [**naver_get_place_photos**](docs/NaverApi.md#naver_get_place_photos) | **GET** /v1/naver/place/{place_id}/photos | Get place photos
+*NaverApi* | [**naver_get_product_detail**](docs/NaverApi.md#naver_get_product_detail) | **GET** /v1/naver/products/{product_no} | Get product detail
+*NaverApi* | [**naver_get_product_group**](docs/NaverApi.md#naver_get_product_group) | **GET** /v1/naver/products/{origin_product_no}/group | Get product group
+*NaverApi* | [**naver_get_product_review_summary**](docs/NaverApi.md#naver_get_product_review_summary) | **GET** /v1/naver/products/{origin_product_no}/review-summary | Get product review summary
+*NaverApi* | [**naver_get_review_detail**](docs/NaverApi.md#naver_get_review_detail) | **GET** /v1/naver/reviews/{review_id} | Get review detail
+*NaverApi* | [**naver_get_review_page_data**](docs/NaverApi.md#naver_get_review_page_data) | **GET** /v1/naver/reviews/{review_id}/ssr-queries | Get review page data
+*NaverApi* | [**naver_get_review_video_key**](docs/NaverApi.md#naver_get_review_video_key) | **GET** /v1/naver/reviews/video-inkey | Get review video key
+*NaverApi* | [**naver_get_store_bestsellers**](docs/NaverApi.md#naver_get_store_bestsellers) | **GET** /v1/naver/stores/{store_url}/bestsellers | Get store bestsellers
+*NaverApi* | [**naver_get_store_categories**](docs/NaverApi.md#naver_get_store_categories) | **GET** /v1/naver/stores/{store_url}/categories | Get store categories
+*NaverApi* | [**naver_get_store_products**](docs/NaverApi.md#naver_get_store_products) | **GET** /v1/naver/stores/{store_url}/products | Get store products
+*NaverApi* | [**naver_get_store_profile**](docs/NaverApi.md#naver_get_store_profile) | **GET** /v1/naver/stores/{store_url} | Get store profile
+*NaverApi* | [**naver_image_search**](docs/NaverApi.md#naver_image_search) | **GET** /v1/naver/image | Image search
+*NaverApi* | [**naver_knowledge_in_search**](docs/NaverApi.md#naver_knowledge_in_search) | **GET** /v1/naver/kin | Knowledge iN search
+*NaverApi* | [**naver_list_live_broadcast_product_categories**](docs/NaverApi.md#naver_list_live_broadcast_product_categories) | **GET** /v1/naver/shopping/live/broadcasts/{broadcast_id}/product-categories | List live broadcast product categories
+*NaverApi* | [**naver_list_live_broadcast_products**](docs/NaverApi.md#naver_list_live_broadcast_products) | **GET** /v1/naver/shopping/live/broadcasts/{broadcast_id}/products | List live broadcast products
+*NaverApi* | [**naver_list_live_channel_broadcasts**](docs/NaverApi.md#naver_list_live_channel_broadcasts) | **GET** /v1/naver/shopping/live/channels/{channel_id}/broadcasts | List live channel broadcasts
+*NaverApi* | [**naver_list_live_channel_products**](docs/NaverApi.md#naver_list_live_channel_products) | **GET** /v1/naver/shopping/live/channels/{channel_id}/products | List live channel products
+*NaverApi* | [**naver_list_live_channel_shortclips**](docs/NaverApi.md#naver_list_live_channel_shortclips) | **GET** /v1/naver/shopping/live/channels/{channel_id}/shortclips | List live channel shortclips
+*NaverApi* | [**naver_list_live_replay_products**](docs/NaverApi.md#naver_list_live_replay_products) | **GET** /v1/naver/shopping/live/broadcasts/{broadcast_id}/replay-products | List live replay products
+*NaverApi* | [**naver_list_live_shortclip_products**](docs/NaverApi.md#naver_list_live_shortclip_products) | **GET** /v1/naver/shopping/live/shortclips/{shortclip_id}/products | List live shortclip products
+*NaverApi* | [**naver_list_product_qa**](docs/NaverApi.md#naver_list_product_qa) | **GET** /v1/naver/products/{origin_product_no}/qnas | List product Q&A
+*NaverApi* | [**naver_list_product_reviews**](docs/NaverApi.md#naver_list_product_reviews) | **GET** /v1/naver/products/{origin_product_no}/reviews | List product reviews
 *NaverApi* | [**naver_naver_blog_search**](docs/NaverApi.md#naver_naver_blog_search) | **GET** /v1/naver/blog | Naver blog search
 *NaverApi* | [**naver_naver_datalab_shopping_keyword_insight**](docs/NaverApi.md#naver_naver_datalab_shopping_keyword_insight) | **GET** /v1/naver/shopping/insight | Naver DataLab shopping keyword insight
 *NaverApi* | [**naver_naver_news_search**](docs/NaverApi.md#naver_naver_news_search) | **GET** /v1/naver/news | Naver news search
@@ -434,6 +463,21 @@ Class | Method | HTTP request | Description
 *NaverApi* | [**naver_naver_shopping_trending_keyword_rankings**](docs/NaverApi.md#naver_naver_shopping_trending_keyword_rankings) | **GET** /v1/naver/shopping/keywords | Naver Shopping trending keyword rankings
 *NaverApi* | [**naver_naver_web_search**](docs/NaverApi.md#naver_naver_web_search) | **GET** /v1/naver/search | Naver web search
 *NaverApi* | [**naver_search_suggestions**](docs/NaverApi.md#naver_search_suggestions) | **GET** /v1/naver/autocomplete | Search suggestions
+*NaverApi* | [**naver_shopping_brand_categories**](docs/NaverApi.md#naver_shopping_brand_categories) | **GET** /v1/naver/shopping/brand-categories | Shopping brand categories
+*NaverApi* | [**naver_shopping_brand_rankings**](docs/NaverApi.md#naver_shopping_brand_rankings) | **GET** /v1/naver/shopping/brand-rank | Shopping brand rankings
+*NaverApi* | [**naver_shopping_catalog_search**](docs/NaverApi.md#naver_shopping_catalog_search) | **GET** /v1/naver/shopping/search-catalog | Shopping catalog search
+*NaverApi* | [**naver_shopping_category_tree**](docs/NaverApi.md#naver_shopping_category_tree) | **GET** /v1/naver/shopping/category-tree | Shopping category tree
+*NaverApi* | [**naver_shopping_deals**](docs/NaverApi.md#naver_shopping_deals) | **GET** /v1/naver/shopping/deals | Shopping deals
+*NaverApi* | [**naver_shopping_filtered_search**](docs/NaverApi.md#naver_shopping_filtered_search) | **GET** /v1/naver/shopping/search-filtered | Shopping filtered search
+*NaverApi* | [**naver_shopping_it_items**](docs/NaverApi.md#naver_shopping_it_items) | **GET** /v1/naver/shopping/it-items | Shopping IT items
+*NaverApi* | [**naver_shopping_keyword_periods**](docs/NaverApi.md#naver_shopping_keyword_periods) | **GET** /v1/naver/shopping/keyword-periods | Shopping keyword periods
+*NaverApi* | [**naver_shopping_live_keyword_rankings**](docs/NaverApi.md#naver_shopping_live_keyword_rankings) | **GET** /v1/naver/shopping/live/search/keywords | Shopping Live keyword rankings
+*NaverApi* | [**naver_shopping_price_compare**](docs/NaverApi.md#naver_shopping_price_compare) | **GET** /v1/naver/shopping/price-compare | Shopping price compare
+*NaverApi* | [**naver_shopping_product_search**](docs/NaverApi.md#naver_shopping_product_search) | **GET** /v1/naver/shopping/search-products | Shopping product search
+*NaverApi* | [**naver_shopping_search_filters**](docs/NaverApi.md#naver_shopping_search_filters) | **GET** /v1/naver/shopping/search-filters | Shopping search filters
+*NaverApi* | [**naver_shopping_vertical**](docs/NaverApi.md#naver_shopping_vertical) | **GET** /v1/naver/shopping/verticals/{vertical} | Shopping vertical
+*NaverApi* | [**naver_video_search**](docs/NaverApi.md#naver_video_search) | **GET** /v1/naver/video | Video search
+*NaverApi* | [**naver_web_vertical_search**](docs/NaverApi.md#naver_web_vertical_search) | **GET** /v1/naver/search/web | Web vertical search
 *PerplexityApi* | [**perplexity_ask_perplexity_a_question**](docs/PerplexityApi.md#perplexity_ask_perplexity_a_question) | **GET** /v1/perplexity/ask | Ask Perplexity a question
 *PerplexityApi* | [**perplexity_ask_perplexity_a_question_post**](docs/PerplexityApi.md#perplexity_ask_perplexity_a_question_post) | **POST** /v1/perplexity/ask | Ask Perplexity a question (POST)
 *PerplexityApi* | [**perplexity_measure_a_brand_s_visibility_in_a_perplexity_answer**](docs/PerplexityApi.md#perplexity_measure_a_brand_s_visibility_in_a_perplexity_answer) | **GET** /v1/perplexity/brand-visibility | Measure a brand's visibility in a Perplexity answer
