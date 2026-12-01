@@ -1962,7 +1962,7 @@ pub async fn youtube_shorts_by_sound(configuration: &configuration::Configuratio
     }
 }
 
-/// Stream/format metadata (best-effort; media URLs may be PO-token gated).
+/// Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
 pub async fn youtube_stream_formats(configuration: &configuration::Configuration, video_id: &str, client: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YoutubeStreamFormatsError>> {
     let local_var_configuration = configuration;
 

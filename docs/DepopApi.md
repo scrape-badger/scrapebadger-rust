@@ -70,10 +70,10 @@ This endpoint does not need any parameter.
 
 ## depop_get_a_user_s_products
 
-> serde_json::Value depop_get_a_user_s_products(username, market, per_page, cursor, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value depop_get_a_user_s_products(username, market, per_page, page, cursor, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get a user's products
 
-A user's active listings (cursor-paginated).
+A user's active listings. Page with `cursor` (the previous page's `meta.next_cursor`).
 
 ### Parameters
 
@@ -82,8 +82,9 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **username** | **String** |  | [required] |
 **market** | Option<**String**> | Market code |  |[default to us]
-**per_page** | Option<**i32**> |  |  |[default to 24]
-**cursor** | Option<**String**> | Pagination cursor |  |
+**per_page** | Option<**i32**> | Results per page (at most 24) |  |[default to 24]
+**page** | Option<**i32**> | Page number; or page with `cursor` |  |[default to 1]
+**cursor** | Option<**String**> | `meta.next_cursor` of the previous page, to get the next one |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -222,10 +223,10 @@ Name | Type | Description  | Required | Notes
 
 ## depop_search_depop_products
 
-> serde_json::Value depop_search_depop_products(query, market, per_page, cursor, price_min, price_max, brands, categories, sizes, conditions, gender, sort, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value depop_search_depop_products(query, market, per_page, page, cursor, price_min, price_max, brands, colours, sizes, conditions, gender, sort, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Search Depop products
 
-Search the Depop catalog with filters (cursor-paginated).
+Search the Depop catalog with filters.  Page with `cursor` (the previous page's `meta.next_cursor`) while `meta.has_more` is true. Search results carry no seller: `seller_username` is null; get the seller from product detail.
 
 ### Parameters
 
@@ -234,12 +235,13 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **query** | **String** | Search text, e.g. 'nike vintage' | [required] |
 **market** | Option<**String**> | Market code (us, gb, au, it, fr, ...) |  |[default to us]
-**per_page** | Option<**i32**> | Results per page |  |[default to 24]
-**cursor** | Option<**String**> | Pagination cursor (from previous page) |  |
+**per_page** | Option<**i32**> | Results per page (at most 24) |  |[default to 24]
+**page** | Option<**i32**> | Page number; or page with `cursor` |  |[default to 1]
+**cursor** | Option<**String**> | `meta.next_cursor` of the previous page, to get the next one |  |
 **price_min** | Option<**f64**> | Minimum price |  |
 **price_max** | Option<**f64**> | Maximum price |  |
 **brands** | Option<**String**> | Comma-separated brand IDs |  |
-**categories** | Option<**String**> | Comma-separated category IDs |  |
+**colours** | Option<**String**> | Comma-separated colour slugs, e.g. 'black,red' |  |
 **sizes** | Option<**String**> | Comma-separated size IDs |  |
 **conditions** | Option<**String**> | Comma-separated condition slugs (brand_new, used_excellent, ...) |  |
 **gender** | Option<**String**> | male | female |  |

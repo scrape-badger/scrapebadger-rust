@@ -9,7 +9,7 @@ Method | HTTP request | Description
 [**linkedin_get_a_public_article**](LinkedInApi.md#linkedin_get_a_public_article) | **GET** /v1/linkedin/articles/{article_slug} | Get a public article
 [**linkedin_get_a_public_post**](LinkedInApi.md#linkedin_get_a_public_post) | **GET** /v1/linkedin/posts/{post_slug} | Get a public post
 [**linkedin_get_company**](LinkedInApi.md#linkedin_get_company) | **GET** /v1/linkedin/companies/{universal_name} | Get company
-[**linkedin_get_full_profile_through_the_authenticated_projection**](LinkedInApi.md#linkedin_get_full_profile_through_the_authenticated_projection) | **GET** /v1/linkedin/profiles/{public_id}/full | Get full profile through the authenticated projection
+[**linkedin_get_full_profile_through_the_authenticated_projection**](LinkedInApi.md#linkedin_get_full_profile_through_the_authenticated_projection) | **GET** /v1/linkedin/profiles/{public_id}/full | Get full profile
 [**linkedin_get_job_detail**](LinkedInApi.md#linkedin_get_job_detail) | **GET** /v1/linkedin/jobs/{job_id} | Get job detail
 [**linkedin_get_public_profile**](LinkedInApi.md#linkedin_get_public_profile) | **GET** /v1/linkedin/profiles/{public_id} | Get public profile
 [**linkedin_get_school**](LinkedInApi.md#linkedin_get_school) | **GET** /v1/linkedin/schools/{universal_name} | Get school
@@ -33,8 +33,8 @@ Public job postings for a company (numeric company id from the company endpoint)
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **company_id** | **String** |  | [required] |
-**start** | Option<**i32**> | Pagination offset (0, 25, 50, ...) |  |[default to 0]
-**country** | Option<**String**> | Residential proxy country |  |[default to us]
+**start** | Option<**i32**> | Result offset: LinkedIn returns pages of 10; the next page is `start` + `result_count` while `has_more` is true |  |[default to 0]
+**country** | Option<**String**> | Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb' |  |[default to us]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -72,7 +72,7 @@ A public LinkedIn Learning course — provider, workload, instructors, rating.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **course_slug** | **String** |  | [required] |
-**country** | Option<**String**> | Residential proxy country |  |[default to us]
+**country** | Option<**String**> | Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb' |  |[default to us]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -102,7 +102,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value linkedin_get_a_public_article(article_slug, country, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get a public article
 
-A public Pulse article — title, body, author, reactions (JSON-LD).
+A public Pulse article — title, body, author, reactions. `comments` holds the comments shown publicly, not all `comment_count` of them.
 
 ### Parameters
 
@@ -110,7 +110,7 @@ A public Pulse article — title, body, author, reactions (JSON-LD).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **article_slug** | **String** |  | [required] |
-**country** | Option<**String**> | Residential proxy country |  |[default to us]
+**country** | Option<**String**> | Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb' |  |[default to us]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -140,7 +140,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value linkedin_get_a_public_post(post_slug, country, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get a public post
 
-A public activity share — text, author, reactions, comments (JSON-LD).
+A public activity share — text, author, reactions, comments.
 
 ### Parameters
 
@@ -148,7 +148,7 @@ A public activity share — text, author, reactions, comments (JSON-LD).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **post_slug** | **String** |  | [required] |
-**country** | Option<**String**> | Residential proxy country |  |[default to us]
+**country** | Option<**String**> | Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb' |  |[default to us]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -178,7 +178,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value linkedin_get_company(universal_name, country, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get company
 
-Public company page — industry, size, HQ, followers, specialties (JSON-LD + SSR).
+Public company page — industry, size, HQ, followers, specialties.
 
 ### Parameters
 
@@ -186,7 +186,7 @@ Public company page — industry, size, HQ, followers, specialties (JSON-LD + SS
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **universal_name** | **String** |  | [required] |
-**country** | Option<**String**> | Residential proxy country |  |[default to us]
+**country** | Option<**String**> | Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb' |  |[default to us]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -214,9 +214,9 @@ Name | Type | Description  | Required | Notes
 ## linkedin_get_full_profile_through_the_authenticated_projection
 
 > serde_json::Value linkedin_get_full_profile_through_the_authenticated_projection(public_id, country, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
-Get full profile through the authenticated projection
+Get full profile
 
-Full profile using the server-owned authenticated LinkedIn session.
+Full member profile: paginated positions and the richer sections a public profile does not show. A separate, higher tier than the public profile, never a fallback for it.
 
 ### Parameters
 
@@ -224,7 +224,7 @@ Full profile using the server-owned authenticated LinkedIn session.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **public_id** | **String** |  | [required] |
-**country** | Option<**String**> | Residential proxy country |  |[default to us]
+**country** | Option<**String**> | Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb' |  |[default to us]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -254,7 +254,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value linkedin_get_job_detail(job_id, country, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get job detail
 
-Full detail for one job posting (guest API, no login).
+Full detail for one public job posting. `apply_url` is null when the posting's external apply link is not public.
 
 ### Parameters
 
@@ -262,7 +262,7 @@ Full detail for one job posting (guest API, no login).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **job_id** | **String** |  | [required] |
-**country** | Option<**String**> | Residential proxy country |  |[default to us]
+**country** | Option<**String**> | Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb' |  |[default to us]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -292,7 +292,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value linkedin_get_public_profile(public_id, country, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get public profile
 
-Public profile by vanity id (the ``/in/{public_id}`` slug) — name, headline, location, about, experience, education (public JSON-LD + SSR subset).
+Public profile by vanity id (the ``/in/{public_id}`` slug) — name, headline, location, about, experience, education (what the public profile shows).
 
 ### Parameters
 
@@ -300,7 +300,7 @@ Public profile by vanity id (the ``/in/{public_id}`` slug) — name, headline, l
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **public_id** | **String** |  | [required] |
-**country** | Option<**String**> | Residential proxy country |  |[default to us]
+**country** | Option<**String**> | Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb' |  |[default to us]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -338,7 +338,7 @@ Public school page — name, description, website, follower/alumni counts.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **universal_name** | **String** |  | [required] |
-**country** | Option<**String**> | Residential proxy country |  |[default to us]
+**country** | Option<**String**> | Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb' |  |[default to us]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -422,7 +422,7 @@ This endpoint does not need any parameter.
 > serde_json::Value linkedin_search_linkedin_jobs(keywords, location, geo_id, company_id, date_posted, experience, job_type, workplace, sort, start, country, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Search LinkedIn jobs
 
-Search public LinkedIn job postings (guest API, no login).
+Search public LinkedIn job postings.
 
 ### Parameters
 
@@ -438,8 +438,8 @@ Name | Type | Description  | Required | Notes
 **job_type** | Option<**String**> | full_time|part_time|contract|temporary|internship|volunteer|other |  |
 **workplace** | Option<**String**> | onsite|remote|hybrid (comma-separated) |  |
 **sort** | Option<**String**> | relevant | recent |  |
-**start** | Option<**i32**> | Pagination offset (0, 25, 50, ...) |  |[default to 0]
-**country** | Option<**String**> | Residential proxy country |  |[default to us]
+**start** | Option<**i32**> | Result offset: LinkedIn returns pages of 10; the next page is `start` + `result_count` while `has_more` is true |  |[default to 0]
+**country** | Option<**String**> | Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb' |  |[default to us]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |

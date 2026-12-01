@@ -241,7 +241,7 @@ pub async fn linkedin_get_a_course(configuration: &configuration::Configuration,
     }
 }
 
-/// A public Pulse article — title, body, author, reactions (JSON-LD).
+/// A public Pulse article — title, body, author, reactions. `comments` holds the comments shown publicly, not all `comment_count` of them.
 pub async fn linkedin_get_a_public_article(configuration: &configuration::Configuration, article_slug: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LinkedinGetAPublicArticleError>> {
     let local_var_configuration = configuration;
 
@@ -301,7 +301,7 @@ pub async fn linkedin_get_a_public_article(configuration: &configuration::Config
     }
 }
 
-/// A public activity share — text, author, reactions, comments (JSON-LD).
+/// A public activity share — text, author, reactions, comments.
 pub async fn linkedin_get_a_public_post(configuration: &configuration::Configuration, post_slug: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LinkedinGetAPublicPostError>> {
     let local_var_configuration = configuration;
 
@@ -361,7 +361,7 @@ pub async fn linkedin_get_a_public_post(configuration: &configuration::Configura
     }
 }
 
-/// Public company page — industry, size, HQ, followers, specialties (JSON-LD + SSR).
+/// Public company page — industry, size, HQ, followers, specialties.
 pub async fn linkedin_get_company(configuration: &configuration::Configuration, universal_name: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LinkedinGetCompanyError>> {
     let local_var_configuration = configuration;
 
@@ -421,7 +421,7 @@ pub async fn linkedin_get_company(configuration: &configuration::Configuration, 
     }
 }
 
-/// Full profile using the server-owned authenticated LinkedIn session.
+/// Full member profile: paginated positions and the richer sections a public profile does not show. A separate, higher tier than the public profile, never a fallback for it.
 pub async fn linkedin_get_full_profile_through_the_authenticated_projection(configuration: &configuration::Configuration, public_id: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LinkedinGetFullProfileThroughTheAuthenticatedProjectionError>> {
     let local_var_configuration = configuration;
 
@@ -481,7 +481,7 @@ pub async fn linkedin_get_full_profile_through_the_authenticated_projection(conf
     }
 }
 
-/// Full detail for one job posting (guest API, no login).
+/// Full detail for one public job posting. `apply_url` is null when the posting's external apply link is not public.
 pub async fn linkedin_get_job_detail(configuration: &configuration::Configuration, job_id: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LinkedinGetJobDetailError>> {
     let local_var_configuration = configuration;
 
@@ -541,7 +541,7 @@ pub async fn linkedin_get_job_detail(configuration: &configuration::Configuratio
     }
 }
 
-/// Public profile by vanity id (the ``/in/{public_id}`` slug) — name, headline, location, about, experience, education (public JSON-LD + SSR subset).
+/// Public profile by vanity id (the ``/in/{public_id}`` slug) — name, headline, location, about, experience, education (what the public profile shows).
 pub async fn linkedin_get_public_profile(configuration: &configuration::Configuration, public_id: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LinkedinGetPublicProfileError>> {
     let local_var_configuration = configuration;
 
@@ -733,7 +733,7 @@ pub async fn linkedin_linkedin_scraper_health_check_head(configuration: &configu
     }
 }
 
-/// Search public LinkedIn job postings (guest API, no login).
+/// Search public LinkedIn job postings.
 pub async fn linkedin_search_linkedin_jobs(configuration: &configuration::Configuration, keywords: Option<&str>, location: Option<&str>, geo_id: Option<&str>, company_id: Option<&str>, date_posted: Option<&str>, experience: Option<&str>, job_type: Option<&str>, workplace: Option<&str>, sort: Option<&str>, start: Option<i32>, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LinkedinSearchLinkedinJobsError>> {
     let local_var_configuration = configuration;
 

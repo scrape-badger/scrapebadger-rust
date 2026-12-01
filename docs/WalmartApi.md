@@ -220,7 +220,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value walmart_get_seller_profile(seller_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get seller profile
 
-Marketplace seller profile — contact details, address, rating, policies.  No `page`: adding one makes Walmart's own SSR throw. Use `/sellers/{id}/products` for the catalogue.
+Marketplace seller profile — contact details, address, rating, policies.  Takes no `page` parameter: use `/sellers/{id}/products` for the catalogue.
 
 ### Parameters
 

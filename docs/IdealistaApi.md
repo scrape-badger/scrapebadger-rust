@@ -108,7 +108,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value idealista_get_listing_engagement_stats(property_code, market, locale, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get listing engagement stats
 
-Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing's own advertiser; for any other listing the answer is an unbilled 404.
 
 ### Parameters
 

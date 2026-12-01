@@ -312,7 +312,7 @@ pub async fn instagram_blended_top_search(configuration: &configuration::Configu
     }
 }
 
-/// Active stories (account pool only).
+/// Active stories.
 pub async fn instagram_get_active_stories(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetActiveStoriesError>> {
     let local_var_configuration = configuration;
 
@@ -487,7 +487,7 @@ pub async fn instagram_get_comments(configuration: &configuration::Configuration
     }
 }
 
-/// Followers list, paginated (account pool).
+/// Followers list, paginated.
 pub async fn instagram_get_followers(configuration: &configuration::Configuration, username: &str, amount: Option<i32>, cursor: Option<&str>, order: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetFollowersError>> {
     let local_var_configuration = configuration;
 
@@ -1210,6 +1210,7 @@ pub async fn instagram_health_head(configuration: &configuration::Configuration,
     }
 }
 
+/// Recent posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
 pub async fn instagram_recent_hashtag_posts(configuration: &configuration::Configuration, tag: &str, amount: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramRecentHashtagPostsError>> {
     let local_var_configuration = configuration;
 
@@ -1442,6 +1443,7 @@ pub async fn instagram_search_users(configuration: &configuration::Configuration
     }
 }
 
+/// Top posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
 pub async fn instagram_top_hashtag_posts(configuration: &configuration::Configuration, tag: &str, amount: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramTopHashtagPostsError>> {
     let local_var_configuration = configuration;
 

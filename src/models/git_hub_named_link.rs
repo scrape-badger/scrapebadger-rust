@@ -17,6 +17,8 @@ pub struct GitHubNamedLink {
     pub name: String,
     #[serde(rename = "link")]
     pub link: String,
+    #[serde(rename = "repository_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub repository_count: Option<Option<i32>>,
 }
 
 impl GitHubNamedLink {
@@ -24,6 +26,7 @@ impl GitHubNamedLink {
         GitHubNamedLink {
             name,
             link,
+            repository_count: None,
         }
     }
 }

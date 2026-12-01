@@ -465,7 +465,7 @@ pub async fn bing_video_search(configuration: &configuration::Configuration, que
     }
 }
 
-/// Bing web SERP — organic results, ads, related searches and total count.
+/// Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its `block` on the page (top, middle, bottom or right). `total_results` is null when Bing shows no result count.
 pub async fn bing_web_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, count: Option<i32>, offset: Option<i32>, safe_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingWebSearchError>> {
     let local_var_configuration = configuration;
 

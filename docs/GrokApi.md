@@ -28,8 +28,8 @@ Ask the real Grok assistant and get its answer, web sources, and X post referenc
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **prompt** | **String** | Prompt to send to Grok (max 4000 characters). | [required] |
-**conversation_id** | Option<**String**> | Existing Grok conversation to continue. |  |
-**mode** | Option<**String**> | Assistant mode: auto, fast, or expert. |  |[default to auto]
+**conversation_id** | Option<**String**> | The `conversation_id` of an earlier answer, to continue that conversation. |  |
+**mode** | Option<**String**> | Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode=fast. |  |[default to auto]
 **web_search** | Option<**String**> | Web and X search: auto, force, or off. |  |[default to auto]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
@@ -222,7 +222,7 @@ Name | Type | Description  | Required | Notes
 **brand** | **String** | Brand name to measure. | [required] |
 **competitors** | Option<[**Vec<String>**](String.md)> | Competitor brand names. |  |[default to []]
 **brand_domain** | Option<**String**> | Brand domain for citation rank. |  |
-**mode** | Option<**String**> | Assistant mode: auto, fast, or expert. |  |[default to auto]
+**mode** | Option<**String**> | Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode=fast. |  |[default to auto]
 **web_search** | Option<**String**> | Web and X search mode. |  |[default to force]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |

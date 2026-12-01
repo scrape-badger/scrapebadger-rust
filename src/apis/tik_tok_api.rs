@@ -2547,7 +2547,7 @@ pub async fn tiktok_tiktok_shop_store_products(configuration: &configuration::Co
     }
 }
 
-/// Native category/theme ranking. ID, PH, TH and VN are locally verified.  Types: 1 high seller, 2 trending, 3 ratings. Coverage depends on the configured guest profile; a category recommendation feed is not used as a substitute.
+/// Native category/theme ranking. ID, PH, TH and VN are locally verified.  Types: 1 high seller, 2 trending, 3 ratings. Coverage varies by region and category; a category recommendation feed is not used as a substitute.
 pub async fn tiktok_tiktok_shop_theme_ranking(configuration: &configuration::Configuration, rank_id: &str, region: Option<&str>, rank_type: Option<i32>, cursor: Option<i32>, count: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokTiktokShopThemeRankingError>> {
     let local_var_configuration = configuration;
 

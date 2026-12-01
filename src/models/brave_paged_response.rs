@@ -25,8 +25,10 @@ pub struct BravePagedResponse {
     pub result_count: i32,
     #[serde(rename = "results")]
     pub results: Vec<models::BraveResult>,
+    /// How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`.
     #[serde(rename = "query_info")]
     pub query_info: std::collections::HashMap<String, serde_json::Value>,
+    /// The Brave Search results page for the same request.
     #[serde(rename = "source_url")]
     pub source_url: String,
     #[serde(rename = "fetched_at")]

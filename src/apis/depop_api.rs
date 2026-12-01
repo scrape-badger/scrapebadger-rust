@@ -141,8 +141,8 @@ pub async fn depop_depop_scraper_health_check_head(configuration: &configuration
     }
 }
 
-/// A user's active listings (cursor-paginated).
-pub async fn depop_get_a_user_s_products(configuration: &configuration::Configuration, username: &str, market: Option<&str>, per_page: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopGetAUserSProductsError>> {
+/// A user's active listings. Page with `cursor` (the previous page's `meta.next_cursor`).
+pub async fn depop_get_a_user_s_products(configuration: &configuration::Configuration, username: &str, market: Option<&str>, per_page: Option<i32>, page: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopGetAUserSProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -155,6 +155,9 @@ pub async fn depop_get_a_user_s_products(configuration: &configuration::Configur
     }
     if let Some(ref local_var_str) = per_page {
         local_var_req_builder = local_var_req_builder.query(&[("per_page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = cursor {
         local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
@@ -384,8 +387,8 @@ pub async fn depop_list_markets(configuration: &configuration::Configuration, pr
     }
 }
 
-/// Search the Depop catalog with filters (cursor-paginated).
-pub async fn depop_search_depop_products(configuration: &configuration::Configuration, query: &str, market: Option<&str>, per_page: Option<i32>, cursor: Option<&str>, price_min: Option<f64>, price_max: Option<f64>, brands: Option<&str>, categories: Option<&str>, sizes: Option<&str>, conditions: Option<&str>, gender: Option<&str>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopSearchDepopProductsError>> {
+/// Search the Depop catalog with filters.  Page with `cursor` (the previous page's `meta.next_cursor`) while `meta.has_more` is true. Search results carry no seller: `seller_username` is null; get the seller from product detail.
+pub async fn depop_search_depop_products(configuration: &configuration::Configuration, query: &str, market: Option<&str>, per_page: Option<i32>, page: Option<i32>, cursor: Option<&str>, price_min: Option<f64>, price_max: Option<f64>, brands: Option<&str>, colours: Option<&str>, sizes: Option<&str>, conditions: Option<&str>, gender: Option<&str>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopSearchDepopProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -400,6 +403,9 @@ pub async fn depop_search_depop_products(configuration: &configuration::Configur
     if let Some(ref local_var_str) = per_page {
         local_var_req_builder = local_var_req_builder.query(&[("per_page", &local_var_str.to_string())]);
     }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_str) = cursor {
         local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
     }
@@ -412,8 +418,8 @@ pub async fn depop_search_depop_products(configuration: &configuration::Configur
     if let Some(ref local_var_str) = brands {
         local_var_req_builder = local_var_req_builder.query(&[("brands", &local_var_str.to_string())]);
     }
-    if let Some(ref local_var_str) = categories {
-        local_var_req_builder = local_var_req_builder.query(&[("categories", &local_var_str.to_string())]);
+    if let Some(ref local_var_str) = colours {
+        local_var_req_builder = local_var_req_builder.query(&[("colours", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = sizes {
         local_var_req_builder = local_var_req_builder.query(&[("sizes", &local_var_str.to_string())]);

@@ -107,7 +107,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value instagram_get_active_stories(username, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get active stories
 
-Active stories (account pool only).
+Active stories.
 
 ### Parameters
 
@@ -216,7 +216,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value instagram_get_followers(username, amount, cursor, order, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get followers
 
-Followers list, paginated (account pool).
+Followers list, paginated.
 
 ### Parameters
 
@@ -670,6 +670,8 @@ This endpoint does not need any parameter.
 > serde_json::Value instagram_recent_hashtag_posts(tag, amount, cursor, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Recent hashtag posts
 
+Recent posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
+
 ### Parameters
 
 
@@ -811,6 +813,8 @@ Name | Type | Description  | Required | Notes
 
 > serde_json::Value instagram_top_hashtag_posts(tag, amount, cursor, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Top hashtag posts
+
+Top posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
 
 ### Parameters
 

@@ -429,7 +429,7 @@ pub async fn walmart_get_product_reviews(configuration: &configuration::Configur
     }
 }
 
-/// Marketplace seller profile — contact details, address, rating, policies.  No `page`: adding one makes Walmart's own SSR throw. Use `/sellers/{id}/products` for the catalogue.
+/// Marketplace seller profile — contact details, address, rating, policies.  Takes no `page` parameter: use `/sellers/{id}/products` for the catalogue.
 pub async fn walmart_get_seller_profile(configuration: &configuration::Configuration, seller_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartGetSellerProfileError>> {
     let local_var_configuration = configuration;
 

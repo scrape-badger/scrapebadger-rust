@@ -182,7 +182,7 @@ pub async fn yandex_list_supported_markets(configuration: &configuration::Config
     }
 }
 
-/// Reverse image search by URL — hosting pages, similar images, tags, other sizes.
+/// Reverse image search by URL — hosting pages, similar images, tags, other sizes.  An image Yandex cannot download answers an unbilled 422; check that the URL is public and points at an image.
 pub async fn yandex_reverse_image_search(configuration: &configuration::Configuration, image_url: &str, domain: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YandexReverseImageSearchError>> {
     let local_var_configuration = configuration;
 
@@ -243,7 +243,7 @@ pub async fn yandex_reverse_image_search(configuration: &configuration::Configur
     }
 }
 
-/// Search Yandex web results — organic results, ads, displayed URLs, snippets.
+/// Search Yandex web results — organic results with title, site name, displayed URL, snippet and favicon, plus ads.
 pub async fn yandex_web_search(configuration: &configuration::Configuration, query: &str, domain: Option<&str>, page: Option<i32>, lr: Option<i32>, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YandexWebSearchError>> {
     let local_var_configuration = configuration;
 

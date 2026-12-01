@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **safe_search** | **String** |  | 
 **result_count** | **i32** |  | 
 **results** | [**Vec<models::BraveResult>**](BraveResult.md) |  | 
-**query_info** | [**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md) |  | 
-**source_url** | **String** |  | 
+**query_info** | [**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md) | How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`. | 
+**source_url** | **String** | The Brave Search results page for the same request. | 
 **fetched_at** | **String** |  | 
 **fetched_utc** | **f64** |  | 
 

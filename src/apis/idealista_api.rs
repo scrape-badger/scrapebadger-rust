@@ -243,7 +243,7 @@ pub async fn idealista_agency_profile_listings(configuration: &configuration::Co
     }
 }
 
-/// Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+/// Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing's own advertiser; for any other listing the answer is an unbilled 404.
 pub async fn idealista_get_listing_engagement_stats(configuration: &configuration::Configuration, property_code: &str, market: Option<&str>, locale: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<IdealistaGetListingEngagementStatsError>> {
     let local_var_configuration = configuration;
 

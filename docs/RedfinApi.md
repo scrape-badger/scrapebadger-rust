@@ -259,7 +259,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value redfin_search_properties(location, page, sort, price_min, price_max, beds_min, baths_min, home_type, sqft_min, sqft_max, lot_min, lot_max, year_built_min, year_built_max, max_days_on_market, north, south, east, west, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Search properties
 
-Search Redfin for for-sale / for-rent / recently-sold properties.
+Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
 
 ### Parameters
 

@@ -160,7 +160,7 @@ pub async fn google_play_browse_a_category(configuration: &configuration::Config
     }
 }
 
-/// Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what's-new.
+/// Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what's-new.  `developer.developer_id` is the id from the app's developer link: numeric where Play has a custom developer page, otherwise the developer name (e.g. \"Spotify AB\"). Pass it as-is to `/developers/{developer}`. `version` and `android_version_text` can be \"Varies with device\"; `android_version` is then null.
 pub async fn google_play_get_app_detail(configuration: &configuration::Configuration, app_id: &str, country: Option<&str>, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetAppDetailError>> {
     let local_var_configuration = configuration;
 
@@ -283,7 +283,7 @@ pub async fn google_play_get_app_permissions(configuration: &configuration::Conf
     }
 }
 
-/// Paginated app reviews via the Play batchexecute RPC.
+/// Paginated app reviews: send `next_page_token` back as `page_token` for the next page.
 pub async fn google_play_get_app_reviews(configuration: &configuration::Configuration, app_id: &str, country: Option<&str>, lang: Option<&str>, sort: Option<&str>, count: Option<i32>, page_token: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetAppReviewsError>> {
     let local_var_configuration = configuration;
 
@@ -598,7 +598,7 @@ pub async fn google_play_list_markets(configuration: &configuration::Configurati
     }
 }
 
-/// Search Google Play for apps and games (the ~30 server-rendered results; Play exposes no page parameter).
+/// Search Google Play for apps and games (Play's first ~30 results; Play has no further pages).
 pub async fn google_play_search_apps(configuration: &configuration::Configuration, query: &str, country: Option<&str>, lang: Option<&str>, price: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlaySearchAppsError>> {
     let local_var_configuration = configuration;
 

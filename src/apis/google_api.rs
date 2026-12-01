@@ -853,7 +853,7 @@ pub async fn google_get_stock_index_quote(configuration: &configuration::Configu
     }
 }
 
-/// Get AI-generated search results from Google AI Mode.  Returns the structured `text_blocks` (paragraphs, headings, comparison `table` blocks and lists), a flat `references` source list, a compact `markdown` rendering of the whole answer and — unless `include_html` is false — the raw `answer_html` body.  `location`, `uule` or `lat`/`lon` localise the answer (\"near me\", local results) to that place, down to the city or district, wherever the request exits from. Located answers echo a `location` object.
+/// Get AI-generated search results from Google AI Mode.  Returns the structured `text_blocks` (paragraphs, headings, comparison `table` blocks and lists), a flat `references` source list, a compact `markdown` rendering of the whole answer and — unless `include_html` is false — the raw `answer_html` body.  `location`, `uule` or `lat`/`lon` localise the answer (\"near me\", local results) to that place, down to the city or district. Located answers echo a `location` object.
 pub async fn google_google_ai_mode_search(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, hl: Option<&str>, include_html: Option<bool>, location: Option<&str>, uule: Option<&str>, lat: Option<f64>, lon: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleAiModeSearchError>> {
     let local_var_configuration = configuration;
 
@@ -1094,7 +1094,7 @@ pub async fn google_google_flights_calendar_cheapest_fare_per_date(configuration
 }
 
 /// Search Google Flights for available itineraries.
-pub async fn google_google_flights_search(configuration: &configuration::Configuration, departure_id: &str, arrival_id: &str, outbound_date: &str, return_date: Option<&str>, trip_type: Option<&str>, adults: Option<i32>, children: Option<i32>, infants_in_seat: Option<i32>, infants_on_lap: Option<i32>, travel_class: Option<&str>, currency: Option<&str>, gl: Option<&str>, hl: Option<&str>, stops: Option<&str>, max_price: Option<i32>, departure_token: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleFlightsSearchError>> {
+pub async fn google_google_flights_search(configuration: &configuration::Configuration, departure_id: &str, arrival_id: &str, outbound_date: &str, return_date: Option<&str>, trip_type: Option<&str>, adults: Option<i32>, children: Option<i32>, infants_in_seat: Option<i32>, infants_on_lap: Option<i32>, travel_class: Option<&str>, currency: Option<&str>, gl: Option<&str>, hl: Option<&str>, stops: Option<&str>, max_price: Option<i32>, sort_by: Option<&str>, departure_token: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleFlightsSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1140,6 +1140,9 @@ pub async fn google_google_flights_search(configuration: &configuration::Configu
     }
     if let Some(ref local_var_str) = max_price {
         local_var_req_builder = local_var_req_builder.query(&[("max_price", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort_by {
+        local_var_req_builder = local_var_req_builder.query(&[("sort_by", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = departure_token {
         local_var_req_builder = local_var_req_builder.query(&[("departure_token", &local_var_str.to_string())]);
@@ -1192,7 +1195,7 @@ pub async fn google_google_flights_search(configuration: &configuration::Configu
     }
 }
 
-/// Google Lens visual search.  Response carries ``lens_results`` (Scrapingdog parity alias) with ``title`` / ``source`` / ``source_favicon`` / ``thumbnail`` / ``original_thumbnail`` / ``rating`` / ``reviews`` / ``in_stock``, plus ``price`` (``{value, currency, extracted}``) and the raw ``tag`` chip it is parsed from, on shoppable matches. ``related_searches`` chips come alongside. Legacy ``results`` alias kept for backwards compat.  ``query`` refines the grid with text. ``exact_matches=true`` returns just the pages hosting the image, each flagged ``exact_match: true``, instead of the broad grid — available for most images (8 of 10 in sampling) and falling back to the grid otherwise. ``product=true`` narrows the grid to the tiles Google marked buyable. ``visual_matches=false`` cannot be honoured: visual matches are the only grid served. Anything that could not be applied — including an exact-match lookup that came back empty — is named in the ``warnings`` array rather than silently dropped (SCR-177, SCR-180).  When Google has no matches for an image — it filters explicit images and matches removed under DMCA — the response is ``404`` with ``error: lens_no_visual_matches``. That is Google's final answer for the image: it is not charged, and retrying will not change it (SCR-325).
+/// Google Lens visual search.  Response carries ``lens_results`` with ``title`` / ``source`` / ``source_favicon`` / ``thumbnail`` / ``original_thumbnail`` / ``rating`` / ``reviews`` / ``in_stock``, plus ``price`` (``{value, currency, extracted}``) and the raw ``tag`` chip it is parsed from, on shoppable matches. ``related_searches`` chips come alongside. Legacy ``results`` alias kept for backwards compat.  ``query`` refines the grid with text. ``exact_matches=true`` returns just the pages hosting the image, each flagged ``exact_match: true``, instead of the broad grid — available for most images (8 of 10 in sampling) and falling back to the grid otherwise. ``product=true`` narrows the grid to the tiles Google marked buyable. ``visual_matches=false`` cannot be honoured: visual matches are the only grid served. Anything that could not be applied — including an exact-match lookup that came back empty — is named in the ``warnings`` array rather than silently dropped.  When Google has no matches for an image — it filters explicit images and matches removed under DMCA — the response is ``404`` with ``error: lens_no_visual_matches``. That is Google's final answer for the image: it is not charged, and retrying will not change it.
 pub async fn google_google_lens_visual_search(configuration: &configuration::Configuration, url: &str, query: Option<&str>, country: Option<&str>, language: Option<&str>, gl: Option<&str>, hl: Option<&str>, product: Option<bool>, visual_matches: Option<bool>, exact_matches: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleLensVisualSearchError>> {
     let local_var_configuration = configuration;
 
@@ -1878,7 +1881,7 @@ pub async fn google_google_web_search(configuration: &configuration::Configurati
     }
 }
 
-pub async fn google_hotel_details(configuration: &configuration::Configuration, property_token: &str, check_in: &str, check_out: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleHotelDetailsError>> {
+pub async fn google_hotel_details(configuration: &configuration::Configuration, property_token: &str, check_in: &str, check_out: &str, adults: Option<i32>, currency: Option<&str>, gl: Option<&str>, hl: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleHotelDetailsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1889,6 +1892,18 @@ pub async fn google_hotel_details(configuration: &configuration::Configuration, 
     local_var_req_builder = local_var_req_builder.query(&[("property_token", &property_token.to_string())]);
     local_var_req_builder = local_var_req_builder.query(&[("check_in", &check_in.to_string())]);
     local_var_req_builder = local_var_req_builder.query(&[("check_out", &check_out.to_string())]);
+    if let Some(ref local_var_str) = adults {
+        local_var_req_builder = local_var_req_builder.query(&[("adults", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = currency {
+        local_var_req_builder = local_var_req_builder.query(&[("currency", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = gl {
+        local_var_req_builder = local_var_req_builder.query(&[("gl", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = hl {
+        local_var_req_builder = local_var_req_builder.query(&[("hl", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
     }
@@ -1938,7 +1953,7 @@ pub async fn google_hotel_details(configuration: &configuration::Configuration, 
 }
 
 /// Get deep product details from Google's immersive product page.
-pub async fn google_immersive_product_detail(configuration: &configuration::Configuration, product_id: &str, q: &str, gl: Option<&str>, hl: Option<&str>, catalog_id: Option<&str>, image_docid: Option<&str>, headline_offer_docid: Option<&str>, mid: Option<&str>, include_offers: Option<bool>, include_variants: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleImmersiveProductDetailError>> {
+pub async fn google_immersive_product_detail(configuration: &configuration::Configuration, page_token: Option<&str>, product_id: Option<&str>, q: Option<&str>, gl: Option<&str>, hl: Option<&str>, catalog_id: Option<&str>, image_docid: Option<&str>, headline_offer_docid: Option<&str>, mid: Option<&str>, include_offers: Option<bool>, include_variants: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleImmersiveProductDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1946,8 +1961,15 @@ pub async fn google_immersive_product_detail(configuration: &configuration::Conf
     let local_var_uri_str = format!("{}/v1/google/products/detail", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
-    local_var_req_builder = local_var_req_builder.query(&[("product_id", &product_id.to_string())]);
-    local_var_req_builder = local_var_req_builder.query(&[("q", &q.to_string())]);
+    if let Some(ref local_var_str) = page_token {
+        local_var_req_builder = local_var_req_builder.query(&[("page_token", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = product_id {
+        local_var_req_builder = local_var_req_builder.query(&[("product_id", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_str) = gl {
         local_var_req_builder = local_var_req_builder.query(&[("gl", &local_var_str.to_string())]);
     }
@@ -2143,7 +2165,7 @@ pub async fn google_interest_over_time(configuration: &configuration::Configurat
     }
 }
 
-/// Google Shopping seller offers (source + price + link per merchant) for a product identified either by ``barcode`` (resolved via Google web search) or by its Google Shopping ``catalog_id`` (read straight off Google's product page, all seller pages fetched in parallel).
+/// Google Shopping seller offers (source + price + link per merchant) for a product identified either by ``barcode`` or by its Google Shopping ``catalog_id``. A ``barcode`` that matches no product is a 404.
 pub async fn google_multi_seller_offers_by_barcode(configuration: &configuration::Configuration, barcode: Option<&str>, catalog_id: Option<&str>, gl: Option<&str>, hl: Option<&str>, domain: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleMultiSellerOffersByBarcodeError>> {
     let local_var_configuration = configuration;
 
@@ -2338,6 +2360,7 @@ pub async fn google_patent_details(configuration: &configuration::Configuration,
     }
 }
 
+/// Related queries for a search term. Related topics are not available.
 pub async fn google_related_topics_queries(configuration: &configuration::Configuration, q: &str, geo: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleRelatedTopicsQueriesError>> {
     let local_var_configuration = configuration;
 
@@ -2517,7 +2540,8 @@ pub async fn google_search_google_images(configuration: &configuration::Configur
     }
 }
 
-pub async fn google_search_google_jobs(configuration: &configuration::Configuration, q: &str, location: Option<&str>, gl: Option<&str>, job_type: Option<&str>, date_posted: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchGoogleJobsError>> {
+/// Search Google Jobs. Page with `next_page_token` until `pagination.next` is null.
+pub async fn google_search_google_jobs(configuration: &configuration::Configuration, q: &str, location: Option<&str>, gl: Option<&str>, hl: Option<&str>, language: Option<&str>, country: Option<&str>, domain: Option<&str>, job_type: Option<&str>, date_posted: Option<&str>, ltype: Option<&str>, chips: Option<&str>, uds: Option<&str>, uule: Option<&str>, lrad: Option<&str>, mode: Option<&str>, next_page_token: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchGoogleJobsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2532,11 +2556,44 @@ pub async fn google_search_google_jobs(configuration: &configuration::Configurat
     if let Some(ref local_var_str) = gl {
         local_var_req_builder = local_var_req_builder.query(&[("gl", &local_var_str.to_string())]);
     }
+    if let Some(ref local_var_str) = hl {
+        local_var_req_builder = local_var_req_builder.query(&[("hl", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = language {
+        local_var_req_builder = local_var_req_builder.query(&[("language", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = country {
+        local_var_req_builder = local_var_req_builder.query(&[("country", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = domain {
+        local_var_req_builder = local_var_req_builder.query(&[("domain", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_str) = job_type {
         local_var_req_builder = local_var_req_builder.query(&[("job_type", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = date_posted {
         local_var_req_builder = local_var_req_builder.query(&[("date_posted", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = ltype {
+        local_var_req_builder = local_var_req_builder.query(&[("ltype", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = chips {
+        local_var_req_builder = local_var_req_builder.query(&[("chips", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = uds {
+        local_var_req_builder = local_var_req_builder.query(&[("uds", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = uule {
+        local_var_req_builder = local_var_req_builder.query(&[("uule", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = lrad {
+        local_var_req_builder = local_var_req_builder.query(&[("lrad", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = mode {
+        local_var_req_builder = local_var_req_builder.query(&[("mode", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = next_page_token {
+        local_var_req_builder = local_var_req_builder.query(&[("next_page_token", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -2721,7 +2778,7 @@ pub async fn google_search_google_news(configuration: &configuration::Configurat
     }
 }
 
-/// Search Google Scholar for scholarly articles.  Each result ships with its doc ``id``, ``type`` badge ([BOOK]/[PDF]/...), wrapped ``inline_links`` (versions + cited_by + related), PDF ``resources`` list, and structured ``authors`` (with ``author_id`` for profiled authors — pipe straight into ``/scholar/author``). Envelope carries ``scholar_results`` alias (Scrapingdog parity), ``related_searches``, and matched ``profiles`` cards.
+/// Search Google Scholar for scholarly articles.  Each result ships with its doc ``id``, ``type`` badge ([BOOK]/[PDF]/...), wrapped ``inline_links`` (versions + cited_by + related), PDF ``resources`` list, and structured ``authors`` (with ``author_id`` for profiled authors — pipe straight into ``/scholar/author``). The envelope also carries the same list as ``scholar_results``, plus ``related_searches`` and matched ``profiles`` cards.
 pub async fn google_search_google_scholar(configuration: &configuration::Configuration, q: &str, hl: Option<&str>, as_ylo: Option<i32>, as_yhi: Option<i32>, as_sdt: Option<&str>, page: Option<i32>, num: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchGoogleScholarError>> {
     let local_var_configuration = configuration;
 
@@ -2870,7 +2927,8 @@ pub async fn google_search_google_videos(configuration: &configuration::Configur
     }
 }
 
-pub async fn google_search_hotels(configuration: &configuration::Configuration, q: &str, check_in: &str, check_out: &str, adults: Option<i32>, currency: Option<&str>, gl: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchHotelsError>> {
+/// Hotels for a place or hotel name and dates, with `suggested_stay` when Google suggests other dates. Price and star-class filters are not applied.
+pub async fn google_search_hotels(configuration: &configuration::Configuration, q: &str, check_in: &str, check_out: &str, adults: Option<i32>, children: Option<i32>, currency: Option<&str>, gl: Option<&str>, hl: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchHotelsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2884,11 +2942,17 @@ pub async fn google_search_hotels(configuration: &configuration::Configuration, 
     if let Some(ref local_var_str) = adults {
         local_var_req_builder = local_var_req_builder.query(&[("adults", &local_var_str.to_string())]);
     }
+    if let Some(ref local_var_str) = children {
+        local_var_req_builder = local_var_req_builder.query(&[("children", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_str) = currency {
         local_var_req_builder = local_var_req_builder.query(&[("currency", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = gl {
         local_var_req_builder = local_var_req_builder.query(&[("gl", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = hl {
+        local_var_req_builder = local_var_req_builder.query(&[("hl", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -2938,6 +3002,7 @@ pub async fn google_search_hotels(configuration: &configuration::Configuration, 
     }
 }
 
+/// Search Google Patents. A malformed `before`/`after` date is a 422.
 pub async fn google_search_patents(configuration: &configuration::Configuration, q: &str, page: Option<i32>, num: Option<i32>, sort: Option<&str>, inventor: Option<&str>, assignee: Option<&str>, country: Option<&str>, language: Option<&str>, status: Option<&str>, patent_type: Option<&str>, before: Option<&str>, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchPatentsError>> {
     let local_var_configuration = configuration;
 
@@ -3097,7 +3162,7 @@ pub async fn google_search_products(configuration: &configuration::Configuration
     }
 }
 
-/// Search Google Scholar for author profiles by name.
+/// Search Google Scholar for author profiles by name. No matching profile is a 404.
 pub async fn google_search_scholar_author_profiles(configuration: &configuration::Configuration, mauthors: &str, hl: Option<&str>, after_author: Option<&str>, before_author: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchScholarAuthorProfilesError>> {
     let local_var_configuration = configuration;
 

@@ -202,7 +202,7 @@ Name | Type | Description  | Required | Notes
 **sqft_min** | Option<**i32**> | US only |  |
 **sqft_max** | Option<**i32**> | US only |  |
 **property_type** | Option<**String**> | US only, CSV of property types |  |
-**sort** | Option<**String**> | relevant | newest | price_low | price_high | photo_count |  |[default to relevant]
+**sort** | Option<**String**> | relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and `newest` means) most recently sold first. |  |[default to relevant]
 **page** | Option<**i32**> |  |  |[default to 1]
 **limit** | Option<**i32**> |  |  |
 **lat_min** | Option<**f64**> | CA bbox south |  |

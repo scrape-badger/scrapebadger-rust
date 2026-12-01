@@ -442,7 +442,7 @@ pub async fn redfin_region_address_suggestions(configuration: &configuration::Co
     }
 }
 
-/// Search Redfin for for-sale / for-rent / recently-sold properties.
+/// Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
 pub async fn redfin_search_properties(configuration: &configuration::Configuration, location: &str, page: Option<i32>, sort: Option<&str>, price_min: Option<i32>, price_max: Option<i32>, beds_min: Option<i32>, baths_min: Option<f64>, home_type: Option<&str>, sqft_min: Option<i32>, sqft_max: Option<i32>, lot_min: Option<i32>, lot_max: Option<i32>, year_built_min: Option<i32>, year_built_max: Option<i32>, max_days_on_market: Option<i32>, north: Option<f64>, south: Option<f64>, east: Option<f64>, west: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinSearchPropertiesError>> {
     let local_var_configuration = configuration;
 

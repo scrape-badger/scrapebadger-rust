@@ -267,7 +267,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value bing_web_search(query, market, count, offset, safe_search, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Web search
 
-Bing web SERP — organic results, ads, related searches and total count.
+Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its `block` on the page (top, middle, bottom or right). `total_results` is null when Bing shows no result count.
 
 ### Parameters
 

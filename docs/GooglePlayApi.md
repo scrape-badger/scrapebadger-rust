@@ -62,7 +62,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value google_play_get_app_detail(app_id, country, lang, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get app detail
 
-Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what's-new.
+Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what's-new.  `developer.developer_id` is the id from the app's developer link: numeric where Play has a custom developer page, otherwise the developer name (e.g. \"Spotify AB\"). Pass it as-is to `/developers/{developer}`. `version` and `android_version_text` can be \"Varies with device\"; `android_version` is then null.
 
 ### Parameters
 
@@ -139,7 +139,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value google_play_get_app_reviews(app_id, country, lang, sort, count, page_token, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get app reviews
 
-Paginated app reviews via the Play batchexecute RPC.
+Paginated app reviews: send `next_page_token` back as `page_token` for the next page.
 
 ### Parameters
 
@@ -188,7 +188,7 @@ A developer's published apps.
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**developer** | **String** | Developer name or numeric id | [required] |
+**developer** | **String** | Developer name or numeric id: `developer.developer_id` from app detail | [required] |
 **country** | Option<**String**> | Play storefront country (gl), ISO 3166-1 alpha-2, e.g. 'US' |  |[default to US]
 **lang** | Option<**String**> | Play content language (hl), e.g. 'en' or 'pt-BR' |  |[default to en]
 **num** | Option<**i32**> | Max apps; follows rail continuations above the page's directly-rendered slice |  |[default to 100]
@@ -332,7 +332,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value google_play_search_apps(query, country, lang, price, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Search apps
 
-Search Google Play for apps and games (the ~30 server-rendered results; Play exposes no page parameter).
+Search Google Play for apps and games (Play's first ~30 results; Play has no further pages).
 
 ### Parameters
 

@@ -1058,7 +1058,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value youtube_stream_formats(video_id, client, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Stream formats
 
-Stream/format metadata (best-effort; media URLs may be PO-token gated).
+Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
 
 ### Parameters
 

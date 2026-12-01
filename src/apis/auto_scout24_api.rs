@@ -89,7 +89,7 @@ pub async fn autoscout24_check_autoscout24_health(configuration: &configuration:
     }
 }
 
-/// Full public vehicle specifications, equipment, photos, price and seller data.  Exactly one of url or listing_id is required. Supported markets match /markets. Successful detail costs 10 credits; removed or missing listings return an unbilled 404. Invalid inputs return 422 and source failures 503.
+/// Full public vehicle specifications, equipment, photos, price and seller data.  Exactly one of url or listing_id is required. Supported markets match /markets. Successful detail costs 10 credits; removed, sold or missing listings return an unbilled 404. Invalid inputs return 422 and source failures 503.
 pub async fn autoscout24_get_listing(configuration: &configuration::Configuration, url: Option<&str>, listing_id: Option<&str>, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AutoScout24ListingResponse, Error<Autoscout24GetListingError>> {
     let local_var_configuration = configuration;
 
