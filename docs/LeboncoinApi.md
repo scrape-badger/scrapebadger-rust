@@ -409,9 +409,9 @@ Search Leboncoin classifieds (France; scope by region/department/city).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **text** | Option<**String**> | Free-text query |  |
-**category** | Option<**String**> | Category id (see /categories) |  |
-**region_id** | Option<**String**> | Region id (see /regions) |  |
-**department_id** | Option<**String**> | Department id, e.g. 75 |  |
+**category** | Option<**String**> | Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. |  |
+**region_id** | Option<**String**> | Region id, key or name from /regions, e.g. 12 or Ile-de-France |  |
+**department_id** | Option<**String**> | Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id=9). |  |
 **city** | Option<**String**> |  |  |
 **zipcode** | Option<**String**> |  |  |
 **price_min** | Option<**i32**> |  |  |

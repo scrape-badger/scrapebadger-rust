@@ -1277,7 +1277,7 @@ pub async fn google_google_lens_visual_search(configuration: &configuration::Con
     }
 }
 
-/// Organic results and related searches only. Costs 10 credits per successful uncached request, compared with 20 credits for regular Google Search. Light always skips rich SERP blocks; mode and ai_overview cannot enable them.
+/// Google web results only: organic results, each with the result's own URL.  Costs 10 credits per successful request, compared with 20 credits for Google Search. Failed requests are not billed. A typical response takes about 1 second.  The JSON has `search_parameters`, `search_metadata`, `search_information` (`query_displayed`, `url`), `organic_results` and `pagination` (`current`). Each organic result has `position`, `title`, `link`, `displayed_link`, `snippet`, `rank` and `page_rank`. Fields without a value are left out, never null, so a result can lack `displayed_link` or `snippet`. `organic_results` is `[]` when Google has no results for the query.  `link` is always the result's own URL. Light results have no `link_token`, so they never need `POST /v1/google/resolve`.  `num` (1-100), `start`, `site:` and `inurl:`, location (`location`, `uule`, or `lat`/`lon`/`radius`), `gl`, `hl`, `safe`, `tbs`, `lr`, `cr`, `nfpr`, `filter` and the `as_*` parameters all apply. `device` and `user_agent` are echoed in `search_metadata` but do not change the results. `output=html` returns Google's results page HTML instead of JSON.  Light has no ads, Knowledge Graph, AI Overview, People Also Ask, local results, news, videos or related searches: use `GET /v1/google/search` for those. `tbm`, `udm` other than `14` or `web`, `ludocid`, `lsig`, `kgmid`, `ibp` and `uds` answer 422. A 503 with `Retry-After: 1` means the results could not be fetched this time. It is not billed, so retry.
 pub async fn google_google_light_web_search(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, hl: Option<&str>, num: Option<i32>, start: Option<i32>, domain: Option<&str>, location: Option<&str>, uule: Option<&str>, lr: Option<&str>, tbs: Option<&str>, safe: Option<&str>, filter: Option<i32>, nfpr: Option<i32>, require_resolved_links: Option<bool>, output: Option<&str>, oq: Option<&str>, sourceid: Option<&str>, ie: Option<&str>, google_domain: Option<&str>, lat: Option<f64>, lon: Option<f64>, radius: Option<f64>, color_scheme: Option<&str>, tbm: Option<&str>, udm: Option<&str>, no_cache: Option<bool>, as_dt: Option<&str>, as_epq: Option<&str>, as_eq: Option<&str>, as_lq: Option<&str>, as_nlo: Option<&str>, as_nhi: Option<&str>, as_oq: Option<&str>, as_q: Option<&str>, as_qdr: Option<&str>, as_rq: Option<&str>, as_sitesearch: Option<&str>, device: Option<&str>, user_agent: Option<&str>, cr: Option<&str>, ludocid: Option<&str>, lsig: Option<&str>, kgmid: Option<&str>, si: Option<&str>, ibp: Option<&str>, uds: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleLightWebSearchError>> {
     let local_var_configuration = configuration;
 
@@ -2421,7 +2421,7 @@ pub async fn google_related_topics_queries(configuration: &configuration::Config
     }
 }
 
-/// Get the URLs of search results whose `link` is still a Google redirect. Costs 0 credits.  Google hides a result's URL behind a redirect (`https://www.google.com/goto?url=...`) and paces how fast a result page's links can be followed. `GET /v1/google/search` and `GET /v1/google/light/search` give every organic result whose `link` is still such a redirect a `link_token` and `retry_after_seconds` (0 means it can be resolved right away). Both are null on a result whose `link` is already the real URL. Send the results that have a `link_token` here, 1 to 25 per call.  Each row comes back in the order sent, in one of three states:  - Resolved: `link` is the result's own URL and there is no `link_token`. - Not ready: `link_token` is the token to send next time (it can differ from the one   sent) and `retry_after_seconds` is how long to wait, at least 1. - Failed: `link_token` and `error`. Do not send this token again.  The top-level `retry_after_seconds` is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each `retry_after_seconds`, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
+/// Get the URLs of search results whose `link` is still a Google redirect. Costs 0 credits.  Google hides a result's URL behind a redirect (`https://www.google.com/goto?url=...`) and paces how fast a result page's links can be followed. `GET /v1/google/search` gives every organic result whose `link` is still such a redirect a `link_token` and `retry_after_seconds` (0 means it can be resolved right away). Both are null on a result whose `link` is already the real URL. Send the results that have a `link_token` here, 1 to 25 per call. `GET /v1/google/light/search` results always carry their own URL and never need this endpoint.  Each row comes back in the order sent, in one of three states:  - Resolved: `link` is the result's own URL and there is no `link_token`. - Not ready: `link_token` is the token to send next time (it can differ from the one   sent) and `retry_after_seconds` is how long to wait, at least 1. - Failed: `link_token` and `error`. Do not send this token again.  The top-level `retry_after_seconds` is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each `retry_after_seconds`, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
 pub async fn google_resolve(configuration: &configuration::Configuration, google_resolve_request: models::GoogleResolveRequest) -> Result<models::GoogleResolveResponse, Error<GoogleResolveError>> {
     let local_var_configuration = configuration;
 
@@ -2643,7 +2643,7 @@ pub async fn google_search_google_jobs(configuration: &configuration::Configurat
     }
 }
 
-pub async fn google_search_google_maps_places(configuration: &configuration::Configuration, q: &str, ll: Option<&str>, gl: Option<&str>, hl: Option<&str>, start: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchGoogleMapsPlacesError>> {
+pub async fn google_search_google_maps_places(configuration: &configuration::Configuration, q: &str, ll: Option<&str>, gl: Option<&str>, hl: Option<&str>, start: Option<i32>, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchGoogleMapsPlacesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2663,6 +2663,9 @@ pub async fn google_search_google_maps_places(configuration: &configuration::Con
     }
     if let Some(ref local_var_str) = start {
         local_var_req_builder = local_var_req_builder.query(&[("start", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -2927,8 +2930,8 @@ pub async fn google_search_google_videos(configuration: &configuration::Configur
     }
 }
 
-/// Hotels for a place or hotel name and dates, with `suggested_stay` when Google suggests other dates. Price and star-class filters are not applied.
-pub async fn google_search_hotels(configuration: &configuration::Configuration, q: &str, check_in: &str, check_out: &str, adults: Option<i32>, children: Option<i32>, currency: Option<&str>, gl: Option<&str>, hl: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchHotelsError>> {
+/// Hotels for a place or hotel name and dates, with `suggested_stay` when Google suggests other dates. `sort_by`, `min_price`/`max_price` and `hotel_class` filter and order the list the way Google Hotels' own filters do; rates come in `currency`. A value Google cannot apply is a 422.
+pub async fn google_search_hotels(configuration: &configuration::Configuration, q: &str, check_in: &str, check_out: &str, adults: Option<i32>, children: Option<i32>, currency: Option<&str>, gl: Option<&str>, hl: Option<&str>, sort_by: Option<&str>, min_price: Option<i32>, max_price: Option<i32>, hotel_class: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchHotelsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2953,6 +2956,18 @@ pub async fn google_search_hotels(configuration: &configuration::Configuration, 
     }
     if let Some(ref local_var_str) = hl {
         local_var_req_builder = local_var_req_builder.query(&[("hl", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort_by {
+        local_var_req_builder = local_var_req_builder.query(&[("sort_by", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = min_price {
+        local_var_req_builder = local_var_req_builder.query(&[("min_price", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = max_price {
+        local_var_req_builder = local_var_req_builder.query(&[("max_price", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = hotel_class {
+        local_var_req_builder = local_var_req_builder.query(&[("hotel_class", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);

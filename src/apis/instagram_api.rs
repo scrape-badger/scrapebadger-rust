@@ -255,7 +255,8 @@ pub async fn instagram_about_this_account(configuration: &configuration::Configu
     }
 }
 
-pub async fn instagram_blended_top_search(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramBlendedTopSearchError>> {
+/// Top results for a keyword: the posts Instagram's search shows for it, under `media_grid.sections[].layout_content.fill_items[].media`. Pass `next_cursor` back as `cursor` for the next page. An unbilled 503 means no results could be read right now; retry later.
+pub async fn instagram_blended_top_search(configuration: &configuration::Configuration, query: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramBlendedTopSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -264,6 +265,9 @@ pub async fn instagram_blended_top_search(configuration: &configuration::Configu
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
     local_var_req_builder = local_var_req_builder.query(&[("query", &query.to_string())]);
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
     }
@@ -1210,7 +1214,7 @@ pub async fn instagram_health_head(configuration: &configuration::Configuration,
     }
 }
 
-/// Recent posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
+/// Posts for a hashtag, newest first. Instagram no longer lists a hashtag's posts by date: this returns the posts Instagram shows for `#tag` (as `top` does), each page ordered by `taken_at`, newest first. An unbilled 503 means they can't be read right now; retry later.
 pub async fn instagram_recent_hashtag_posts(configuration: &configuration::Configuration, tag: &str, amount: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramRecentHashtagPostsError>> {
     let local_var_configuration = configuration;
 
@@ -1443,7 +1447,7 @@ pub async fn instagram_search_users(configuration: &configuration::Configuration
     }
 }
 
-/// Top posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
+/// Top posts for a hashtag: the posts Instagram shows for `#tag`, in its order. An unbilled 503 means they can't be read right now; retry later.
 pub async fn instagram_top_hashtag_posts(configuration: &configuration::Configuration, tag: &str, amount: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramTopHashtagPostsError>> {
     let local_var_configuration = configuration;
 

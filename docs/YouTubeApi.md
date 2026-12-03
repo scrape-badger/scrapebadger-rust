@@ -952,7 +952,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **query** | **String** | Search keywords | [required] |
 **r#type** | Option<**String**> | video|channel|playlist|movie|all |  |
-**sort_by** | Option<**String**> | relevance|date|views|rating |  |
+**sort_by** | Option<**String**> | relevance|views (YouTube's Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads |  |
 **upload_date** | Option<**String**> | hour|today|week|month|year |  |
 **duration** | Option<**String**> | short|medium|long |  |
 **features** | Option<**String**> | hd,4k,360,vr180,3d,hdr,cc,subtitles,live |  |
