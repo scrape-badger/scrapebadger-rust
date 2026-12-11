@@ -136,6 +136,7 @@ pub mod results_api;
 pub mod rufus_api;
 pub mod target_api;
 pub mod tik_tok_api;
+pub mod trustpilot_api;
 pub mod twitter_api;
 pub mod vinted_api;
 pub mod wallapop_api;

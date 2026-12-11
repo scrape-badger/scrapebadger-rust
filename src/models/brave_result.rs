@@ -28,7 +28,7 @@ pub struct BraveResult {
     #[serde(rename = "site_name", skip_serializing_if = "Option::is_none")]
     pub site_name: Option<Box<models::SiteName>>,
     #[serde(rename = "language", skip_serializing_if = "Option::is_none")]
-    pub language: Option<Box<models::Language>>,
+    pub language: Option<Box<models::Language1>>,
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<Box<models::Type>>,
     #[serde(rename = "subtype", skip_serializing_if = "Option::is_none")]
@@ -64,7 +64,7 @@ pub struct BraveResult {
     #[serde(rename = "organization", skip_serializing_if = "Option::is_none")]
     pub organization: Option<Box<models::Organization>>,
     #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
-    pub location: Option<Box<models::Location>>,
+    pub location: Option<Box<models::Location1>>,
     #[serde(rename = "product", skip_serializing_if = "Option::is_none")]
     pub product: Option<Box<models::Product1>>,
     #[serde(rename = "product_cluster", skip_serializing_if = "Option::is_none")]
@@ -74,7 +74,7 @@ pub struct BraveResult {
     #[serde(rename = "recipe", skip_serializing_if = "Option::is_none")]
     pub recipe: Option<Box<models::Recipe>>,
     #[serde(rename = "review", skip_serializing_if = "Option::is_none")]
-    pub review: Option<Box<models::Review>>,
+    pub review: Option<Box<models::Review1>>,
     #[serde(rename = "software", skip_serializing_if = "Option::is_none")]
     pub software: Option<Box<models::Software>>,
     #[serde(rename = "faq", skip_serializing_if = "Option::is_none")]

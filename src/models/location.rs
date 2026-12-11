@@ -13,11 +13,23 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Location {
+    #[serde(rename = "address", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub address: Option<Option<String>>,
+    #[serde(rename = "city", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub city: Option<Option<String>>,
+    #[serde(rename = "zip_code", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub zip_code: Option<Option<String>>,
+    #[serde(rename = "country", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub country: Option<Option<String>>,
 }
 
 impl Location {
     pub fn new() -> Location {
         Location {
+            address: None,
+            city: None,
+            zip_code: None,
+            country: None,
         }
     }
 }

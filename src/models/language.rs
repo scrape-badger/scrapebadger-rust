@@ -13,11 +13,20 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Language {
+    #[serde(rename = "code")]
+    pub code: String,
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "review_count")]
+    pub review_count: i32,
 }
 
 impl Language {
-    pub fn new() -> Language {
+    pub fn new(code: String, name: String, review_count: i32) -> Language {
         Language {
+            code,
+            name,
+            review_count,
         }
     }
 }

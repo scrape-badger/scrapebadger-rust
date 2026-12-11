@@ -13,11 +13,59 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Review {
+    #[serde(rename = "id")]
+    pub id: String,
+    #[serde(rename = "url")]
+    pub url: String,
+    #[serde(rename = "title", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub title: Option<Option<String>>,
+    #[serde(rename = "text")]
+    pub text: String,
+    #[serde(rename = "rating")]
+    pub rating: i32,
+    #[serde(rename = "language", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub language: Option<Option<String>>,
+    #[serde(rename = "published_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub published_at: Option<Option<String>>,
+    #[serde(rename = "experienced_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub experienced_at: Option<Option<String>>,
+    #[serde(rename = "updated_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<Option<String>>,
+    #[serde(rename = "likes")]
+    pub likes: i32,
+    #[serde(rename = "source", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub source: Option<Option<String>>,
+    #[serde(rename = "is_verified")]
+    pub is_verified: bool,
+    #[serde(rename = "verification_level", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub verification_level: Option<Option<String>>,
+    #[serde(rename = "verification_source", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub verification_source: Option<Option<String>>,
+    #[serde(rename = "consumer")]
+    pub consumer: models::Consumer,
+    #[serde(rename = "reply", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub reply: Option<Option<models::Reply>>,
 }
 
 impl Review {
-    pub fn new() -> Review {
+    pub fn new(id: String, url: String, text: String, rating: i32, likes: i32, is_verified: bool, consumer: models::Consumer) -> Review {
         Review {
+            id,
+            url,
+            title: None,
+            text,
+            rating,
+            language: None,
+            published_at: None,
+            experienced_at: None,
+            updated_at: None,
+            likes,
+            source: None,
+            is_verified,
+            verification_level: None,
+            verification_source: None,
+            consumer,
+            reply: None,
         }
     }
 }
