@@ -287,7 +287,7 @@ Name | Type | Description  | Required | Notes
 > serde_json::Value vinted_read_vinted_mobile_data(operation, vinted_mobile_read_request, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Read Vinted mobile data
 
-Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted's own JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
+Read catalog, listing, seller, review, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted's own JSON under data. One credit.
 
 ### Parameters
 
