@@ -47,6 +47,14 @@ pub enum AllegroGetProductReviewsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`allegro_get_representative_offer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AllegroGetRepresentativeOfferError {
+    Status422(models::HttpValidationError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`allegro_get_seller_offers`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -368,6 +376,66 @@ pub async fn allegro_get_product_reviews(configuration: &configuration::Configur
     }
 }
 
+/// Resolve the offer selected by Allegro for this product and market. 5 credits. A missing offer returns 404 at no charge.
+pub async fn allegro_get_representative_offer(configuration: &configuration::Configuration, product_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroRepresentativeOffer, Error<AllegroGetRepresentativeOfferError>> {
+    let local_var_configuration = configuration;
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/allegro/products/{product_id}/representative-offer", local_var_configuration.base_path, product_id=crate::apis::urlencode(product_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = market {
+        local_var_req_builder = local_var_req_builder.query(&[("market", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = r#async {
+        local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = async_wait {
+        local_var_req_builder = local_var_req_builder.query(&[("async_wait", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = callback_url {
+        local_var_req_builder = local_var_req_builder.query(&[("callback_url", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = idempotency_key2 {
+        local_var_req_builder = local_var_req_builder.query(&[("idempotency_key", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(local_var_param_value) = prefer {
+        local_var_req_builder = local_var_req_builder.header("Prefer", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = x_callback_url {
+        local_var_req_builder = local_var_req_builder.header("X-Callback-URL", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = idempotency_key {
+        local_var_req_builder = local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
+    }
+    if let Some(ref local_var_apikey) = local_var_configuration.api_key {
+        let local_var_key = local_var_apikey.key.clone();
+        let local_var_value = match local_var_apikey.prefix {
+            Some(ref local_var_prefix) => format!("{} {}", local_var_prefix, local_var_key),
+            None => local_var_key,
+        };
+        local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = local_var_client.execute(local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<AllegroGetRepresentativeOfferError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
 /// Browse the inventory of a seller by their Allegro login. 5 credits. Empty lists are free.
 pub async fn allegro_get_seller_offers(configuration: &configuration::Configuration, login: &str, market: Option<&str>, page: Option<i32>, sort: Option<&str>, min_price: Option<&str>, max_price: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroPage, Error<AllegroGetSellerOffersError>> {
     let local_var_configuration = configuration;
@@ -621,8 +689,8 @@ pub async fn allegro_get_suggestions(configuration: &configuration::Configuratio
     }
 }
 
-/// Page through product reviews by UUID with star filters, pros, cons and feature sentiment. 5 credits. Empty lists are free.
-pub async fn allegro_list_product_reviews(configuration: &configuration::Configuration, product_id: &str, market: Option<&str>, page: Option<i32>, rating: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroOpinions, Error<AllegroListProductReviewsError>> {
+/// Page through product reviews by UUID. Filter by rating or feature and sentiment. Sort by newest or most helpful. 5 credits. Empty lists are free.
+pub async fn allegro_list_product_reviews(configuration: &configuration::Configuration, product_id: &str, market: Option<&str>, page: Option<i32>, rating: Option<i32>, sort: Option<&str>, feature_id: Option<&str>, sentiment: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroOpinions, Error<AllegroListProductReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -638,6 +706,15 @@ pub async fn allegro_list_product_reviews(configuration: &configuration::Configu
     }
     if let Some(ref local_var_str) = rating {
         local_var_req_builder = local_var_req_builder.query(&[("rating", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort {
+        local_var_req_builder = local_var_req_builder.query(&[("sort", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = feature_id {
+        local_var_req_builder = local_var_req_builder.query(&[("feature_id", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sentiment {
+        local_var_req_builder = local_var_req_builder.query(&[("sentiment", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);

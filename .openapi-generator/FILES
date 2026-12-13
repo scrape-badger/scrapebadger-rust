@@ -17,6 +17,7 @@ docs/AllegroBreadcrumb.md
 docs/AllegroCategoryNode.md
 docs/AllegroDetail.md
 docs/AllegroFeature.md
+docs/AllegroFeatureMention.md
 docs/AllegroGalleryImage.md
 docs/AllegroItem.md
 docs/AllegroOpinion.md
@@ -26,6 +27,7 @@ docs/AllegroRatedOffer.md
 docs/AllegroRating.md
 docs/AllegroRatingBucket.md
 docs/AllegroRatings.md
+docs/AllegroRepresentativeOffer.md
 docs/AllegroReview.md
 docs/AllegroReviews.md
 docs/AllegroSellerSummary.md
@@ -375,6 +377,7 @@ src/models/allegro_breadcrumb.rs
 src/models/allegro_category_node.rs
 src/models/allegro_detail.rs
 src/models/allegro_feature.rs
+src/models/allegro_feature_mention.rs
 src/models/allegro_gallery_image.rs
 src/models/allegro_item.rs
 src/models/allegro_opinion.rs
@@ -384,6 +387,7 @@ src/models/allegro_rated_offer.rs
 src/models/allegro_rating.rs
 src/models/allegro_rating_bucket.rs
 src/models/allegro_ratings.rs
+src/models/allegro_representative_offer.rs
 src/models/allegro_review.rs
 src/models/allegro_reviews.rs
 src/models/allegro_seller_summary.rs

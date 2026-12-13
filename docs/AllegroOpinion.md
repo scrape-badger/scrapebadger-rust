@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **body** | **String** |  | 
 **published_at** | **String** |  | 
 **published_utc** | **f64** |  | 
+**feature_mentions** | Option<[**Vec<models::AllegroFeatureMention>**](AllegroFeatureMention.md)> |  | [optional]
 **helpful_percent** | Option<**f64**> |  | [optional]
 **unhelpful_percent** | Option<**f64**> |  | [optional]
 **flags** | **Vec<String>** |  | 

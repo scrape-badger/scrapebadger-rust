@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**allegro_get_offer**](AllegroApi.md#allegro_get_offer) | **GET** /v1/allegro/offers/{offer_id} | Get offer
 [**allegro_get_product_offers**](AllegroApi.md#allegro_get_product_offers) | **GET** /v1/allegro/products/{product}/offers | Get product offers
 [**allegro_get_product_reviews**](AllegroApi.md#allegro_get_product_reviews) | **GET** /v1/allegro/offers/{offer_id}/reviews | Get product reviews
+[**allegro_get_representative_offer**](AllegroApi.md#allegro_get_representative_offer) | **GET** /v1/allegro/products/{product_id}/representative-offer | Get representative offer
 [**allegro_get_seller_offers**](AllegroApi.md#allegro_get_seller_offers) | **GET** /v1/allegro/sellers/{login}/offers | Get seller offers
 [**allegro_get_seller_shop**](AllegroApi.md#allegro_get_seller_shop) | **GET** /v1/allegro/sellers/{login}/shop | Get seller shop
 [**allegro_get_seller_summary**](AllegroApi.md#allegro_get_seller_summary) | **GET** /v1/allegro/sellers/{login}/summary | Get seller summary
@@ -165,6 +166,44 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::AllegroReviews**](AllegroReviews.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## allegro_get_representative_offer
+
+> models::AllegroRepresentativeOffer allegro_get_representative_offer(product_id, market, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+Get representative offer
+
+Resolve the offer selected by Allegro for this product and market. 5 credits. A missing offer returns 404 at no charge.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**product_id** | **String** |  | [required] |
+**market** | Option<**String**> | Storefront. Prices are in PLN, CZK, EUR or HUF respectively. |  |[default to pl]
+**prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
+**x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
+**idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
+**r#async** | Option<**bool**> | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper. |  |
+**async_wait** | Option<**i32**> | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper. |  |
+**callback_url** | Option<**String**> | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper. |  |
+**idempotency_key2** | Option<**String**> | Query form of `Idempotency-Key`. Not sent to the scraper. |  |
+
+### Return type
+
+[**models::AllegroRepresentativeOffer**](AllegroRepresentativeOffer.md)
 
 ### Authorization
 
@@ -336,10 +375,10 @@ Name | Type | Description  | Required | Notes
 
 ## allegro_list_product_reviews
 
-> models::AllegroOpinions allegro_list_product_reviews(product_id, market, page, rating, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> models::AllegroOpinions allegro_list_product_reviews(product_id, market, page, rating, sort, feature_id, sentiment, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 List product reviews
 
-Page through product reviews by UUID with star filters, pros, cons and feature sentiment. 5 credits. Empty lists are free.
+Page through product reviews by UUID. Filter by rating or feature and sentiment. Sort by newest or most helpful. 5 credits. Empty lists are free.
 
 ### Parameters
 
@@ -350,6 +389,9 @@ Name | Type | Description  | Required | Notes
 **market** | Option<**String**> | Storefront. Prices are in PLN, CZK, EUR or HUF respectively. |  |[default to pl]
 **page** | Option<**i32**> |  |  |[default to 1]
 **rating** | Option<**i32**> |  |  |
+**sort** | Option<**String**> |  |  |
+**feature_id** | Option<**String**> |  |  |
+**sentiment** | Option<**String**> |  |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
