@@ -37,6 +37,64 @@ pub struct AllegroDetail {
     pub rating_count: Option<i32>,
     #[serde(rename = "parameters")]
     pub parameters: std::collections::HashMap<String, Vec<String>>,
+    #[serde(rename = "offer_status", skip_serializing_if = "Option::is_none")]
+    pub offer_status: Option<String>,
+    #[serde(rename = "original_title", skip_serializing_if = "Option::is_none")]
+    pub original_title: Option<String>,
+    #[serde(rename = "buy_now", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub buy_now: Option<Option<bool>>,
+    #[serde(rename = "buyer_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub buyer_count: Option<Option<i32>>,
+    #[serde(rename = "offer_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub offer_count: Option<Option<i32>>,
+    #[serde(rename = "product_offers_url", skip_serializing_if = "Option::is_none")]
+    pub product_offers_url: Option<String>,
+    #[serde(rename = "dispatch_country", skip_serializing_if = "Option::is_none")]
+    pub dispatch_country: Option<String>,
+    #[serde(rename = "dispatch_country_name", skip_serializing_if = "Option::is_none")]
+    pub dispatch_country_name: Option<String>,
+    #[serde(rename = "foreign_dispatch", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub foreign_dispatch: Option<Option<bool>>,
+    #[serde(rename = "handling_time_label", skip_serializing_if = "Option::is_none")]
+    pub handling_time_label: Option<String>,
+    #[serde(rename = "cheapest_delivery_price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub cheapest_delivery_price: Option<Option<String>>,
+    #[serde(rename = "price_with_delivery_label", skip_serializing_if = "Option::is_none")]
+    pub price_with_delivery_label: Option<String>,
+    #[serde(rename = "warranty_period_label", skip_serializing_if = "Option::is_none")]
+    pub warranty_period_label: Option<String>,
+    #[serde(rename = "warranty_type_label", skip_serializing_if = "Option::is_none")]
+    pub warranty_type_label: Option<String>,
+    #[serde(rename = "implied_warranty_period_label", skip_serializing_if = "Option::is_none")]
+    pub implied_warranty_period_label: Option<String>,
+    #[serde(rename = "business_implied_warranty_period_label", skip_serializing_if = "Option::is_none")]
+    pub business_implied_warranty_period_label: Option<String>,
+    #[serde(rename = "withdrawal_period_label", skip_serializing_if = "Option::is_none")]
+    pub withdrawal_period_label: Option<String>,
+    #[serde(rename = "return_cost_label", skip_serializing_if = "Option::is_none")]
+    pub return_cost_label: Option<String>,
+    #[serde(rename = "seller_company_verified", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub seller_company_verified: Option<Option<bool>>,
+    #[serde(rename = "seller_positive_count_last_year", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub seller_positive_count_last_year: Option<Option<i32>>,
+    #[serde(rename = "seller_negative_count_last_year", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub seller_negative_count_last_year: Option<Option<i32>>,
+    #[serde(rename = "seller_positive_percent_last_year", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub seller_positive_percent_last_year: Option<Option<f64>>,
+    #[serde(rename = "seller_negative_percent_last_year", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub seller_negative_percent_last_year: Option<Option<f64>>,
+    #[serde(rename = "started_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub started_at: Option<Option<String>>,
+    #[serde(rename = "started_utc", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub started_utc: Option<Option<f64>>,
+    #[serde(rename = "ending_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub ending_at: Option<Option<String>>,
+    #[serde(rename = "ending_utc", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub ending_utc: Option<Option<f64>>,
+    #[serde(rename = "ended_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub ended_at: Option<Option<String>>,
+    #[serde(rename = "ended_utc", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub ended_utc: Option<Option<f64>>,
     #[serde(rename = "product_name", skip_serializing_if = "Option::is_none")]
     pub product_name: Option<String>,
     #[serde(rename = "seller_logo", skip_serializing_if = "Option::is_none")]
@@ -132,6 +190,35 @@ impl AllegroDetail {
             rating,
             rating_count,
             parameters,
+            offer_status: None,
+            original_title: None,
+            buy_now: None,
+            buyer_count: None,
+            offer_count: None,
+            product_offers_url: None,
+            dispatch_country: None,
+            dispatch_country_name: None,
+            foreign_dispatch: None,
+            handling_time_label: None,
+            cheapest_delivery_price: None,
+            price_with_delivery_label: None,
+            warranty_period_label: None,
+            warranty_type_label: None,
+            implied_warranty_period_label: None,
+            business_implied_warranty_period_label: None,
+            withdrawal_period_label: None,
+            return_cost_label: None,
+            seller_company_verified: None,
+            seller_positive_count_last_year: None,
+            seller_negative_count_last_year: None,
+            seller_positive_percent_last_year: None,
+            seller_negative_percent_last_year: None,
+            started_at: None,
+            started_utc: None,
+            ending_at: None,
+            ending_utc: None,
+            ended_at: None,
+            ended_utc: None,
             product_name: None,
             seller_logo: None,
             pharmacy: None,

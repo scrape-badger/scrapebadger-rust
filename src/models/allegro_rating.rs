@@ -13,6 +13,20 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AllegroRating {
+    #[serde(rename = "translated_comment", skip_serializing_if = "Option::is_none")]
+    pub translated_comment: Option<String>,
+    #[serde(rename = "translation_language", skip_serializing_if = "Option::is_none")]
+    pub translation_language: Option<String>,
+    #[serde(rename = "seller_reply", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub seller_reply: Option<Option<Box<models::AllegroSellerReply>>>,
+    #[serde(rename = "edited_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub edited_at: Option<Option<String>>,
+    #[serde(rename = "edited_utc", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub edited_utc: Option<Option<f64>>,
+    #[serde(rename = "exclusion_code", skip_serializing_if = "Option::is_none")]
+    pub exclusion_code: Option<String>,
+    #[serde(rename = "exclusion_description", skip_serializing_if = "Option::is_none")]
+    pub exclusion_description: Option<String>,
     #[serde(rename = "id")]
     pub id: String,
     #[serde(rename = "recommended")]
@@ -42,6 +56,13 @@ pub struct AllegroRating {
 impl AllegroRating {
     pub fn new(id: String, recommended: bool, comment: String, language: String, rated_again: bool, excluded: bool, reasons: Option<Vec<String>>, offers: Option<Vec<models::AllegroRatedOffer>>, created_at: String, created_utc: f64, updated_at: Option<String>, updated_utc: Option<f64>) -> AllegroRating {
         AllegroRating {
+            translated_comment: None,
+            translation_language: None,
+            seller_reply: None,
+            edited_at: None,
+            edited_utc: None,
+            exclusion_code: None,
+            exclusion_description: None,
             id,
             recommended,
             comment,

@@ -44,6 +44,8 @@ pub mod allegro_review;
 pub use self::allegro_review::AllegroReview;
 pub mod allegro_reviews;
 pub use self::allegro_reviews::AllegroReviews;
+pub mod allegro_seller_reply;
+pub use self::allegro_seller_reply::AllegroSellerReply;
 pub mod allegro_seller_summary;
 pub use self::allegro_seller_summary::AllegroSellerSummary;
 pub mod allegro_shipping_option;
