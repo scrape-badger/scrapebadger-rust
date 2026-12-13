@@ -16,6 +16,13 @@ Name | Type | Description | Notes
 **rating** | Option<**f64**> |  | 
 **rating_count** | Option<**i32**> |  | 
 **parameters** | [**std::collections::HashMap<String, Vec<String>>**](Vec.md) |  | 
+**large_image** | Option<**String**> |  | [optional][default to ]
+**bundle_label** | Option<**String**> |  | [optional][default to ]
+**variants_label** | Option<**String**> |  | [optional][default to ]
+**dispatch_labels** | Option<**Vec<String>**> |  | [optional]
+**smart_labels** | Option<**Vec<String>**> |  | [optional]
+**energy_label_icon** | Option<**String**> |  | [optional][default to ]
+**promotion_emphasized** | Option<**bool**> |  | [optional]
 **product_name** | **String** |  | 
 **representative_offer_id** | **String** |  | 
 **product_url** | **String** |  | 

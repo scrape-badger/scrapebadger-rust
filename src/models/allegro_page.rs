@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AllegroPage {
+    /// Localized suggested category hierarchy, from root to leaf.
+    #[serde(rename = "suggested_category_path", skip_serializing_if = "Option::is_none")]
+    pub suggested_category_path: Option<Vec<models::AllegroCategoryNode>>,
     #[serde(rename = "search_phrase")]
     pub search_phrase: String,
     #[serde(rename = "order")]
@@ -44,6 +47,7 @@ pub struct AllegroPage {
 impl AllegroPage {
     pub fn new(search_phrase: String, order: String, available_count: Option<i32>, products_count: Option<i32>, applied_filters_count: Option<i32>, products_listing: Option<bool>, result_set_too_large: Option<bool>, market: String, page: i32, total_results: i32, total_pages: i32, next_page: Option<i32>, items: Vec<models::AllegroItem>) -> AllegroPage {
         AllegroPage {
+            suggested_category_path: None,
             search_phrase,
             order,
             available_count,

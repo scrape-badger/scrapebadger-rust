@@ -13,6 +13,12 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AllegroSuggestion {
+    #[serde(rename = "completion_text", skip_serializing_if = "Option::is_none")]
+    pub completion_text: Option<String>,
+    #[serde(rename = "image_size", skip_serializing_if = "Option::is_none")]
+    pub image_size: Option<String>,
+    #[serde(rename = "image_aspect", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub image_aspect: Option<Option<f64>>,
     #[serde(rename = "group_type")]
     pub group_type: String,
     #[serde(rename = "display_type")]
@@ -32,6 +38,9 @@ pub struct AllegroSuggestion {
 impl AllegroSuggestion {
     pub fn new(group_type: String, display_type: String, query: String, label: String, image: String, r#type: String, url: String) -> AllegroSuggestion {
         AllegroSuggestion {
+            completion_text: None,
+            image_size: None,
+            image_aspect: None,
             group_type,
             display_type,
             query,

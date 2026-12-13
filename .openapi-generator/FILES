@@ -14,8 +14,10 @@ docs/AirbnbApi.md
 docs/AliExpressApi.md
 docs/AllegroApi.md
 docs/AllegroBreadcrumb.md
+docs/AllegroCategoryNode.md
 docs/AllegroDetail.md
 docs/AllegroFeature.md
+docs/AllegroGalleryImage.md
 docs/AllegroItem.md
 docs/AllegroOpinion.md
 docs/AllegroOpinions.md
@@ -370,8 +372,10 @@ src/models/age.rs
 src/models/agent_trial_info.rs
 src/models/ai_summary.rs
 src/models/allegro_breadcrumb.rs
+src/models/allegro_category_node.rs
 src/models/allegro_detail.rs
 src/models/allegro_feature.rs
+src/models/allegro_gallery_image.rs
 src/models/allegro_item.rs
 src/models/allegro_opinion.rs
 src/models/allegro_opinions.rs

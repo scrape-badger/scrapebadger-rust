@@ -21,6 +21,10 @@ pub struct AllegroOpinion {
     pub published_at: String,
     #[serde(rename = "published_utc")]
     pub published_utc: f64,
+    #[serde(rename = "helpful_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub helpful_percent: Option<Option<f64>>,
+    #[serde(rename = "unhelpful_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub unhelpful_percent: Option<Option<f64>>,
     #[serde(rename = "flags")]
     pub flags: Vec<String>,
     #[serde(rename = "translated_body")]
@@ -56,6 +60,8 @@ impl AllegroOpinion {
             body,
             published_at,
             published_utc,
+            helpful_percent: None,
+            unhelpful_percent: None,
             flags,
             translated_body,
             translated_pros,

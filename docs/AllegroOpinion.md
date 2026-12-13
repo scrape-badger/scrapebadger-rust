@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **body** | **String** |  | 
 **published_at** | **String** |  | 
 **published_utc** | **f64** |  | 
+**helpful_percent** | Option<**f64**> |  | [optional]
+**unhelpful_percent** | Option<**f64**> |  | [optional]
 **flags** | **Vec<String>** |  | 
 **translated_body** | **String** |  | 
 **translated_pros** | **String** |  | 

@@ -16,6 +16,14 @@ Name | Type | Description | Notes
 **rating** | Option<**f64**> |  | 
 **rating_count** | Option<**i32**> |  | 
 **parameters** | [**std::collections::HashMap<String, Vec<String>>**](Vec.md) |  | 
+**product_name** | Option<**String**> |  | [optional][default to ]
+**seller_logo** | Option<**String**> |  | [optional][default to ]
+**pharmacy** | Option<**bool**> |  | [optional]
+**auction** | Option<**bool**> |  | [optional]
+**category_id** | Option<**String**> |  | [optional][default to ]
+**category_name** | Option<**String**> |  | [optional][default to ]
+**shipping_country** | Option<**String**> |  | [optional][default to ]
+**gallery** | Option<[**Vec<models::AllegroGalleryImage>**](AllegroGalleryImage.md)> |  | [optional]
 **shipping_options** | [**Vec<models::AllegroShippingOption>**](AllegroShippingOption.md) |  | 
 **return_policy_url** | **String** |  | 
 **return_policy_category** | **String** |  | 

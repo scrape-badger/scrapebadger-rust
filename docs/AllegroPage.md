@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**suggested_category_path** | Option<[**Vec<models::AllegroCategoryNode>**](AllegroCategoryNode.md)> | Localized suggested category hierarchy, from root to leaf. | [optional]
 **search_phrase** | **String** |  | 
 **order** | **String** |  | 
 **available_count** | Option<**i32**> |  | 

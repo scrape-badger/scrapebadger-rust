@@ -37,6 +37,20 @@ pub struct AllegroItem {
     pub rating_count: Option<i32>,
     #[serde(rename = "parameters")]
     pub parameters: std::collections::HashMap<String, Vec<String>>,
+    #[serde(rename = "large_image", skip_serializing_if = "Option::is_none")]
+    pub large_image: Option<String>,
+    #[serde(rename = "bundle_label", skip_serializing_if = "Option::is_none")]
+    pub bundle_label: Option<String>,
+    #[serde(rename = "variants_label", skip_serializing_if = "Option::is_none")]
+    pub variants_label: Option<String>,
+    #[serde(rename = "dispatch_labels", skip_serializing_if = "Option::is_none")]
+    pub dispatch_labels: Option<Vec<String>>,
+    #[serde(rename = "smart_labels", skip_serializing_if = "Option::is_none")]
+    pub smart_labels: Option<Vec<String>>,
+    #[serde(rename = "energy_label_icon", skip_serializing_if = "Option::is_none")]
+    pub energy_label_icon: Option<String>,
+    #[serde(rename = "promotion_emphasized", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub promotion_emphasized: Option<Option<bool>>,
     #[serde(rename = "product_name")]
     pub product_name: String,
     #[serde(rename = "representative_offer_id")]
@@ -116,6 +130,13 @@ impl AllegroItem {
             rating,
             rating_count,
             parameters,
+            large_image: None,
+            bundle_label: None,
+            variants_label: None,
+            dispatch_labels: None,
+            smart_labels: None,
+            energy_label_icon: None,
+            promotion_emphasized: None,
             product_name,
             representative_offer_id,
             product_url,

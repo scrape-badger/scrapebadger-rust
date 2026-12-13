@@ -37,6 +37,22 @@ pub struct AllegroDetail {
     pub rating_count: Option<i32>,
     #[serde(rename = "parameters")]
     pub parameters: std::collections::HashMap<String, Vec<String>>,
+    #[serde(rename = "product_name", skip_serializing_if = "Option::is_none")]
+    pub product_name: Option<String>,
+    #[serde(rename = "seller_logo", skip_serializing_if = "Option::is_none")]
+    pub seller_logo: Option<String>,
+    #[serde(rename = "pharmacy", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub pharmacy: Option<Option<bool>>,
+    #[serde(rename = "auction", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub auction: Option<Option<bool>>,
+    #[serde(rename = "category_id", skip_serializing_if = "Option::is_none")]
+    pub category_id: Option<String>,
+    #[serde(rename = "category_name", skip_serializing_if = "Option::is_none")]
+    pub category_name: Option<String>,
+    #[serde(rename = "shipping_country", skip_serializing_if = "Option::is_none")]
+    pub shipping_country: Option<String>,
+    #[serde(rename = "gallery", skip_serializing_if = "Option::is_none")]
+    pub gallery: Option<Vec<models::AllegroGalleryImage>>,
     #[serde(rename = "shipping_options")]
     pub shipping_options: Vec<models::AllegroShippingOption>,
     #[serde(rename = "return_policy_url")]
@@ -116,6 +132,14 @@ impl AllegroDetail {
             rating,
             rating_count,
             parameters,
+            product_name: None,
+            seller_logo: None,
+            pharmacy: None,
+            auction: None,
+            category_id: None,
+            category_name: None,
+            shipping_country: None,
+            gallery: None,
             shipping_options,
             return_policy_url,
             return_policy_category,
