@@ -94,6 +94,7 @@ pub mod asos_api;
 pub mod account_api;
 pub mod airbnb_api;
 pub mod ali_express_api;
+pub mod allegro_api;
 pub mod amazon_api;
 pub mod apartments_api;
 pub mod app_store_api;
