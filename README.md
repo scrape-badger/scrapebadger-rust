@@ -12,7 +12,7 @@
 
 Official **Rust** SDK for [ScrapeBadger](https://scrapebadger.com/?utm_source=sdk-readme&utm_medium=referral&utm_campaign=scrapebadger-rust) — one API key for
 30+ scraping APIs: Twitter/X, Reddit, Facebook, Instagram, TikTok, YouTube, Amazon, eBay,
-Walmart, Vinted, Google (18 products), Bing, Yahoo, ChatGPT, Perplexity, real estate, and
+Walmart, Vinted, Google (18 products), Bing, Yahoo, ChatGPT, Gemini, real estate, and
 any URL via the general Web Scraping API. Generated from the ScrapeBadger OpenAPI spec —
 always in sync with the API. ⚠️ This repository is regenerated automatically; don't send
 PRs here, request changes via the [roadmap](https://github.com/scrape-badger/roadmap).
@@ -489,12 +489,6 @@ Class | Method | HTTP request | Description
 *NaverApi* | [**naver_shopping_vertical**](docs/NaverApi.md#naver_shopping_vertical) | **GET** /v1/naver/shopping/verticals/{vertical} | Shopping vertical
 *NaverApi* | [**naver_video_search**](docs/NaverApi.md#naver_video_search) | **GET** /v1/naver/video | Video search
 *NaverApi* | [**naver_web_vertical_search**](docs/NaverApi.md#naver_web_vertical_search) | **GET** /v1/naver/search/web | Web vertical search
-*PerplexityApi* | [**perplexity_ask_perplexity_a_question**](docs/PerplexityApi.md#perplexity_ask_perplexity_a_question) | **GET** /v1/perplexity/ask | Ask Perplexity a question
-*PerplexityApi* | [**perplexity_ask_perplexity_a_question_post**](docs/PerplexityApi.md#perplexity_ask_perplexity_a_question_post) | **POST** /v1/perplexity/ask | Ask Perplexity a question (POST)
-*PerplexityApi* | [**perplexity_measure_a_brand_s_visibility_in_a_perplexity_answer**](docs/PerplexityApi.md#perplexity_measure_a_brand_s_visibility_in_a_perplexity_answer) | **GET** /v1/perplexity/brand-visibility | Measure a brand's visibility in a Perplexity answer
-*PerplexityApi* | [**perplexity_measure_a_brand_s_visibility_in_a_perplexity_answer_post**](docs/PerplexityApi.md#perplexity_measure_a_brand_s_visibility_in_a_perplexity_answer_post) | **POST** /v1/perplexity/brand-visibility | Measure a brand's visibility in a Perplexity answer (POST)
-*PerplexityApi* | [**perplexity_perplexity_scraper_health_check**](docs/PerplexityApi.md#perplexity_perplexity_scraper_health_check) | **GET** /v1/perplexity/health | Perplexity scraper health check
-*PerplexityApi* | [**perplexity_perplexity_scraper_health_check_head**](docs/PerplexityApi.md#perplexity_perplexity_scraper_health_check_head) | **HEAD** /v1/perplexity/health | Perplexity scraper health check
 *QuoteApi* | [**quote_quote_a_call**](docs/QuoteApi.md#quote_quote_a_call) | **POST** /v1/quote | Quote a call
 *RealtorApi* | [**realtor_get_full_property_detail**](docs/RealtorApi.md#realtor_get_full_property_detail) | **GET** /v1/realtor/properties/{property_id} | Get full property detail
 *RealtorApi* | [**realtor_list_markets**](docs/RealtorApi.md#realtor_list_markets) | **GET** /v1/realtor/markets | List markets

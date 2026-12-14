@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 pub struct WebhookDelivery {
     #[serde(rename = "request_id")]
     pub request_id: String,
-    /// Path of the call, e.g. `/v1/perplexity/ask` (never its query).
+    /// Path of the call, e.g. `/v1/chatgpt/ask` (never its query).
     #[serde(rename = "endpoint")]
     pub endpoint: String,
     /// `pending`: the call is still running. `delivering`: an attempt is under way or the next retry is due at `next_attempt_at`. `delivered`: the endpoint answered 2xx. `failed`: every attempt failed, a final status (not 408/429/5xx) came back, or a gateway restart interrupted the delivery (`last_error` \"interrupted (gateway restart)\").
