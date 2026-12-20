@@ -229,8 +229,6 @@ docs/Review.md
 docs/Review1.md
 docs/ReviewResponse.md
 docs/ReviewsResponse.md
-docs/RufusApi.md
-docs/RufusAskRequest.md
 docs/ScreenshotRequest.md
 docs/SearchBusiness.md
 docs/Searchterm.md
@@ -351,7 +349,6 @@ src/apis/reddit_api.rs
 src/apis/redfin_api.rs
 src/apis/requests_api.rs
 src/apis/results_api.rs
-src/apis/rufus_api.rs
 src/apis/target_api.rs
 src/apis/tik_tok_api.rs
 src/apis/trustpilot_api.rs
@@ -551,7 +548,6 @@ src/models/review.rs
 src/models/review_1.rs
 src/models/review_response.rs
 src/models/reviews_response.rs
-src/models/rufus_ask_request.rs
 src/models/screenshot_request.rs
 src/models/search_business.rs
 src/models/searchterm.rs

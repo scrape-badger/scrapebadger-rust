@@ -364,8 +364,6 @@ pub mod review_response;
 pub use self::review_response::ReviewResponse;
 pub mod reviews_response;
 pub use self::reviews_response::ReviewsResponse;
-pub mod rufus_ask_request;
-pub use self::rufus_ask_request::RufusAskRequest;
 pub mod screenshot_request;
 pub use self::screenshot_request::ScreenshotRequest;
 pub mod search_business;

@@ -327,7 +327,7 @@ Name | Type | Description  | Required | Notes
 
 ## tiktok_get_hashtag_videos
 
-> serde_json::Value tiktok_get_hashtag_videos(name, region, count, cursor, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value tiktok_get_hashtag_videos(name, region, count, cursor, source, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get hashtag videos
 
 Get videos tagged with a TikTok hashtag.
@@ -341,6 +341,7 @@ Name | Type | Description  | Required | Notes
 **region** | Option<**String**> |  |  |[default to US]
 **count** | Option<**i32**> |  |  |[default to 30]
 **cursor** | Option<**String**> | Pagination cursor from a prior page's pagination.cursor |  |
+**source** | Option<**String**> | Video source. `auto` (default) returns the app feed: cookie-free downloadable media, newest videos only, without the web-only `anchors` (e.g. the CapCut template anchor) or `text_language`. `web` returns the web feed with those `anchors` and `text_language` and a broader ranked page, but withholds media URLs. Set it on the first page. |  |[default to auto]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -445,7 +446,7 @@ Name | Type | Description  | Required | Notes
 
 ## tiktok_get_music_videos
 
-> serde_json::Value tiktok_get_music_videos(music_id, region, count, cursor, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value tiktok_get_music_videos(music_id, region, count, cursor, source, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get music videos
 
 Get videos using a given TikTok sound.
@@ -459,6 +460,7 @@ Name | Type | Description  | Required | Notes
 **region** | Option<**String**> |  |  |[default to US]
 **count** | Option<**i32**> |  |  |[default to 30]
 **cursor** | Option<**String**> | Pagination cursor from a prior page's pagination.cursor |  |
+**source** | Option<**String**> | Video source. `auto` (default) returns the app feed: cookie-free downloadable media, newest videos only, without the web-only `anchors` or `text_language`. `web` returns the web feed with those `anchors` and `text_language` and a broader ranked page, but withholds media URLs. Set it on the first page. |  |[default to auto]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |

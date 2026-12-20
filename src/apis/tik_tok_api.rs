@@ -787,7 +787,7 @@ pub async fn tiktok_get_hashtag_detail(configuration: &configuration::Configurat
 }
 
 /// Get videos tagged with a TikTok hashtag.
-pub async fn tiktok_get_hashtag_videos(configuration: &configuration::Configuration, name: &str, region: Option<&str>, count: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokGetHashtagVideosError>> {
+pub async fn tiktok_get_hashtag_videos(configuration: &configuration::Configuration, name: &str, region: Option<&str>, count: Option<i32>, cursor: Option<&str>, source: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokGetHashtagVideosError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -803,6 +803,9 @@ pub async fn tiktok_get_hashtag_videos(configuration: &configuration::Configurat
     }
     if let Some(ref local_var_str) = cursor {
         local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = source {
+        local_var_req_builder = local_var_req_builder.query(&[("source", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -979,7 +982,7 @@ pub async fn tiktok_get_music_sound_detail(configuration: &configuration::Config
 }
 
 /// Get videos using a given TikTok sound.
-pub async fn tiktok_get_music_videos(configuration: &configuration::Configuration, music_id: &str, region: Option<&str>, count: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokGetMusicVideosError>> {
+pub async fn tiktok_get_music_videos(configuration: &configuration::Configuration, music_id: &str, region: Option<&str>, count: Option<i32>, cursor: Option<&str>, source: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokGetMusicVideosError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -995,6 +998,9 @@ pub async fn tiktok_get_music_videos(configuration: &configuration::Configuratio
     }
     if let Some(ref local_var_str) = cursor {
         local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = source {
+        local_var_req_builder = local_var_req_builder.query(&[("source", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
