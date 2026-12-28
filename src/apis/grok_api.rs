@@ -142,7 +142,7 @@ pub async fn grok_ask_grok_a_question(configuration: &configuration::Configurati
     }
 }
 
-pub async fn grok_ask_grok_a_question_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokAskGrokAQuestionPostError>> {
+pub async fn grok_ask_grok_a_question_post(configuration: &configuration::Configuration, grok_ask_request: models::GrokAskRequest, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokAskGrokAQuestionPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -182,6 +182,7 @@ pub async fn grok_ask_grok_a_question_post(configuration: &configuration::Config
         };
         local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
     };
+    local_var_req_builder = local_var_req_builder.json(&grok_ask_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = local_var_client.execute(local_var_req).await?;
@@ -453,7 +454,7 @@ pub async fn grok_measure_brand_visibility_in_grok(configuration: &configuration
     }
 }
 
-pub async fn grok_measure_brand_visibility_in_grok_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokMeasureBrandVisibilityInGrokPostError>> {
+pub async fn grok_measure_brand_visibility_in_grok_post(configuration: &configuration::Configuration, grok_brand_visibility_request: models::GrokBrandVisibilityRequest, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokMeasureBrandVisibilityInGrokPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -493,6 +494,7 @@ pub async fn grok_measure_brand_visibility_in_grok_post(configuration: &configur
         };
         local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
     };
+    local_var_req_builder = local_var_req_builder.json(&grok_brand_visibility_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = local_var_client.execute(local_var_req).await?;

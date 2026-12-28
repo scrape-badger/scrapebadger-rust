@@ -82,10 +82,14 @@ docs/CategoryLevel.md
 docs/CategoryNode.md
 docs/CategoryResponse.md
 docs/ChatGptApi.md
+docs/ChatGptAskRequest.md
+docs/ChatGptBrandVisibilityRequest.md
 docs/ColorsResponse.md
 docs/Consumer.md
 docs/Contact.md
 docs/CopilotApi.md
+docs/CopilotAskRequest.md
+docs/CopilotBrandVisibilityRequest.md
 docs/DepopApi.md
 docs/DuckDuckGoApi.md
 docs/EBayApi.md
@@ -102,6 +106,8 @@ docs/FilterRuleUpdate.md
 docs/FilterRuleValidateRequest.md
 docs/FilterRuleValidateResponse.md
 docs/GeminiApi.md
+docs/GeminiAskRequest.md
+docs/GeminiBrandVisibilityRequest.md
 docs/GitHubAccountPreview.md
 docs/GitHubAchievement.md
 docs/GitHubActivityBlock.md
@@ -144,6 +150,8 @@ docs/GoogleResolveRequest.md
 docs/GoogleResolveResponse.md
 docs/GoogleResolveRow.md
 docs/GrokApi.md
+docs/GrokAskRequest.md
+docs/GrokBrandVisibilityRequest.md
 docs/GumtreeApi.md
 docs/HttpValidationError.md
 docs/IdealistaApi.md
@@ -157,6 +165,7 @@ docs/Location.md
 docs/LoopNetApi.md
 docs/MarketsResponse.md
 docs/MetaAiApi.md
+docs/MetaAiAskRequest.md
 docs/NaverApi.md
 docs/PortalApiRoutersV1AsosSearchResponse.md
 docs/PortalApiRoutersV1TrustpilotSearchResponse.md
@@ -218,6 +227,8 @@ docs/VintedUserSummary.md
 docs/WallapopApi.md
 docs/WalmartApi.md
 docs/WebApi.md
+docs/WebDetectRequest.md
+docs/WebScrapeRequest.md
 docs/WebhookCreate.md
 docs/WebhookDeliveries.md
 docs/WebhookDelivery.md
@@ -366,9 +377,13 @@ src/models/category_info.rs
 src/models/category_level.rs
 src/models/category_node.rs
 src/models/category_response.rs
+src/models/chat_gpt_ask_request.rs
+src/models/chat_gpt_brand_visibility_request.rs
 src/models/colors_response.rs
 src/models/consumer.rs
 src/models/contact.rs
+src/models/copilot_ask_request.rs
+src/models/copilot_brand_visibility_request.rs
 src/models/extract_request.rs
 src/models/extract_rule.rs
 src/models/feedback_request.rs
@@ -378,6 +393,8 @@ src/models/filter_rule_response.rs
 src/models/filter_rule_update.rs
 src/models/filter_rule_validate_request.rs
 src/models/filter_rule_validate_response.rs
+src/models/gemini_ask_request.rs
+src/models/gemini_brand_visibility_request.rs
 src/models/git_hub_account_preview.rs
 src/models/git_hub_achievement.rs
 src/models/git_hub_activity_block.rs
@@ -416,11 +433,14 @@ src/models/google_resolve_item.rs
 src/models/google_resolve_request.rs
 src/models/google_resolve_response.rs
 src/models/google_resolve_row.rs
+src/models/grok_ask_request.rs
+src/models/grok_brand_visibility_request.rs
 src/models/http_validation_error.rs
 src/models/item_detail_response.rs
 src/models/language.rs
 src/models/location.rs
 src/models/markets_response.rs
+src/models/meta_ai_ask_request.rs
 src/models/mod.rs
 src/models/portal_api__routers___vinted_schemas__search_response.rs
 src/models/portal_api__routers__v1_asos__search_response.rs
@@ -468,6 +488,8 @@ src/models/vinted_seller_summary.rs
 src/models/vinted_status.rs
 src/models/vinted_user_profile.rs
 src/models/vinted_user_summary.rs
+src/models/web_detect_request.rs
+src/models/web_scrape_request.rs
 src/models/webhook_create.rs
 src/models/webhook_deliveries.rs
 src/models/webhook_delivery.rs

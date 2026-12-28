@@ -135,7 +135,7 @@ pub async fn copilot_ask_copilot_a_question(configuration: &configuration::Confi
 }
 
 /// POST form of `/ask`, for prompts too long for a query string.
-pub async fn copilot_ask_copilot_a_question_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotAskCopilotAQuestionPostError>> {
+pub async fn copilot_ask_copilot_a_question_post(configuration: &configuration::Configuration, copilot_ask_request: models::CopilotAskRequest, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotAskCopilotAQuestionPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -175,6 +175,7 @@ pub async fn copilot_ask_copilot_a_question_post(configuration: &configuration::
         };
         local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
     };
+    local_var_req_builder = local_var_req_builder.json(&copilot_ask_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = local_var_client.execute(local_var_req).await?;
@@ -398,7 +399,7 @@ pub async fn copilot_measure_a_brand_s_visibility_in_a_copilot_answer(configurat
 }
 
 /// POST form, for longer prompts and larger competitor sets.
-pub async fn copilot_measure_a_brand_s_visibility_in_a_copilot_answer_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotMeasureABrandSVisibilityInACopilotAnswerPostError>> {
+pub async fn copilot_measure_a_brand_s_visibility_in_a_copilot_answer_post(configuration: &configuration::Configuration, copilot_brand_visibility_request: models::CopilotBrandVisibilityRequest, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotMeasureABrandSVisibilityInACopilotAnswerPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -438,6 +439,7 @@ pub async fn copilot_measure_a_brand_s_visibility_in_a_copilot_answer_post(confi
         };
         local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
     };
+    local_var_req_builder = local_var_req_builder.json(&copilot_brand_visibility_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = local_var_client.execute(local_var_req).await?;

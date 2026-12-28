@@ -128,7 +128,7 @@ pub async fn gemini_ask_gemini_a_question(configuration: &configuration::Configu
 }
 
 /// POST form of `/ask`, for prompts too long for a query string.
-pub async fn gemini_ask_gemini_a_question_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GeminiAskGeminiAQuestionPostError>> {
+pub async fn gemini_ask_gemini_a_question_post(configuration: &configuration::Configuration, gemini_ask_request: models::GeminiAskRequest, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GeminiAskGeminiAQuestionPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -168,6 +168,7 @@ pub async fn gemini_ask_gemini_a_question_post(configuration: &configuration::Co
         };
         local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
     };
+    local_var_req_builder = local_var_req_builder.json(&gemini_ask_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = local_var_client.execute(local_var_req).await?;
@@ -331,7 +332,7 @@ pub async fn gemini_measure_a_brand_s_visibility_in_a_gemini_answer(configuratio
 }
 
 /// POST form, for longer prompts and larger competitor sets.
-pub async fn gemini_measure_a_brand_s_visibility_in_a_gemini_answer_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GeminiMeasureABrandSVisibilityInAGeminiAnswerPostError>> {
+pub async fn gemini_measure_a_brand_s_visibility_in_a_gemini_answer_post(configuration: &configuration::Configuration, gemini_brand_visibility_request: models::GeminiBrandVisibilityRequest, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GeminiMeasureABrandSVisibilityInAGeminiAnswerPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -371,6 +372,7 @@ pub async fn gemini_measure_a_brand_s_visibility_in_a_gemini_answer_post(configu
         };
         local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
     };
+    local_var_req_builder = local_var_req_builder.json(&gemini_brand_visibility_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = local_var_client.execute(local_var_req).await?;

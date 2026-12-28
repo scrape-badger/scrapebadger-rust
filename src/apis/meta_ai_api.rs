@@ -115,7 +115,7 @@ pub async fn meta_ai_ask_meta_ai_a_question(configuration: &configuration::Confi
 }
 
 /// POST form of `/ask`, for prompts too long for a query string.
-pub async fn meta_ai_ask_meta_ai_a_question_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<MetaAiAskMetaAiAQuestionPostError>> {
+pub async fn meta_ai_ask_meta_ai_a_question_post(configuration: &configuration::Configuration, meta_ai_ask_request: models::MetaAiAskRequest, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<MetaAiAskMetaAiAQuestionPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -155,6 +155,7 @@ pub async fn meta_ai_ask_meta_ai_a_question_post(configuration: &configuration::
         };
         local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
     };
+    local_var_req_builder = local_var_req_builder.json(&meta_ai_ask_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = local_var_client.execute(local_var_req).await?;

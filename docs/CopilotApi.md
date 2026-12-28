@@ -56,7 +56,7 @@ Name | Type | Description  | Required | Notes
 
 ## copilot_ask_copilot_a_question_post
 
-> serde_json::Value copilot_ask_copilot_a_question_post(prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value copilot_ask_copilot_a_question_post(copilot_ask_request, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Ask Copilot a question (POST)
 
 POST form of `/ask`, for prompts too long for a query string.
@@ -66,6 +66,7 @@ POST form of `/ask`, for prompts too long for a query string.
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**copilot_ask_request** | [**CopilotAskRequest**](CopilotAskRequest.md) |  | [required] |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -84,7 +85,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -226,7 +227,7 @@ Name | Type | Description  | Required | Notes
 
 ## copilot_measure_a_brand_s_visibility_in_a_copilot_answer_post
 
-> serde_json::Value copilot_measure_a_brand_s_visibility_in_a_copilot_answer_post(prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value copilot_measure_a_brand_s_visibility_in_a_copilot_answer_post(copilot_brand_visibility_request, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Measure a brand's visibility in a Copilot answer (POST)
 
 POST form, for longer prompts and larger competitor sets.
@@ -236,6 +237,7 @@ POST form, for longer prompts and larger competitor sets.
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**copilot_brand_visibility_request** | [**CopilotBrandVisibilityRequest**](CopilotBrandVisibilityRequest.md) |  | [required] |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -254,7 +256,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
