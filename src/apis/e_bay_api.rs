@@ -913,7 +913,7 @@ pub async fn ebay_search_by_image(configuration: &configuration::Configuration, 
 }
 
 /// Search an eBay marketplace for active listings.
-pub async fn ebay_search_listings(configuration: &configuration::Configuration, query: &str, domain: Option<&str>, category_id: Option<&str>, page: Option<i64>, per_page: Option<i64>, sort_by: Option<&str>, condition: Option<&str>, buying_format: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, free_shipping: Option<bool>, location: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EbaySearchListingsError>> {
+pub async fn ebay_search_listings(configuration: &configuration::Configuration, query: &str, domain: Option<&str>, category_id: Option<&str>, page: Option<i64>, per_page: Option<i64>, sort_by: Option<&str>, condition: Option<&str>, buying_format: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, free_shipping: Option<bool>, location: Option<&str>, language: Option<&str>, postal_code: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EbaySearchListingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -957,6 +957,9 @@ pub async fn ebay_search_listings(configuration: &configuration::Configuration, 
     }
     if let Some(ref local_var_str) = language {
         local_var_req_builder = local_var_req_builder.query(&[("language", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = postal_code {
+        local_var_req_builder = local_var_req_builder.query(&[("postal_code", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
