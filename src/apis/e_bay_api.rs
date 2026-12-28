@@ -365,7 +365,7 @@ pub async fn ebay_ebay_scraper_health_check_head(configuration: &configuration::
 }
 
 /// Get a single eBay listing's full detail.  ``price`` is the price the listing's buy box shows. On a closed listing, ``is_sold`` says it carries eBay's \"Sold\" label rather than \"Ended\", and ``best_offer_accepted`` says it sold through an accepted Best Offer. eBay publishes the accepted amount on most such listings: then ``price`` is that amount, and ``original_price`` and ``buy_it_now_price`` are the listed price it was accepted against. Where eBay only strikes the listed price through, ``price`` stays the listed price and ``original_price`` is null, so ``best_offer_accepted`` with a null ``original_price`` means \"sold below ``price``, amount not published on this read\". On a listing from another eBay site the accepted amount is converted to the marketplace's currency at the rate eBay applied to the listed price on the same page; ``price.raw`` keeps it as eBay rendered it (\"US $300.00\").
-pub async fn ebay_get_item_detail(configuration: &configuration::Configuration, item_id: &str, domain: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EbayGetItemDetailError>> {
+pub async fn ebay_get_item_detail(configuration: &configuration::Configuration, item_id: &str, domain: Option<&str>, postal_code: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EbayGetItemDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -375,6 +375,9 @@ pub async fn ebay_get_item_detail(configuration: &configuration::Configuration, 
 
     if let Some(ref local_var_str) = domain {
         local_var_req_builder = local_var_req_builder.query(&[("domain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = postal_code {
+        local_var_req_builder = local_var_req_builder.query(&[("postal_code", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
