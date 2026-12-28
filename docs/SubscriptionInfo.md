@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **current_period_end** | Option<**String**> |  | [optional]
 **cancel_at_period_end** | Option<**bool**> |  | [optional][default to false]
 **cancel_effective_at** | Option<**String**> |  | [optional]
-**monthly_credits** | Option<**i32**> |  | [optional][default to 0]
+**monthly_credits** | Option<**i64**> |  | [optional][default to 0]
 **pending_plan_code** | Option<**String**> |  | [optional]
 **pending_plan_title** | Option<**String**> |  | [optional]
 **pending_change_effective_at** | Option<**String**> |  | [optional]

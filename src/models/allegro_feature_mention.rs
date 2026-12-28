@@ -16,13 +16,13 @@ pub struct AllegroFeatureMention {
     #[serde(rename = "source")]
     pub source: String,
     #[serde(rename = "start")]
-    pub start: i32,
+    pub start: i64,
     #[serde(rename = "end")]
-    pub end: i32,
+    pub end: i64,
 }
 
 impl AllegroFeatureMention {
-    pub fn new(source: String, start: i32, end: i32) -> AllegroFeatureMention {
+    pub fn new(source: String, start: i64, end: i64) -> AllegroFeatureMention {
         AllegroFeatureMention {
             source,
             start,

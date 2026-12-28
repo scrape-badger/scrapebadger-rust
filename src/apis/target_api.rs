@@ -103,7 +103,7 @@ pub enum TargetSearchProductsError {
 }
 
 
-pub async fn target_browse_a_category(configuration: &configuration::Configuration, category_id: &str, page: Option<i32>, page_size: Option<i32>, store_id: Option<&str>, zip_code: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetBrowseACategoryError>> {
+pub async fn target_browse_a_category(configuration: &configuration::Configuration, category_id: &str, page: Option<i64>, page_size: Option<i64>, store_id: Option<&str>, zip_code: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetBrowseACategoryError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -172,7 +172,7 @@ pub async fn target_browse_a_category(configuration: &configuration::Configurati
     }
 }
 
-pub async fn target_find_nearby_stores(configuration: &configuration::Configuration, zip_code: &str, limit: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetFindNearbyStoresError>> {
+pub async fn target_find_nearby_stores(configuration: &configuration::Configuration, zip_code: &str, limit: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetFindNearbyStoresError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -232,7 +232,7 @@ pub async fn target_find_nearby_stores(configuration: &configuration::Configurat
     }
 }
 
-pub async fn target_get_categories(configuration: &configuration::Configuration, category_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetCategoriesError>> {
+pub async fn target_get_categories(configuration: &configuration::Configuration, category_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetCategoriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -291,7 +291,7 @@ pub async fn target_get_categories(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn target_get_product_availability(configuration: &configuration::Configuration, tcin: &str, zip_code: &str, limit: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetProductAvailabilityError>> {
+pub async fn target_get_product_availability(configuration: &configuration::Configuration, tcin: &str, zip_code: &str, limit: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetProductAvailabilityError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -351,7 +351,7 @@ pub async fn target_get_product_availability(configuration: &configuration::Conf
     }
 }
 
-pub async fn target_get_product_detail(configuration: &configuration::Configuration, tcin: &str, store_id: Option<&str>, zip_code: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetProductDetailError>> {
+pub async fn target_get_product_detail(configuration: &configuration::Configuration, tcin: &str, store_id: Option<&str>, zip_code: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetProductDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -413,7 +413,7 @@ pub async fn target_get_product_detail(configuration: &configuration::Configurat
     }
 }
 
-pub async fn target_get_product_questions(configuration: &configuration::Configuration, tcin: &str, page: Option<i32>, page_size: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetProductQuestionsError>> {
+pub async fn target_get_product_questions(configuration: &configuration::Configuration, tcin: &str, page: Option<i64>, page_size: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetProductQuestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -475,7 +475,7 @@ pub async fn target_get_product_questions(configuration: &configuration::Configu
     }
 }
 
-pub async fn target_get_product_reviews(configuration: &configuration::Configuration, tcin: &str, page: Option<i32>, page_size: Option<i32>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetProductReviewsError>> {
+pub async fn target_get_product_reviews(configuration: &configuration::Configuration, tcin: &str, page: Option<i64>, page_size: Option<i64>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetProductReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -540,7 +540,7 @@ pub async fn target_get_product_reviews(configuration: &configuration::Configura
     }
 }
 
-pub async fn target_get_search_suggestions(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetSearchSuggestionsError>> {
+pub async fn target_get_search_suggestions(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetSearchSuggestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -597,7 +597,7 @@ pub async fn target_get_search_suggestions(configuration: &configuration::Config
     }
 }
 
-pub async fn target_get_store_detail(configuration: &configuration::Configuration, store_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetStoreDetailError>> {
+pub async fn target_get_store_detail(configuration: &configuration::Configuration, store_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetGetStoreDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -653,7 +653,7 @@ pub async fn target_get_store_detail(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn target_list_supported_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetListSupportedMarketsError>> {
+pub async fn target_list_supported_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetListSupportedMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -709,7 +709,7 @@ pub async fn target_list_supported_markets(configuration: &configuration::Config
     }
 }
 
-pub async fn target_search_products(configuration: &configuration::Configuration, query: &str, page: Option<i32>, page_size: Option<i32>, store_id: Option<&str>, zip_code: Option<&str>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetSearchProductsError>> {
+pub async fn target_search_products(configuration: &configuration::Configuration, query: &str, page: Option<i64>, page_size: Option<i64>, store_id: Option<&str>, zip_code: Option<&str>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TargetSearchProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

@@ -26,7 +26,7 @@ pub struct BusinessRef {
     #[serde(rename = "stars", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub stars: Option<Option<f64>>,
     #[serde(rename = "review_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub review_count: Option<Option<i32>>,
+    pub review_count: Option<Option<i64>>,
 }
 
 impl BusinessRef {

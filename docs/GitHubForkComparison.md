@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ahead** | **i32** |  | 
-**behind** | **i32** |  | 
+**ahead** | **i64** |  | 
+**behind** | **i64** |  | 
 **base_branch** | **String** |  | 
 **current_ref** | **String** |  | 
 **is_tracking_branch** | Option<**bool**> |  | [optional]

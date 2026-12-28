@@ -16,7 +16,7 @@ pub struct GitHubActivityRow {
     #[serde(rename = "text")]
     pub text: String,
     #[serde(rename = "count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub count: Option<Option<i32>>,
+    pub count: Option<Option<i64>>,
     #[serde(rename = "title", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub title: Option<Option<String>>,
     #[serde(rename = "link", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

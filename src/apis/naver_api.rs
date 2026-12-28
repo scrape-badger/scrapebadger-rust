@@ -468,7 +468,7 @@ pub enum NaverWebVerticalSearchError {
 
 
 /// Naver Cafe community posts — title, URL, cafe name, snippet, comment count and publish time.
-pub async fn naver_cafe_search(configuration: &configuration::Configuration, query: &str, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverCafeSearchError>> {
+pub async fn naver_cafe_search(configuration: &configuration::Configuration, query: &str, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverCafeSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -529,7 +529,7 @@ pub async fn naver_cafe_search(configuration: &configuration::Configuration, que
 }
 
 /// Naver Clip short-form videos — title, URL, author, view count and publish time.
-pub async fn naver_clip_search(configuration: &configuration::Configuration, query: &str, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverClipSearchError>> {
+pub async fn naver_clip_search(configuration: &configuration::Configuration, query: &str, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverClipSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -590,7 +590,7 @@ pub async fn naver_clip_search(configuration: &configuration::Configuration, que
 }
 
 /// The combined rating summary of a storefront variant group.
-pub async fn naver_get_group_review_summary(configuration: &configuration::Configuration, group_product_no: &str, leaf_category_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetGroupReviewSummaryError>> {
+pub async fn naver_get_group_review_summary(configuration: &configuration::Configuration, group_product_no: &str, leaf_category_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetGroupReviewSummaryError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -648,7 +648,7 @@ pub async fn naver_get_group_review_summary(configuration: &configuration::Confi
 }
 
 /// A Naver Shopping Live broadcast — title, status, schedule, channel and the products it features.
-pub async fn naver_get_live_broadcast(configuration: &configuration::Configuration, broadcast_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetLiveBroadcastError>> {
+pub async fn naver_get_live_broadcast(configuration: &configuration::Configuration, broadcast_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetLiveBroadcastError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -705,7 +705,7 @@ pub async fn naver_get_live_broadcast(configuration: &configuration::Configurati
 }
 
 /// Viewer, like and comment counts of a Shopping Live broadcast.
-pub async fn naver_get_live_broadcast_counts(configuration: &configuration::Configuration, broadcast_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetLiveBroadcastCountsError>> {
+pub async fn naver_get_live_broadcast_counts(configuration: &configuration::Configuration, broadcast_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetLiveBroadcastCountsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -762,7 +762,7 @@ pub async fn naver_get_live_broadcast_counts(configuration: &configuration::Conf
 }
 
 /// A Naver Shopping Live channel's profile (the seller or brand behind it).
-pub async fn naver_get_live_channel(configuration: &configuration::Configuration, channel_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetLiveChannelError>> {
+pub async fn naver_get_live_channel(configuration: &configuration::Configuration, channel_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetLiveChannelError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -819,7 +819,7 @@ pub async fn naver_get_live_channel(configuration: &configuration::Configuration
 }
 
 /// A Shopping Live short clip — title, channel, counts and the products it features.
-pub async fn naver_get_live_shortclip(configuration: &configuration::Configuration, shortclip_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetLiveShortclipError>> {
+pub async fn naver_get_live_shortclip(configuration: &configuration::Configuration, shortclip_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetLiveShortclipError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -876,7 +876,7 @@ pub async fn naver_get_live_shortclip(configuration: &configuration::Configurati
 }
 
 /// Photos of a Naver place — full-size and thumbnail URLs, dimensions, caption and date, cursor-paginated.
-pub async fn naver_get_place_photos(configuration: &configuration::Configuration, place_id: &str, media_source: Option<&str>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetPlacePhotosError>> {
+pub async fn naver_get_place_photos(configuration: &configuration::Configuration, place_id: &str, media_source: Option<&str>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetPlacePhotosError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -939,7 +939,7 @@ pub async fn naver_get_place_photos(configuration: &configuration::Configuration
 }
 
 /// Full detail of a Naver storefront product — price and discount, rating and review count, brand, images, options, delivery, seller and category.  For a SmartStore product the record can be partial: then `detail_source` is `smartstore_enrich` and `missing_fields` lists what could not be filled.
-pub async fn naver_get_product_detail(configuration: &configuration::Configuration, product_no: &str, host: Option<&str>, store_url: Option<&str>, channel_uid: Option<&str>, broadcast_id: Option<&str>, live_channel_id: Option<&str>, query: Option<&str>, include_detail: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetProductDetailError>> {
+pub async fn naver_get_product_detail(configuration: &configuration::Configuration, product_no: &str, host: Option<&str>, store_url: Option<&str>, channel_uid: Option<&str>, broadcast_id: Option<&str>, live_channel_id: Option<&str>, query: Option<&str>, include_detail: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetProductDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1017,7 +1017,7 @@ pub async fn naver_get_product_detail(configuration: &configuration::Configurati
 }
 
 /// The variant group a storefront product belongs to — group id and member origin product numbers.
-pub async fn naver_get_product_group(configuration: &configuration::Configuration, origin_product_no: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetProductGroupError>> {
+pub async fn naver_get_product_group(configuration: &configuration::Configuration, origin_product_no: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetProductGroupError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1074,7 +1074,7 @@ pub async fn naver_get_product_group(configuration: &configuration::Configuratio
 }
 
 /// A storefront product's rating summary — average score, review count, star distribution and media/type counts.
-pub async fn naver_get_product_review_summary(configuration: &configuration::Configuration, origin_product_no: &str, leaf_category_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetProductReviewSummaryError>> {
+pub async fn naver_get_product_review_summary(configuration: &configuration::Configuration, origin_product_no: &str, leaf_category_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetProductReviewSummaryError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1134,7 +1134,7 @@ pub async fn naver_get_product_review_summary(configuration: &configuration::Con
 }
 
 /// A Naver storefront review by id.
-pub async fn naver_get_review_detail(configuration: &configuration::Configuration, review_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetReviewDetailError>> {
+pub async fn naver_get_review_detail(configuration: &configuration::Configuration, review_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetReviewDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1191,7 +1191,7 @@ pub async fn naver_get_review_detail(configuration: &configuration::Configuratio
 }
 
 /// The structured data Naver's public review page carries for a review, for advanced use.
-pub async fn naver_get_review_page_data(configuration: &configuration::Configuration, review_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetReviewPageDataError>> {
+pub async fn naver_get_review_page_data(configuration: &configuration::Configuration, review_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetReviewPageDataError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1248,7 +1248,7 @@ pub async fn naver_get_review_page_data(configuration: &configuration::Configura
 }
 
 /// The playback key for a video attached to a review.
-pub async fn naver_get_review_video_key(configuration: &configuration::Configuration, attach_vid: &str, stamp: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetReviewVideoKeyError>> {
+pub async fn naver_get_review_video_key(configuration: &configuration::Configuration, attach_vid: &str, stamp: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetReviewVideoKeyError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1307,7 +1307,7 @@ pub async fn naver_get_review_video_key(configuration: &configuration::Configura
 }
 
 /// A storefront's bestselling products for a period.
-pub async fn naver_get_store_bestsellers(configuration: &configuration::Configuration, store_url: &str, host: Option<&str>, period: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetStoreBestsellersError>> {
+pub async fn naver_get_store_bestsellers(configuration: &configuration::Configuration, store_url: &str, host: Option<&str>, period: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetStoreBestsellersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1370,7 +1370,7 @@ pub async fn naver_get_store_bestsellers(configuration: &configuration::Configur
 }
 
 /// The display-category tree shoppers browse a storefront by.
-pub async fn naver_get_store_categories(configuration: &configuration::Configuration, store_url: &str, host: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetStoreCategoriesError>> {
+pub async fn naver_get_store_categories(configuration: &configuration::Configuration, store_url: &str, host: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetStoreCategoriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1430,7 +1430,7 @@ pub async fn naver_get_store_categories(configuration: &configuration::Configura
 }
 
 /// A storefront's product listing cards — name, price, discount, stock, review summary and image — with the total product count.
-pub async fn naver_get_store_products(configuration: &configuration::Configuration, store_url: &str, host: Option<&str>, category_id: Option<&str>, page: Option<i32>, size: Option<i32>, sort: Option<&str>, channel_uid: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetStoreProductsError>> {
+pub async fn naver_get_store_products(configuration: &configuration::Configuration, store_url: &str, host: Option<&str>, category_id: Option<&str>, page: Option<i64>, size: Option<i64>, sort: Option<&str>, channel_uid: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetStoreProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1505,7 +1505,7 @@ pub async fn naver_get_store_products(configuration: &configuration::Configurati
 }
 
 /// A Naver SmartStore or Brand Store seller profile — name, description, logo, follower and sale counts, seller grade. Personal identity fields are omitted.
-pub async fn naver_get_store_profile(configuration: &configuration::Configuration, store_url: &str, host: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetStoreProfileError>> {
+pub async fn naver_get_store_profile(configuration: &configuration::Configuration, store_url: &str, host: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverGetStoreProfileError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1565,7 +1565,7 @@ pub async fn naver_get_store_profile(configuration: &configuration::Configuratio
 }
 
 /// Naver image search — thumbnail and full-size URLs, dimensions, title and source site.
-pub async fn naver_image_search(configuration: &configuration::Configuration, query: &str, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverImageSearchError>> {
+pub async fn naver_image_search(configuration: &configuration::Configuration, query: &str, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverImageSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1626,7 +1626,7 @@ pub async fn naver_image_search(configuration: &configuration::Configuration, qu
 }
 
 /// Naver Knowledge iN (지식iN) Q&A threads — question, answer, author and publish time.  One page of results; there is no deeper pagination.
-pub async fn naver_knowledge_in_search(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverKnowledgeInSearchError>> {
+pub async fn naver_knowledge_in_search(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverKnowledgeInSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1684,7 +1684,7 @@ pub async fn naver_knowledge_in_search(configuration: &configuration::Configurat
 }
 
 /// The product categories of a Shopping Live broadcast.
-pub async fn naver_list_live_broadcast_product_categories(configuration: &configuration::Configuration, broadcast_id: &str, attachment_type: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveBroadcastProductCategoriesError>> {
+pub async fn naver_list_live_broadcast_product_categories(configuration: &configuration::Configuration, broadcast_id: &str, attachment_type: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveBroadcastProductCategoriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1744,7 +1744,7 @@ pub async fn naver_list_live_broadcast_product_categories(configuration: &config
 }
 
 /// The products a Shopping Live broadcast sells, paginated.
-pub async fn naver_list_live_broadcast_products(configuration: &configuration::Configuration, broadcast_id: &str, page: Option<i32>, size: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveBroadcastProductsError>> {
+pub async fn naver_list_live_broadcast_products(configuration: &configuration::Configuration, broadcast_id: &str, page: Option<i64>, size: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveBroadcastProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1807,7 +1807,7 @@ pub async fn naver_list_live_broadcast_products(configuration: &configuration::C
 }
 
 /// A Shopping Live channel's broadcasts, including upcoming scheduled ones.
-pub async fn naver_list_live_channel_broadcasts(configuration: &configuration::Configuration, channel_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveChannelBroadcastsError>> {
+pub async fn naver_list_live_channel_broadcasts(configuration: &configuration::Configuration, channel_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveChannelBroadcastsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1864,7 +1864,7 @@ pub async fn naver_list_live_channel_broadcasts(configuration: &configuration::C
 }
 
 /// The products a Shopping Live channel sells, cursor-paginated.
-pub async fn naver_list_live_channel_products(configuration: &configuration::Configuration, channel_id: &str, next: Option<&str>, size: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveChannelProductsError>> {
+pub async fn naver_list_live_channel_products(configuration: &configuration::Configuration, channel_id: &str, next: Option<&str>, size: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveChannelProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1927,7 +1927,7 @@ pub async fn naver_list_live_channel_products(configuration: &configuration::Con
 }
 
 /// A Shopping Live channel's short clips, cursor-paginated.
-pub async fn naver_list_live_channel_shortclips(configuration: &configuration::Configuration, channel_id: &str, sort_type: Option<&str>, next: Option<&str>, size: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveChannelShortclipsError>> {
+pub async fn naver_list_live_channel_shortclips(configuration: &configuration::Configuration, channel_id: &str, sort_type: Option<&str>, next: Option<&str>, size: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveChannelShortclipsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1993,7 +1993,7 @@ pub async fn naver_list_live_channel_shortclips(configuration: &configuration::C
 }
 
 /// The product timeline of an ended Shopping Live broadcast's replay.
-pub async fn naver_list_live_replay_products(configuration: &configuration::Configuration, broadcast_id: &str, include_before: Option<bool>, next: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveReplayProductsError>> {
+pub async fn naver_list_live_replay_products(configuration: &configuration::Configuration, broadcast_id: &str, include_before: Option<bool>, next: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveReplayProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2056,7 +2056,7 @@ pub async fn naver_list_live_replay_products(configuration: &configuration::Conf
 }
 
 /// The products a Shopping Live short clip sells, paginated.
-pub async fn naver_list_live_shortclip_products(configuration: &configuration::Configuration, shortclip_id: &str, attachment_type: Option<&str>, page: Option<i32>, size: Option<i32>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveShortclipProductsError>> {
+pub async fn naver_list_live_shortclip_products(configuration: &configuration::Configuration, shortclip_id: &str, attachment_type: Option<&str>, page: Option<i64>, size: Option<i64>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListLiveShortclipProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2125,7 +2125,7 @@ pub async fn naver_list_live_shortclip_products(configuration: &configuration::C
 }
 
 /// A storefront product's shopper questions, paginated.
-pub async fn naver_list_product_qa(configuration: &configuration::Configuration, origin_product_no: &str, store_url: &str, product_no: &str, host: Option<&str>, channel_uid: Option<&str>, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListProductQaError>> {
+pub async fn naver_list_product_qa(configuration: &configuration::Configuration, origin_product_no: &str, store_url: &str, product_no: &str, host: Option<&str>, channel_uid: Option<&str>, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListProductQaError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2193,7 +2193,7 @@ pub async fn naver_list_product_qa(configuration: &configuration::Configuration,
 }
 
 /// A storefront product's reviews — rating, body, masked author, purchased options and media — paginated.
-pub async fn naver_list_product_reviews(configuration: &configuration::Configuration, origin_product_no: &str, store_url: &str, product_no: &str, host: Option<&str>, channel_uid: Option<&str>, checkout_merchant_no: Option<i32>, page: Option<i32>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListProductReviewsError>> {
+pub async fn naver_list_product_reviews(configuration: &configuration::Configuration, origin_product_no: &str, store_url: &str, product_no: &str, host: Option<&str>, channel_uid: Option<&str>, checkout_merchant_no: Option<i64>, page: Option<i64>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverListProductReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2267,7 +2267,7 @@ pub async fn naver_list_product_reviews(configuration: &configuration::Configura
 }
 
 /// Naver blog vertical — post title, blog name, snippet, publish time and post URL.
-pub async fn naver_naver_blog_search(configuration: &configuration::Configuration, query: &str, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverBlogSearchError>> {
+pub async fn naver_naver_blog_search(configuration: &configuration::Configuration, query: &str, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverBlogSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2328,7 +2328,7 @@ pub async fn naver_naver_blog_search(configuration: &configuration::Configuratio
 }
 
 /// DataLab Shopping Insight — top search keywords in a category over a window.
-pub async fn naver_naver_datalab_shopping_keyword_insight(configuration: &configuration::Configuration, category_id: &str, start_date: &str, end_date: &str, time_unit: Option<&str>, count: Option<i32>, age: Option<&str>, gender: Option<&str>, device: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverDatalabShoppingKeywordInsightError>> {
+pub async fn naver_naver_datalab_shopping_keyword_insight(configuration: &configuration::Configuration, category_id: &str, start_date: &str, end_date: &str, time_unit: Option<&str>, count: Option<i64>, age: Option<&str>, gender: Option<&str>, device: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverDatalabShoppingKeywordInsightError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2403,7 +2403,7 @@ pub async fn naver_naver_datalab_shopping_keyword_insight(configuration: &config
 }
 
 /// Naver news vertical — headline, publisher, snippet, publish time and article URL.
-pub async fn naver_naver_news_search(configuration: &configuration::Configuration, query: &str, page: Option<i32>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverNewsSearchError>> {
+pub async fn naver_naver_news_search(configuration: &configuration::Configuration, query: &str, page: Option<i64>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverNewsSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2467,7 +2467,7 @@ pub async fn naver_naver_news_search(configuration: &configuration::Configuratio
 }
 
 /// Naver Place detail by place id — categories, addresses, phone, website, rating, menus, photos and coordinates.
-pub async fn naver_naver_place_detail(configuration: &configuration::Configuration, place_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverPlaceDetailError>> {
+pub async fn naver_naver_place_detail(configuration: &configuration::Configuration, place_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverPlaceDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2524,7 +2524,7 @@ pub async fn naver_naver_place_detail(configuration: &configuration::Configurati
 }
 
 /// Naver Place/Local search — places with category, road and lot-number addresses, phone, rating, review counts, opening status, coordinates and badges, plus the total match count.
-pub async fn naver_naver_place_local_search(configuration: &configuration::Configuration, query: &str, start: Option<i32>, display: Option<i32>, x: Option<f64>, y: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverPlaceLocalSearchError>> {
+pub async fn naver_naver_place_local_search(configuration: &configuration::Configuration, query: &str, start: Option<i64>, display: Option<i64>, x: Option<f64>, y: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverPlaceLocalSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2594,7 +2594,7 @@ pub async fn naver_naver_place_local_search(configuration: &configuration::Confi
 }
 
 /// Visitor reviews for a Naver place — rating, body, reviewer, voted keywords, photos.
-pub async fn naver_naver_place_visitor_reviews(configuration: &configuration::Configuration, place_id: &str, cursor: Option<&str>, size: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverPlaceVisitorReviewsError>> {
+pub async fn naver_naver_place_visitor_reviews(configuration: &configuration::Configuration, place_id: &str, cursor: Option<&str>, size: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverPlaceVisitorReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2729,7 +2729,7 @@ pub async fn naver_naver_scraper_health_check_head(configuration: &configuration
 }
 
 /// Naver Shopping bestseller rankings — ranked products with price, review score, mall.
-pub async fn naver_naver_shopping_bestseller_rankings(configuration: &configuration::Configuration, category_id: Option<&str>, age_type: Option<&str>, sort_type: Option<&str>, period_type: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverShoppingBestsellerRankingsError>> {
+pub async fn naver_naver_shopping_bestseller_rankings(configuration: &configuration::Configuration, category_id: Option<&str>, age_type: Option<&str>, sort_type: Option<&str>, period_type: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverShoppingBestsellerRankingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2798,7 +2798,7 @@ pub async fn naver_naver_shopping_bestseller_rankings(configuration: &configurat
 }
 
 /// Naver Shopping top-level category ids (for bestsellers/keywords/insight). Free.
-pub async fn naver_naver_shopping_category_reference(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverShoppingCategoryReferenceError>> {
+pub async fn naver_naver_shopping_category_reference(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverShoppingCategoryReferenceError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2855,7 +2855,7 @@ pub async fn naver_naver_shopping_category_reference(configuration: &configurati
 }
 
 /// Trending Naver Shopping keywords for a category, with rise/fall status and rank movement.
-pub async fn naver_naver_shopping_trending_keyword_rankings(configuration: &configuration::Configuration, category_id: &str, age_type: Option<&str>, sort_type: Option<&str>, period_type: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverShoppingTrendingKeywordRankingsError>> {
+pub async fn naver_naver_shopping_trending_keyword_rankings(configuration: &configuration::Configuration, category_id: &str, age_type: Option<&str>, sort_type: Option<&str>, period_type: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverShoppingTrendingKeywordRankingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2922,7 +2922,7 @@ pub async fn naver_naver_shopping_trending_keyword_rankings(configuration: &conf
 }
 
 /// Naver integrated SERP — organic results plus the inline Place pack.  Each organic result has the page `title`, the result `url`, the breadcrumb Naver shows (`display_url`), a `snippet` and the site name (`source`). `related_searches` holds Naver's related search keywords and `place_results` the local place pack, when Naver shows them for the query.
-pub async fn naver_naver_web_search(configuration: &configuration::Configuration, query: &str, page: Option<i32>, view: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverWebSearchError>> {
+pub async fn naver_naver_web_search(configuration: &configuration::Configuration, query: &str, page: Option<i64>, view: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverNaverWebSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2986,7 +2986,7 @@ pub async fn naver_naver_web_search(configuration: &configuration::Configuration
 }
 
 /// Naver search-box suggestions.  `suggestions` is empty when Naver has none for the term; an empty answer is not billed.
-pub async fn naver_search_suggestions(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverSearchSuggestionsError>> {
+pub async fn naver_search_suggestions(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverSearchSuggestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3044,7 +3044,7 @@ pub async fn naver_search_suggestions(configuration: &configuration::Configurati
 }
 
 /// One level of the category tree that scopes /shopping/brand-rank.
-pub async fn naver_shopping_brand_categories(configuration: &configuration::Configuration, parent_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingBrandCategoriesError>> {
+pub async fn naver_shopping_brand_categories(configuration: &configuration::Configuration, parent_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingBrandCategoriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3104,7 +3104,7 @@ pub async fn naver_shopping_brand_categories(configuration: &configuration::Conf
 }
 
 /// The top 20 Naver Shopping brands for a category, age bracket and period — rank, name, logo, storefront URL and movement.
-pub async fn naver_shopping_brand_rankings(configuration: &configuration::Configuration, category_id: Option<&str>, age_type: Option<&str>, sort_type: Option<&str>, period_type: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingBrandRankingsError>> {
+pub async fn naver_shopping_brand_rankings(configuration: &configuration::Configuration, category_id: Option<&str>, age_type: Option<&str>, sort_type: Option<&str>, period_type: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingBrandRankingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3173,7 +3173,7 @@ pub async fn naver_shopping_brand_rankings(configuration: &configuration::Config
 }
 
 /// Full Naver Shopping catalog search — paginated products with catalogue identity, price, review stats, delivery fee and category path; ads stay in the list flagged `is_ad`.  The heaviest Naver call: a page can take up to about 90 seconds. An empty result is not billed.
-pub async fn naver_shopping_catalog_search(configuration: &configuration::Configuration, query: &str, sort: Option<&str>, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingCatalogSearchError>> {
+pub async fn naver_shopping_catalog_search(configuration: &configuration::Configuration, query: &str, sort: Option<&str>, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingCatalogSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3237,7 +3237,7 @@ pub async fn naver_shopping_catalog_search(configuration: &configuration::Config
 }
 
 /// One level of the Naver Shopping ranking category tree, each node with its ancestor chain.
-pub async fn naver_shopping_category_tree(configuration: &configuration::Configuration, parent_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingCategoryTreeError>> {
+pub async fn naver_shopping_category_tree(configuration: &configuration::Configuration, parent_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingCategoryTreeError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3297,7 +3297,7 @@ pub async fn naver_shopping_category_tree(configuration: &configuration::Configu
 }
 
 /// Naver Shopping's curated best-deal products for an audience — a fixed list of 12 with rank, catalogue id, price, discount and labels.
-pub async fn naver_shopping_deals(configuration: &configuration::Configuration, gender: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingDealsError>> {
+pub async fn naver_shopping_deals(configuration: &configuration::Configuration, gender: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingDealsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3355,7 +3355,7 @@ pub async fn naver_shopping_deals(configuration: &configuration::Configuration, 
 }
 
 /// Naver Shopping product search narrowed by a brand and/or attribute id (at least one is required), up to 10 pages of 8 products in one response.
-pub async fn naver_shopping_filtered_search(configuration: &configuration::Configuration, query: &str, brand_id: Option<&str>, attribute_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingFilteredSearchError>> {
+pub async fn naver_shopping_filtered_search(configuration: &configuration::Configuration, query: &str, brand_id: Option<&str>, attribute_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingFilteredSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3419,7 +3419,7 @@ pub async fn naver_shopping_filtered_search(configuration: &configuration::Confi
 }
 
 /// Naver Shopping's curated \"IT item\" cards — themed lists, each with its products.
-pub async fn naver_shopping_it_items(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingItItemsError>> {
+pub async fn naver_shopping_it_items(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingItItemsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3476,7 +3476,7 @@ pub async fn naver_shopping_it_items(configuration: &configuration::Configuratio
 }
 
 /// The weeks or months available for the Naver Shopping new-keyword ranking of a category and age bracket.
-pub async fn naver_shopping_keyword_periods(configuration: &configuration::Configuration, category_id: Option<&str>, age_type: Option<&str>, sort_type: Option<&str>, period_type: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingKeywordPeriodsError>> {
+pub async fn naver_shopping_keyword_periods(configuration: &configuration::Configuration, category_id: Option<&str>, age_type: Option<&str>, sort_type: Option<&str>, period_type: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingKeywordPeriodsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3545,7 +3545,7 @@ pub async fn naver_shopping_keyword_periods(configuration: &configuration::Confi
 }
 
 /// Naver Shopping Live's trending search keyword ranking.
-pub async fn naver_shopping_live_keyword_rankings(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingLiveKeywordRankingsError>> {
+pub async fn naver_shopping_live_keyword_rankings(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingLiveKeywordRankingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3602,7 +3602,7 @@ pub async fn naver_shopping_live_keyword_rankings(configuration: &configuration:
 }
 
 /// Naver price comparison (가격비교) — for each matching catalog product, its offer count and the lowest-price seller offers. Can take up to about 90 seconds.
-pub async fn naver_shopping_price_compare(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingPriceCompareError>> {
+pub async fn naver_shopping_price_compare(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingPriceCompareError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3660,7 +3660,7 @@ pub async fn naver_shopping_price_compare(configuration: &configuration::Configu
 }
 
 /// Naver Shopping product search preview — every preview page in one response, each product with catalogue id, mall, price, discount, review score and category path. For deep paginated results use /shopping/search-catalog.
-pub async fn naver_shopping_product_search(configuration: &configuration::Configuration, query: &str, tab: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingProductSearchError>> {
+pub async fn naver_shopping_product_search(configuration: &configuration::Configuration, query: &str, tab: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingProductSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3721,7 +3721,7 @@ pub async fn naver_shopping_product_search(configuration: &configuration::Config
 }
 
 /// The brand and attribute filters Naver Shopping offers for a query, with their value ids (use them with /shopping/search-filtered).
-pub async fn naver_shopping_search_filters(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingSearchFiltersError>> {
+pub async fn naver_shopping_search_filters(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingSearchFiltersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3779,7 +3779,7 @@ pub async fn naver_shopping_search_filters(configuration: &configuration::Config
 }
 
 /// Naver Shopping's curated products for a named section — a fixed list of 12.
-pub async fn naver_shopping_vertical(configuration: &configuration::Configuration, vertical: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingVerticalError>> {
+pub async fn naver_shopping_vertical(configuration: &configuration::Configuration, vertical: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverShoppingVerticalError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3836,7 +3836,7 @@ pub async fn naver_shopping_vertical(configuration: &configuration::Configuratio
 }
 
 /// Naver video search — title, URL, duration, channel, view count, source and publish time.
-pub async fn naver_video_search(configuration: &configuration::Configuration, query: &str, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverVideoSearchError>> {
+pub async fn naver_video_search(configuration: &configuration::Configuration, query: &str, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverVideoSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3897,7 +3897,7 @@ pub async fn naver_video_search(configuration: &configuration::Configuration, qu
 }
 
 /// Naver's web-document tab — organic documents with destination URL, display URL and snippet.
-pub async fn naver_web_vertical_search(configuration: &configuration::Configuration, query: &str, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverWebVerticalSearchError>> {
+pub async fn naver_web_vertical_search(configuration: &configuration::Configuration, query: &str, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<NaverWebVerticalSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

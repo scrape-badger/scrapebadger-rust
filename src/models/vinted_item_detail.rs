@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VintedItemDetail {
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: i64,
     #[serde(rename = "title")]
     pub title: String,
     #[serde(rename = "price")]
@@ -39,17 +39,19 @@ pub struct VintedItemDetail {
     #[serde(rename = "promoted", skip_serializing_if = "Option::is_none")]
     pub promoted: Option<bool>,
     #[serde(rename = "favourite_count", skip_serializing_if = "Option::is_none")]
-    pub favourite_count: Option<i32>,
+    pub favourite_count: Option<i64>,
     #[serde(rename = "view_count", skip_serializing_if = "Option::is_none")]
-    pub view_count: Option<i32>,
+    pub view_count: Option<i64>,
     #[serde(rename = "service_fee", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub service_fee: Option<Option<String>>,
     #[serde(rename = "total_item_price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub total_item_price: Option<Option<String>>,
     #[serde(rename = "content_source", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub content_source: Option<Option<String>>,
+    /// Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.
     #[serde(rename = "seller_country_code", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub seller_country_code: Option<Option<String>>,
+    /// Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.
     #[serde(rename = "similarity_score", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub similarity_score: Option<Option<f64>>,
     #[serde(rename = "user", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -61,13 +63,13 @@ pub struct VintedItemDetail {
     #[serde(rename = "description", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub description: Option<Option<String>>,
     #[serde(rename = "catalog_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub catalog_id: Option<Option<i32>>,
+    pub catalog_id: Option<Option<i64>>,
     #[serde(rename = "color1", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub color1: Option<Option<String>>,
     #[serde(rename = "color2", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub color2: Option<Option<String>>,
     #[serde(rename = "package_size_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub package_size_id: Option<Option<i32>>,
+    pub package_size_id: Option<Option<i64>>,
     #[serde(rename = "is_favourite", skip_serializing_if = "Option::is_none")]
     pub is_favourite: Option<bool>,
     #[serde(rename = "can_buy", skip_serializing_if = "Option::is_none")]
@@ -87,22 +89,24 @@ pub struct VintedItemDetail {
     #[serde(rename = "seller", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub seller: Option<Option<Box<models::VintedSellerSummary>>>,
     #[serde(rename = "size_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub size_id: Option<Option<i32>>,
+    pub size_id: Option<Option<i64>>,
     #[serde(rename = "status_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub status_id: Option<Option<i32>>,
+    pub status_id: Option<Option<i64>>,
     #[serde(rename = "brand_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub brand_id: Option<Option<i32>>,
+    pub brand_id: Option<Option<i64>>,
     #[serde(rename = "category", skip_serializing_if = "Option::is_none")]
     pub category: Option<Vec<String>>,
+    /// Vinted's own 'listed' wording, localised and relative ('9 uur geleden', 'Il y a 2 heures'). Some markets render it with no number at all ('godziny'), so it cannot be parsed into a date -- use uploaded_at.
     #[serde(rename = "upload_date", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub upload_date: Option<Option<String>>,
+    /// Approximate absolute upload time, ISO 8601 UTC (e.g. '2026-09-23T11:28:44Z'), derived from the earliest photo Vinted timestamps, since the listing itself carries no creation time. It is approximate in both directions: replacing a photo after listing moves it later, and a photo uploaded before publishing can predate the listing by about 30 minutes. Null when Vinted stamps no photo. Item detail only -- search and image search responses carry no photo timestamps.
     #[serde(rename = "uploaded_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub uploaded_at: Option<Option<String>>,
 }
 
 impl VintedItemDetail {
     /// A single listing with the fields only the detail endpoint carries.
-    pub fn new(id: i32, title: String, price: models::VintedPrice, url: String) -> VintedItemDetail {
+    pub fn new(id: i64, title: String, price: models::VintedPrice, url: String) -> VintedItemDetail {
         VintedItemDetail {
             id,
             title,

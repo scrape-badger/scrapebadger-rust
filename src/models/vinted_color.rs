@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VintedColor {
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: i64,
     #[serde(rename = "title")]
     pub title: String,
     #[serde(rename = "hex")]
@@ -26,7 +26,7 @@ pub struct VintedColor {
 
 impl VintedColor {
     /// A colour filter value.
-    pub fn new(id: i32, title: String, hex: String, code: String) -> VintedColor {
+    pub fn new(id: i64, title: String, hex: String, code: String) -> VintedColor {
         VintedColor {
             id,
             title,

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **logo_url** | Option<**String**> |  | [optional]
 **trust_score** | Option<**f64**> |  | [optional]
 **stars** | Option<**f64**> |  | [optional]
-**review_count** | **i32** |  | 
+**review_count** | **i64** |  | 
 **country_code** | Option<**String**> |  | [optional]
 **is_verified** | **bool** |  | 
 **categories** | [**Vec<models::Category>**](Category.md) |  | 

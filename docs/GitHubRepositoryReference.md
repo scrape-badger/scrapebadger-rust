@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **name** | **String** |  | 
 **full_name** | **String** |  | 
 **link** | **String** |  | 
-**id** | Option<**i32**> |  | [optional]
+**id** | Option<**i64**> |  | [optional]
 **owner** | Option<[**models::GitHubRepositoryAccount**](GitHubRepositoryAccount.md)> |  | [optional]
 **description** | Option<**String**> |  | [optional]
 **default_branch** | Option<**String**> |  | [optional]

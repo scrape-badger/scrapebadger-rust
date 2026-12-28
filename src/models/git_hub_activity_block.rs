@@ -18,7 +18,7 @@ pub struct GitHubActivityBlock {
     #[serde(rename = "summary")]
     pub summary: String,
     #[serde(rename = "count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub count: Option<Option<i32>>,
+    pub count: Option<Option<i64>>,
     #[serde(rename = "rows")]
     pub rows: Vec<models::GitHubActivityRow>,
 }

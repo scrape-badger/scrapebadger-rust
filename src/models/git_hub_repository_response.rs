@@ -30,6 +30,7 @@ pub struct GitHubRepositoryResponse {
     pub contributors: Option<Option<Vec<models::GitHubRepositoryAccount>>>,
     #[serde(rename = "contributors_truncated", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub contributors_truncated: Option<Option<bool>>,
+    /// Dependent owner account preview; not a repository or dependency tree.
     #[serde(rename = "dependents", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub dependents: Option<Option<Vec<models::GitHubRepositoryAccount>>>,
     #[serde(rename = "dependents_truncated", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -38,6 +39,7 @@ pub struct GitHubRepositoryResponse {
     pub funding: Option<Option<models::GitHubRepositoryFunding>>,
     #[serde(rename = "community_files", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub community_files: Option<Option<Vec<models::GitHubCommunityFile>>>,
+    /// Whether supplemental public REST metadata was available.
     #[serde(rename = "metadata_available", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub metadata_available: Option<Option<bool>>,
 }

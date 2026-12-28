@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**credits_remaining** | **i32** |  | 
+**credits_remaining** | **i64** |  | 
 **expires_at** | Option<**String**> |  | [optional]
 **claim_url** | **String** |  | 
 

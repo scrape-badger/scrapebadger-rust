@@ -33,7 +33,7 @@ pub enum GithubGetRepositoryError {
 
 
 /// Public user or organization profile, pins/popular repositories, README and contributions.  The overview preserves GitHub's public website sections, including organization-specific metadata. Compact displayed counts are approximate and marked with *_approximate. Unavailable or blocked data is an unbilled error, never an empty success.
-pub async fn github_get_profile(configuration: &configuration::Configuration, username: &str, tab: Option<&str>, year: Option<i32>, page: Option<i32>, next_page_token: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::GitHubProfileResponse, Error<GithubGetProfileError>> {
+pub async fn github_get_profile(configuration: &configuration::Configuration, username: &str, tab: Option<&str>, year: Option<i64>, page: Option<i64>, next_page_token: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::GitHubProfileResponse, Error<GithubGetProfileError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -102,7 +102,7 @@ pub async fn github_get_profile(configuration: &configuration::Configuration, us
 }
 
 /// Public default-branch repository detail, native README, files and latest commit.  Use owner.login and name from a profile repository summary. Root file and contributor previews are not exhaustive recursive trees or membership lists. No GitHub token, market, ref, search or pagination parameter is accepted.
-pub async fn github_get_repository(configuration: &configuration::Configuration, owner: &str, repo: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::GitHubRepositoryResponse, Error<GithubGetRepositoryError>> {
+pub async fn github_get_repository(configuration: &configuration::Configuration, owner: &str, repo: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::GitHubRepositoryResponse, Error<GithubGetRepositoryError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

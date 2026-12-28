@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**current_page** | **i32** |  | 
-**total_pages** | **i32** |  | 
-**total_entries** | **i32** |  | 
-**per_page** | **i32** |  | 
-**time** | Option<**i32**> |  | [optional]
+**current_page** | **i64** |  | 
+**total_pages** | **i64** |  | 
+**total_entries** | **i64** |  | 
+**per_page** | **i64** |  | 
+**time** | Option<**i64**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

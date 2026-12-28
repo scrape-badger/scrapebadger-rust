@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AgentTrialInfo {
     #[serde(rename = "credits_remaining")]
-    pub credits_remaining: i32,
+    pub credits_remaining: i64,
     #[serde(rename = "expires_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub expires_at: Option<Option<String>>,
     #[serde(rename = "claim_url")]
@@ -24,7 +24,7 @@ pub struct AgentTrialInfo {
 
 impl AgentTrialInfo {
     /// Present only for an unclaimed agent trial key (services/agent_trial.py).
-    pub fn new(credits_remaining: i32, claim_url: String) -> AgentTrialInfo {
+    pub fn new(credits_remaining: i64, claim_url: String) -> AgentTrialInfo {
         AgentTrialInfo {
             credits_remaining,
             expires_at: None,

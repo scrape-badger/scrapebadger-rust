@@ -20,7 +20,7 @@ pub struct GitHubRepositoryReference {
     #[serde(rename = "link")]
     pub link: String,
     #[serde(rename = "id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub id: Option<Option<i32>>,
+    pub id: Option<Option<i64>>,
     #[serde(rename = "owner", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub owner: Option<Option<models::GitHubRepositoryAccount>>,
     #[serde(rename = "description", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

@@ -22,7 +22,7 @@ pub struct BraveResponse {
     #[serde(rename = "safe_search")]
     pub safe_search: String,
     #[serde(rename = "result_count")]
-    pub result_count: i32,
+    pub result_count: i64,
     #[serde(rename = "results")]
     pub results: Vec<models::BraveResult>,
     /// How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`.
@@ -38,7 +38,7 @@ pub struct BraveResponse {
 }
 
 impl BraveResponse {
-    pub fn new(query: String, country: String, ui_language: String, safe_search: String, result_count: i32, results: Vec<models::BraveResult>, query_info: std::collections::HashMap<String, serde_json::Value>, source_url: String, fetched_at: String, fetched_utc: f64) -> BraveResponse {
+    pub fn new(query: String, country: String, ui_language: String, safe_search: String, result_count: i64, results: Vec<models::BraveResult>, query_info: std::collections::HashMap<String, serde_json::Value>, source_url: String, fetched_at: String, fetched_utc: f64) -> BraveResponse {
         BraveResponse {
             query,
             country,

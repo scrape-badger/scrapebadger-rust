@@ -15,15 +15,15 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VintedBrand {
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: i64,
     #[serde(rename = "title")]
     pub title: String,
     #[serde(rename = "slug")]
     pub slug: String,
     #[serde(rename = "item_count", skip_serializing_if = "Option::is_none")]
-    pub item_count: Option<i32>,
+    pub item_count: Option<i64>,
     #[serde(rename = "favourite_count", skip_serializing_if = "Option::is_none")]
-    pub favourite_count: Option<i32>,
+    pub favourite_count: Option<i64>,
     #[serde(rename = "is_luxury", skip_serializing_if = "Option::is_none")]
     pub is_luxury: Option<bool>,
     #[serde(rename = "url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -32,7 +32,7 @@ pub struct VintedBrand {
 
 impl VintedBrand {
     /// A brand, as the brand search returns it.
-    pub fn new(id: i32, title: String, slug: String) -> VintedBrand {
+    pub fn new(id: i64, title: String, slug: String) -> VintedBrand {
         VintedBrand {
             id,
             title,

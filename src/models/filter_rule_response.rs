@@ -23,7 +23,7 @@ pub struct FilterRuleResponse {
     #[serde(rename = "interval_seconds")]
     pub interval_seconds: f64,
     #[serde(rename = "max_results_per_poll")]
-    pub max_results_per_poll: i32,
+    pub max_results_per_poll: i64,
     #[serde(rename = "status")]
     pub status: String,
     #[serde(rename = "status_reason", deserialize_with = "Option::deserialize")]
@@ -42,7 +42,7 @@ pub struct FilterRuleResponse {
 
 impl FilterRuleResponse {
     /// Filter rule response.  Per-poll billing — see ``GET /v1/twitter/filter-rules/pricing`` for the rates that apply globally to every rule.
-    pub fn new(id: String, tag: String, query: String, interval_seconds: f64, max_results_per_poll: i32, status: String, status_reason: Option<String>, webhook_url: Option<String>, webhook_secret_set: bool, total_credits_burned: f64, created_at: String, updated_at: String) -> FilterRuleResponse {
+    pub fn new(id: String, tag: String, query: String, interval_seconds: f64, max_results_per_poll: i64, status: String, status_reason: Option<String>, webhook_url: Option<String>, webhook_secret_set: bool, total_credits_burned: f64, created_at: String, updated_at: String) -> FilterRuleResponse {
         FilterRuleResponse {
             id,
             tag,

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **country** | **String** |  | 
 **ui_language** | **String** |  | 
 **safe_search** | **String** |  | 
-**result_count** | **i32** |  | 
+**result_count** | **i64** |  | 
 **results** | [**Vec<models::BraveResult>**](BraveResult.md) |  | 
 **query_info** | [**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md) | How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`. | 
 **source_url** | **String** | The Brave Search results page for the same request. | 

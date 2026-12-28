@@ -18,19 +18,19 @@ pub struct AutoScout24SearchResponse {
     #[serde(rename = "source_url")]
     pub source_url: String,
     #[serde(rename = "total_results")]
-    pub total_results: i32,
+    pub total_results: i64,
     #[serde(rename = "total_pages")]
-    pub total_pages: i32,
+    pub total_pages: i64,
     #[serde(rename = "page")]
-    pub page: i32,
+    pub page: i64,
     #[serde(rename = "page_size", skip_serializing_if = "Option::is_none")]
-    pub page_size: Option<i32>,
+    pub page_size: Option<i64>,
     #[serde(rename = "has_next_page")]
     pub has_next_page: bool,
     #[serde(rename = "next_page", deserialize_with = "Option::deserialize")]
-    pub next_page: Option<i32>,
+    pub next_page: Option<i64>,
     #[serde(rename = "pagination_cap", skip_serializing_if = "Option::is_none")]
-    pub pagination_cap: Option<i32>,
+    pub pagination_cap: Option<i64>,
     #[serde(rename = "results")]
     pub results: Vec<models::AutoScout24Listing>,
     #[serde(rename = "filters")]
@@ -38,11 +38,11 @@ pub struct AutoScout24SearchResponse {
     #[serde(rename = "applied_filters")]
     pub applied_filters: std::collections::HashMap<String, serde_json::Value>,
     #[serde(rename = "latency_ms")]
-    pub latency_ms: i32,
+    pub latency_ms: i64,
 }
 
 impl AutoScout24SearchResponse {
-    pub fn new(market: String, source_url: String, total_results: i32, total_pages: i32, page: i32, has_next_page: bool, next_page: Option<i32>, results: Vec<models::AutoScout24Listing>, filters: std::collections::HashMap<String, serde_json::Value>, applied_filters: std::collections::HashMap<String, serde_json::Value>, latency_ms: i32) -> AutoScout24SearchResponse {
+    pub fn new(market: String, source_url: String, total_results: i64, total_pages: i64, page: i64, has_next_page: bool, next_page: Option<i64>, results: Vec<models::AutoScout24Listing>, filters: std::collections::HashMap<String, serde_json::Value>, applied_filters: std::collections::HashMap<String, serde_json::Value>, latency_ms: i64) -> AutoScout24SearchResponse {
         AutoScout24SearchResponse {
             market,
             source_url,

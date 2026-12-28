@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VintedUserSummary {
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: i64,
     #[serde(rename = "login")]
     pub login: String,
     #[serde(rename = "photo_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -26,7 +26,7 @@ pub struct VintedUserSummary {
 
 impl VintedUserSummary {
     /// Seller as nested in an item response.
-    pub fn new(id: i32, login: String) -> VintedUserSummary {
+    pub fn new(id: i64, login: String) -> VintedUserSummary {
         VintedUserSummary {
             id,
             login,

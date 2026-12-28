@@ -16,7 +16,7 @@ pub struct RecentReview {
     #[serde(rename = "id")]
     pub id: String,
     #[serde(rename = "rating")]
-    pub rating: i32,
+    pub rating: i64,
     #[serde(rename = "text")]
     pub text: String,
     #[serde(rename = "published_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -26,7 +26,7 @@ pub struct RecentReview {
 }
 
 impl RecentReview {
-    pub fn new(id: String, rating: i32, text: String, consumer_name: String) -> RecentReview {
+    pub fn new(id: String, rating: i64, text: String, consumer_name: String) -> RecentReview {
         RecentReview {
             id,
             rating,

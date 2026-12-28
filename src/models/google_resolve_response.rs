@@ -16,8 +16,9 @@ pub struct GoogleResolveResponse {
     /// One row for each result sent, in the order sent.
     #[serde(rename = "results")]
     pub results: Vec<models::GoogleResolveRow>,
+    /// The smallest `retry_after_seconds` among the rows that are not ready. Null when every row is resolved or failed.
     #[serde(rename = "retry_after_seconds", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub retry_after_seconds: Option<Option<i32>>,
+    pub retry_after_seconds: Option<Option<i64>>,
 }
 
 impl GoogleResolveResponse {

@@ -28,17 +28,17 @@ pub struct YelpSearchResponse {
     pub query_matched: bool,
     /// Yelp's reported total; at most 110 are browsable.
     #[serde(rename = "total_results")]
-    pub total_results: i32,
+    pub total_results: i64,
     #[serde(rename = "page")]
-    pub page: i32,
+    pub page: i64,
     #[serde(rename = "page_size")]
-    pub page_size: i32,
+    pub page_size: i64,
     #[serde(rename = "total_pages")]
-    pub total_pages: i32,
+    pub total_pages: i64,
     #[serde(rename = "has_next_page")]
     pub has_next_page: bool,
     #[serde(rename = "next_page", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub next_page: Option<Option<i32>>,
+    pub next_page: Option<Option<i64>>,
     #[serde(rename = "results")]
     pub results: Vec<models::YelpBusiness>,
     #[serde(rename = "ads")]
@@ -56,7 +56,7 @@ pub struct YelpSearchResponse {
 }
 
 impl YelpSearchResponse {
-    pub fn new(market: String, query: Option<String>, location: String, location_resolved: models::YelpResolvedLocation, query_matched: bool, total_results: i32, page: i32, page_size: i32, total_pages: i32, has_next_page: bool, results: Vec<models::YelpBusiness>, ads: Vec<models::YelpBusiness>, filters: std::collections::HashMap<String, models::YelpFilterGroup>, related_searches: Vec<models::YelpLink>, source_url: String, fetched_at: String, fetched_utc: f64) -> YelpSearchResponse {
+    pub fn new(market: String, query: Option<String>, location: String, location_resolved: models::YelpResolvedLocation, query_matched: bool, total_results: i64, page: i64, page_size: i64, total_pages: i64, has_next_page: bool, results: Vec<models::YelpBusiness>, ads: Vec<models::YelpBusiness>, filters: std::collections::HashMap<String, models::YelpFilterGroup>, related_searches: Vec<models::YelpLink>, source_url: String, fetched_at: String, fetched_utc: f64) -> YelpSearchResponse {
         YelpSearchResponse {
             market,
             query,

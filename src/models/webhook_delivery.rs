@@ -22,22 +22,22 @@ pub struct WebhookDelivery {
     #[serde(rename = "state")]
     pub state: State,
     #[serde(rename = "attempts")]
-    pub attempts: i32,
+    pub attempts: i64,
     #[serde(rename = "last_status", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub last_status: Option<Option<i32>>,
+    pub last_status: Option<Option<i64>>,
     #[serde(rename = "last_error", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub last_error: Option<Option<String>>,
     /// Unix time the call was submitted.
     #[serde(rename = "created_at")]
-    pub created_at: i32,
+    pub created_at: i64,
     #[serde(rename = "delivered_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub delivered_at: Option<Option<i32>>,
+    pub delivered_at: Option<Option<i64>>,
     #[serde(rename = "callback_host")]
     pub callback_host: String,
 }
 
 impl WebhookDelivery {
-    pub fn new(request_id: String, endpoint: String, state: State, attempts: i32, created_at: i32, callback_host: String) -> WebhookDelivery {
+    pub fn new(request_id: String, endpoint: String, state: State, attempts: i64, created_at: i64, callback_host: String) -> WebhookDelivery {
         WebhookDelivery {
             request_id,
             endpoint,

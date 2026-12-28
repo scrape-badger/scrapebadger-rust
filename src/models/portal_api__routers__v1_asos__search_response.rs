@@ -15,18 +15,18 @@ use serde::{Deserialize, Serialize};
 pub struct PortalApiRoutersV1AsosSearchResponse {
     #[serde(rename = "market")]
     pub market: String,
-    #[serde(rename = "searchTerm", skip_serializing_if = "Option::is_none")]
-    pub search_term: Option<Box<models::Searchterm>>,
-    #[serde(rename = "categoryName", skip_serializing_if = "Option::is_none")]
-    pub category_name: Option<Box<models::Categoryname>>,
+    #[serde(rename = "searchTerm", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub search_term: Option<Option<String>>,
+    #[serde(rename = "categoryName", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub category_name: Option<Option<String>>,
     #[serde(rename = "total_results")]
-    pub total_results: i32,
+    pub total_results: i64,
     #[serde(rename = "offset")]
-    pub offset: i32,
+    pub offset: i64,
     #[serde(rename = "limit")]
-    pub limit: i32,
-    #[serde(rename = "next_offset", skip_serializing_if = "Option::is_none")]
-    pub next_offset: Option<Box<models::NextOffset>>,
+    pub limit: i64,
+    #[serde(rename = "next_offset", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub next_offset: Option<Option<i64>>,
     #[serde(rename = "products")]
     pub products: Vec<models::Product>,
     #[serde(rename = "facets", skip_serializing_if = "Option::is_none")]
@@ -34,7 +34,7 @@ pub struct PortalApiRoutersV1AsosSearchResponse {
 }
 
 impl PortalApiRoutersV1AsosSearchResponse {
-    pub fn new(market: String, total_results: i32, offset: i32, limit: i32, products: Vec<models::Product>) -> PortalApiRoutersV1AsosSearchResponse {
+    pub fn new(market: String, total_results: i64, offset: i64, limit: i64, products: Vec<models::Product>) -> PortalApiRoutersV1AsosSearchResponse {
         PortalApiRoutersV1AsosSearchResponse {
             market,
             search_term: None,

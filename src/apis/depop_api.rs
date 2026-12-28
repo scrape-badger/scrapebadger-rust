@@ -142,7 +142,7 @@ pub async fn depop_depop_scraper_health_check_head(configuration: &configuration
 }
 
 /// A user's active listings. Page with `cursor` (the previous page's `meta.next_cursor`).
-pub async fn depop_get_a_user_s_products(configuration: &configuration::Configuration, username: &str, market: Option<&str>, per_page: Option<i32>, page: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopGetAUserSProductsError>> {
+pub async fn depop_get_a_user_s_products(configuration: &configuration::Configuration, username: &str, market: Option<&str>, per_page: Option<i64>, page: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopGetAUserSProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -211,7 +211,7 @@ pub async fn depop_get_a_user_s_products(configuration: &configuration::Configur
 }
 
 /// Full detail for a single product (by numeric id or slug).
-pub async fn depop_get_product_detail(configuration: &configuration::Configuration, product_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopGetProductDetailError>> {
+pub async fn depop_get_product_detail(configuration: &configuration::Configuration, product_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopGetProductDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -271,7 +271,7 @@ pub async fn depop_get_product_detail(configuration: &configuration::Configurati
 }
 
 /// Public shop/user profile by username.
-pub async fn depop_get_shop_user_profile(configuration: &configuration::Configuration, username: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopGetShopUserProfileError>> {
+pub async fn depop_get_shop_user_profile(configuration: &configuration::Configuration, username: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopGetShopUserProfileError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -331,7 +331,7 @@ pub async fn depop_get_shop_user_profile(configuration: &configuration::Configur
 }
 
 /// List supported Depop markets (country + currency).
-pub async fn depop_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopListMarketsError>> {
+pub async fn depop_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopListMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -388,7 +388,7 @@ pub async fn depop_list_markets(configuration: &configuration::Configuration, pr
 }
 
 /// Search the Depop catalog with filters.  Page with `cursor` (the previous page's `meta.next_cursor`) while `meta.has_more` is true. Search results carry no seller: `seller_username` is null; get the seller from product detail.
-pub async fn depop_search_depop_products(configuration: &configuration::Configuration, query: &str, market: Option<&str>, per_page: Option<i32>, page: Option<i32>, cursor: Option<&str>, price_min: Option<f64>, price_max: Option<f64>, brands: Option<&str>, colours: Option<&str>, sizes: Option<&str>, conditions: Option<&str>, gender: Option<&str>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopSearchDepopProductsError>> {
+pub async fn depop_search_depop_products(configuration: &configuration::Configuration, query: &str, market: Option<&str>, per_page: Option<i64>, page: Option<i64>, cursor: Option<&str>, price_min: Option<f64>, price_max: Option<f64>, brands: Option<&str>, colours: Option<&str>, sizes: Option<&str>, conditions: Option<&str>, gender: Option<&str>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<DepopSearchDepopProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

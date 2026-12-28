@@ -20,15 +20,19 @@ pub struct AsyncCallbackStatus {
     #[serde(rename = "state")]
     pub state: State,
     #[serde(rename = "attempts")]
-    pub attempts: i32,
+    pub attempts: i64,
+    /// HTTP status of the last attempt.
     #[serde(rename = "last_status", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub last_status: Option<Option<i32>>,
+    pub last_status: Option<Option<i64>>,
+    /// Short error class of the last attempt, e.g. `HTTP 503`, `timeout`.
     #[serde(rename = "last_error", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub last_error: Option<Option<String>>,
+    /// Unix time of the next retry.
     #[serde(rename = "next_attempt_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub next_attempt_at: Option<Option<i32>>,
+    pub next_attempt_at: Option<Option<i64>>,
+    /// Unix time.
     #[serde(rename = "delivered_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub delivered_at: Option<Option<i32>>,
+    pub delivered_at: Option<Option<i64>>,
     /// Host of the callback URL only (never its path or query).
     #[serde(rename = "callback_host")]
     pub callback_host: String,
@@ -36,7 +40,7 @@ pub struct AsyncCallbackStatus {
 
 impl AsyncCallbackStatus {
     /// Webhook delivery state of a call submitted with a callback URL.
-    pub fn new(request_id: String, state: State, attempts: i32, callback_host: String) -> AsyncCallbackStatus {
+    pub fn new(request_id: String, state: State, attempts: i64, callback_host: String) -> AsyncCallbackStatus {
         AsyncCallbackStatus {
             request_id,
             state,

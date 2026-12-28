@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VintedPhoto {
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: i64,
     #[serde(rename = "url")]
     pub url: String,
     #[serde(rename = "dominant_color", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -23,16 +23,16 @@ pub struct VintedPhoto {
     #[serde(rename = "is_main", skip_serializing_if = "Option::is_none")]
     pub is_main: Option<bool>,
     #[serde(rename = "width", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub width: Option<Option<i32>>,
+    pub width: Option<Option<i64>>,
     #[serde(rename = "height", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub height: Option<Option<i32>>,
+    pub height: Option<Option<i64>>,
     #[serde(rename = "full_size_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub full_size_url: Option<Option<String>>,
 }
 
 impl VintedPhoto {
     /// One item photo.
-    pub fn new(id: i32, url: String) -> VintedPhoto {
+    pub fn new(id: i64, url: String) -> VintedPhoto {
         VintedPhoto {
             id,
             url,

@@ -90,7 +90,7 @@ pub async fn autoscout24_check_autoscout24_health(configuration: &configuration:
 }
 
 /// Full public vehicle specifications, equipment, photos, price and seller data.  Exactly one of url or listing_id is required. Supported markets match /markets. Successful detail costs 10 credits; removed, sold or missing listings return an unbilled 404. Invalid inputs return 422 and source failures 503.
-pub async fn autoscout24_get_listing(configuration: &configuration::Configuration, url: Option<&str>, listing_id: Option<&str>, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AutoScout24ListingResponse, Error<Autoscout24GetListingError>> {
+pub async fn autoscout24_get_listing(configuration: &configuration::Configuration, url: Option<&str>, listing_id: Option<&str>, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AutoScout24ListingResponse, Error<Autoscout24GetListingError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -156,7 +156,7 @@ pub async fn autoscout24_get_listing(configuration: &configuration::Configuratio
 }
 
 /// Verified marketplaces, domains, languages and currency. Free reference endpoint.
-pub async fn autoscout24_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AutoScout24MarketsResponse, Error<Autoscout24ListMarketsError>> {
+pub async fn autoscout24_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AutoScout24MarketsResponse, Error<Autoscout24ListMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -213,7 +213,7 @@ pub async fn autoscout24_list_markets(configuration: &configuration::Configurati
 }
 
 /// Current native make, model and vehicle filter options. Set make for its models.
-pub async fn autoscout24_list_search_filters(configuration: &configuration::Configuration, market: Option<&str>, make: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AutoScout24FiltersResponse, Error<Autoscout24ListSearchFiltersError>> {
+pub async fn autoscout24_list_search_filters(configuration: &configuration::Configuration, market: Option<&str>, make: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AutoScout24FiltersResponse, Error<Autoscout24ListSearchFiltersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -276,7 +276,7 @@ pub async fn autoscout24_list_search_filters(configuration: &configuration::Conf
 }
 
 /// Search live vehicle cards, seller/location information and current filter taxonomy.  Browsing is capped at 200 pages (normally 20 cards each). Narrow the query to reach more inventory. Empty results cost zero credits. Pass a result's url or id to /listing for its full specifications and equipment.
-pub async fn autoscout24_search_vehicles(configuration: &configuration::Configuration, market: Option<&str>, make: Option<&str>, model: Option<&str>, price_min: Option<i32>, price_max: Option<i32>, mileage_min: Option<i32>, mileage_max: Option<i32>, year_min: Option<i32>, year_max: Option<i32>, power_min: Option<i32>, power_max: Option<i32>, fuel_type: Option<&str>, transmission: Option<&str>, body_type: Option<&str>, seller_type: Option<&str>, condition: Option<&str>, zip: Option<&str>, radius: Option<i32>, sort_by: Option<&str>, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AutoScout24SearchResponse, Error<Autoscout24SearchVehiclesError>> {
+pub async fn autoscout24_search_vehicles(configuration: &configuration::Configuration, market: Option<&str>, make: Option<&str>, model: Option<&str>, price_min: Option<i64>, price_max: Option<i64>, mileage_min: Option<i64>, mileage_max: Option<i64>, year_min: Option<i64>, year_max: Option<i64>, power_min: Option<i64>, power_max: Option<i64>, fuel_type: Option<&str>, transmission: Option<&str>, body_type: Option<&str>, seller_type: Option<&str>, condition: Option<&str>, zip: Option<&str>, radius: Option<i64>, sort_by: Option<&str>, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AutoScout24SearchResponse, Error<Autoscout24SearchVehiclesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

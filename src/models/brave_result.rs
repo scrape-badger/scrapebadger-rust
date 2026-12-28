@@ -14,93 +14,93 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BraveResult {
     #[serde(rename = "position")]
-    pub position: i32,
+    pub position: i64,
     #[serde(rename = "title")]
     pub title: String,
     #[serde(rename = "url")]
     pub url: String,
-    #[serde(rename = "snippet", skip_serializing_if = "Option::is_none")]
-    pub snippet: Option<Box<models::Snippet>>,
+    #[serde(rename = "snippet", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub snippet: Option<Option<String>>,
     #[serde(rename = "description", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub description: Option<Option<Box<models::Description>>>,
-    #[serde(rename = "display_url", skip_serializing_if = "Option::is_none")]
-    pub display_url: Option<Box<models::DisplayUrl>>,
-    #[serde(rename = "site_name", skip_serializing_if = "Option::is_none")]
-    pub site_name: Option<Box<models::SiteName>>,
-    #[serde(rename = "language", skip_serializing_if = "Option::is_none")]
-    pub language: Option<Box<models::Language1>>,
-    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<Box<models::Type>>,
-    #[serde(rename = "subtype", skip_serializing_if = "Option::is_none")]
-    pub subtype: Option<Box<models::Subtype>>,
-    #[serde(rename = "is_live", skip_serializing_if = "Option::is_none")]
-    pub is_live: Option<Box<models::IsLive>>,
-    #[serde(rename = "profile", skip_serializing_if = "Option::is_none")]
-    pub profile: Option<Box<models::Profile>>,
-    #[serde(rename = "meta_url", skip_serializing_if = "Option::is_none")]
-    pub meta_url: Option<Box<models::MetaUrl>>,
-    #[serde(rename = "thumbnail", skip_serializing_if = "Option::is_none")]
-    pub thumbnail: Option<Box<models::Thumbnail>>,
-    #[serde(rename = "age", skip_serializing_if = "Option::is_none")]
-    pub age: Option<Box<models::Age>>,
-    #[serde(rename = "page_age", skip_serializing_if = "Option::is_none")]
-    pub page_age: Option<Box<models::PageAge>>,
-    #[serde(rename = "published_at", skip_serializing_if = "Option::is_none")]
-    pub published_at: Option<Box<models::PublishedAt>>,
-    #[serde(rename = "published_utc", skip_serializing_if = "Option::is_none")]
-    pub published_utc: Option<Box<models::PublishedUtc>>,
-    #[serde(rename = "page_fetched", skip_serializing_if = "Option::is_none")]
-    pub page_fetched: Option<Box<models::PageFetched>>,
-    #[serde(rename = "page_fetched_at", skip_serializing_if = "Option::is_none")]
-    pub page_fetched_at: Option<Box<models::PageFetchedAt>>,
-    #[serde(rename = "page_fetched_utc", skip_serializing_if = "Option::is_none")]
-    pub page_fetched_utc: Option<Box<models::PageFetchedUtc>>,
+    pub description: Option<Option<String>>,
+    #[serde(rename = "display_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub display_url: Option<Option<String>>,
+    #[serde(rename = "site_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub site_name: Option<Option<String>>,
+    #[serde(rename = "language", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub language: Option<Option<String>>,
+    #[serde(rename = "type", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<Option<String>>,
+    #[serde(rename = "subtype", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub subtype: Option<Option<String>>,
+    #[serde(rename = "is_live", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub is_live: Option<Option<bool>>,
+    #[serde(rename = "profile", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub profile: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "meta_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub meta_url: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "thumbnail", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub thumbnail: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "age", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub age: Option<Option<String>>,
+    #[serde(rename = "page_age", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub page_age: Option<Option<String>>,
+    #[serde(rename = "published_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub published_at: Option<Option<String>>,
+    #[serde(rename = "published_utc", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub published_utc: Option<Option<f64>>,
+    #[serde(rename = "page_fetched", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub page_fetched: Option<Option<String>>,
+    #[serde(rename = "page_fetched_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub page_fetched_at: Option<Option<String>>,
+    #[serde(rename = "page_fetched_utc", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub page_fetched_utc: Option<Option<f64>>,
     #[serde(rename = "sitelinks", skip_serializing_if = "Option::is_none")]
     pub sitelinks: Option<Vec<std::collections::HashMap<String, serde_json::Value>>>,
-    #[serde(rename = "article", skip_serializing_if = "Option::is_none")]
-    pub article: Option<Box<models::Article>>,
-    #[serde(rename = "book", skip_serializing_if = "Option::is_none")]
-    pub book: Option<Box<models::Book>>,
-    #[serde(rename = "organization", skip_serializing_if = "Option::is_none")]
-    pub organization: Option<Box<models::Organization>>,
-    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
-    pub location: Option<Box<models::Location1>>,
-    #[serde(rename = "product", skip_serializing_if = "Option::is_none")]
-    pub product: Option<Box<models::Product1>>,
-    #[serde(rename = "product_cluster", skip_serializing_if = "Option::is_none")]
-    pub product_cluster: Option<Box<models::ProductCluster>>,
-    #[serde(rename = "rating", skip_serializing_if = "Option::is_none")]
-    pub rating: Option<Box<models::Rating>>,
-    #[serde(rename = "recipe", skip_serializing_if = "Option::is_none")]
-    pub recipe: Option<Box<models::Recipe>>,
-    #[serde(rename = "review", skip_serializing_if = "Option::is_none")]
-    pub review: Option<Box<models::Review1>>,
-    #[serde(rename = "software", skip_serializing_if = "Option::is_none")]
-    pub software: Option<Box<models::Software>>,
-    #[serde(rename = "faq", skip_serializing_if = "Option::is_none")]
-    pub faq: Option<Box<models::Faq>>,
-    #[serde(rename = "qa", skip_serializing_if = "Option::is_none")]
-    pub qa: Option<Box<models::Qa>>,
-    #[serde(rename = "deep_results", skip_serializing_if = "Option::is_none")]
-    pub deep_results: Option<Box<models::DeepResults>>,
-    #[serde(rename = "cluster", skip_serializing_if = "Option::is_none")]
-    pub cluster: Option<Box<models::Cluster>>,
-    #[serde(rename = "video", skip_serializing_if = "Option::is_none")]
-    pub video: Option<Box<models::Video>>,
-    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
-    pub properties: Option<Box<models::Properties>>,
-    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
-    pub data: Option<Box<models::Data>>,
-    #[serde(rename = "family_friendly", skip_serializing_if = "Option::is_none")]
-    pub family_friendly: Option<Box<models::FamilyFriendly>>,
-    #[serde(rename = "confidence", skip_serializing_if = "Option::is_none")]
-    pub confidence: Option<Box<models::Confidence>>,
-    #[serde(rename = "source", skip_serializing_if = "Option::is_none")]
-    pub source: Option<Box<models::Source>>,
+    #[serde(rename = "article", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub article: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "book", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub book: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "organization", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub organization: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "location", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub location: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "product", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub product: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "product_cluster", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub product_cluster: Option<Option<Vec<std::collections::HashMap<String, serde_json::Value>>>>,
+    #[serde(rename = "rating", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub rating: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "recipe", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub recipe: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "review", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub review: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "software", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub software: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "faq", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub faq: Option<Option<serde_json::Value>>,
+    #[serde(rename = "qa", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub qa: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "deep_results", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub deep_results: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "cluster", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub cluster: Option<Option<Vec<std::collections::HashMap<String, serde_json::Value>>>>,
+    #[serde(rename = "video", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub video: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "properties", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "data", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub data: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "family_friendly", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub family_friendly: Option<Option<bool>>,
+    #[serde(rename = "confidence", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub confidence: Option<Option<String>>,
+    #[serde(rename = "source", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub source: Option<Option<String>>,
 }
 
 impl BraveResult {
-    pub fn new(position: i32, title: String, url: String) -> BraveResult {
+    pub fn new(position: i64, title: String, url: String) -> BraveResult {
         BraveResult {
             position,
             title,

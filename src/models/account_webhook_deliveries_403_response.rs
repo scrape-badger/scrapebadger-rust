@@ -13,14 +13,14 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AccountWebhookDeliveries403Response {
-    #[serde(rename = "error", deserialize_with = "Option::deserialize")]
-    pub error: Option<String>,
-    #[serde(rename = "detail", deserialize_with = "Option::deserialize")]
-    pub detail: Option<String>,
+    #[serde(rename = "error")]
+    pub error: String,
+    #[serde(rename = "detail")]
+    pub detail: String,
 }
 
 impl AccountWebhookDeliveries403Response {
-    pub fn new(error: Option<String>, detail: Option<String>) -> AccountWebhookDeliveries403Response {
+    pub fn new(error: String, detail: String) -> AccountWebhookDeliveries403Response {
         AccountWebhookDeliveries403Response {
             error,
             detail,

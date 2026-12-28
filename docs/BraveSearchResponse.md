@@ -8,15 +8,15 @@ Name | Type | Description | Notes
 **country** | **String** |  | 
 **ui_language** | **String** |  | 
 **safe_search** | **String** |  | 
-**result_count** | **i32** |  | 
+**result_count** | **i64** |  | 
 **results** | [**Vec<models::BraveResult>**](BraveResult.md) |  | 
 **query_info** | [**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md) | How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`. | 
 **source_url** | **String** | The Brave Search results page for the same request. | 
 **fetched_at** | **String** |  | 
 **fetched_utc** | **f64** |  | 
-**page** | **i32** |  | 
+**page** | **i64** |  | 
 **has_next** | **bool** |  | 
-**next_page** | Option<[**models::NextPage**](Next_Page.md)> |  | [optional]
+**next_page** | Option<**i64**> |  | [optional]
 **faq** | Option<[**Vec<std::collections::HashMap<String, serde_json::Value>>**](std::collections::HashMap.md)> |  | [optional]
 **discussions** | Option<[**Vec<models::BraveResult>**](BraveResult.md)> |  | [optional]
 **videos** | Option<[**Vec<models::BraveResult>**](BraveResult.md)> |  | [optional]

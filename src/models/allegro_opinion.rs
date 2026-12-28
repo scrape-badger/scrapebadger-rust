@@ -38,7 +38,7 @@ pub struct AllegroOpinion {
     #[serde(rename = "id")]
     pub id: String,
     #[serde(rename = "rating_percent")]
-    pub rating_percent: i32,
+    pub rating_percent: i64,
     #[serde(rename = "pros")]
     pub pros: String,
     #[serde(rename = "cons")]
@@ -50,13 +50,13 @@ pub struct AllegroOpinion {
     #[serde(rename = "seller")]
     pub seller: String,
     #[serde(rename = "helpful")]
-    pub helpful: i32,
+    pub helpful: i64,
     #[serde(rename = "unhelpful")]
-    pub unhelpful: i32,
+    pub unhelpful: i64,
 }
 
 impl AllegroOpinion {
-    pub fn new(rating: f64, body: String, published_at: String, published_utc: f64, flags: Vec<String>, translated_body: String, translated_pros: String, translated_cons: String, id: String, rating_percent: i32, pros: String, cons: String, language: String, source: String, seller: String, helpful: i32, unhelpful: i32) -> AllegroOpinion {
+    pub fn new(rating: f64, body: String, published_at: String, published_utc: f64, flags: Vec<String>, translated_body: String, translated_pros: String, translated_cons: String, id: String, rating_percent: i64, pros: String, cons: String, language: String, source: String, seller: String, helpful: i64, unhelpful: i64) -> AllegroOpinion {
         AllegroOpinion {
             rating,
             body,

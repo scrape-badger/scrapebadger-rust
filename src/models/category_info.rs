@@ -20,7 +20,7 @@ pub struct CategoryInfo {
     #[serde(rename = "parent_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub parent_id: Option<Option<String>>,
     #[serde(rename = "business_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub business_count: Option<Option<i32>>,
+    pub business_count: Option<Option<i64>>,
     #[serde(rename = "subcategories")]
     pub subcategories: Vec<models::CategoryLevel>,
 }

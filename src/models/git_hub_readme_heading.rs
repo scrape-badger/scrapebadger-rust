@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GitHubReadmeHeading {
     #[serde(rename = "level")]
-    pub level: i32,
+    pub level: i64,
     #[serde(rename = "text")]
     pub text: String,
     #[serde(rename = "anchor")]
@@ -22,7 +22,7 @@ pub struct GitHubReadmeHeading {
 }
 
 impl GitHubReadmeHeading {
-    pub fn new(level: i32, text: String, anchor: String) -> GitHubReadmeHeading {
+    pub fn new(level: i64, text: String, anchor: String) -> GitHubReadmeHeading {
         GitHubReadmeHeading {
             level,
             text,

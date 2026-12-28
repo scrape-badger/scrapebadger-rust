@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **i32** |  | 
+**id** | **i64** |  | 
 **login** | **String** |  | 
 **photo_url** | Option<**String**> |  | [optional]
 **business** | Option<**bool**> |  | [optional][default to false]

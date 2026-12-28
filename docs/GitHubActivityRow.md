@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **text** | **String** |  | 
-**count** | Option<**i32**> |  | [optional]
+**count** | Option<**i64**> |  | [optional]
 **title** | Option<**String**> |  | [optional]
 **link** | Option<**String**> |  | [optional]
 **repository** | Option<**String**> |  | [optional]

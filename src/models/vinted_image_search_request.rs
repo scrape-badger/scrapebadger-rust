@@ -14,35 +14,45 @@ use serde::{Deserialize, Serialize};
 /// VintedImageSearchRequest : Search by exactly one public image URL or base64-encoded image.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VintedImageSearchRequest {
+    /// Public HTTP(S) image URL. Supply exactly one of image_url or image_base64.
     #[serde(rename = "image_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub image_url: Option<Option<String>>,
+    /// JPEG, PNG or WebP, at most 5 MiB decoded. Bare base64 or a data:image/...;base64 URL.
     #[serde(rename = "image_base64", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub image_base64: Option<Option<String>>,
     /// Vinted market code; uk aliases gb
     #[serde(rename = "market", skip_serializing_if = "Option::is_none")]
     pub market: Option<String>,
     #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
-    pub page: Option<i32>,
+    pub page: Option<i64>,
     #[serde(rename = "per_page", skip_serializing_if = "Option::is_none")]
-    pub per_page: Option<i32>,
+    pub per_page: Option<i64>,
     #[serde(rename = "price_from", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub price_from: Option<Option<f64>>,
     #[serde(rename = "price_to", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub price_to: Option<Option<f64>>,
+    /// Comma-separated brand IDs
     #[serde(rename = "brand_ids", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub brand_ids: Option<Option<String>>,
+    /// Comma-separated category IDs
     #[serde(rename = "catalog_ids", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub catalog_ids: Option<Option<String>>,
+    /// Comma-separated color IDs
     #[serde(rename = "color_ids", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub color_ids: Option<Option<String>>,
+    /// Comma-separated size IDs
     #[serde(rename = "size_ids", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub size_ids: Option<Option<String>>,
+    /// Comma-separated material IDs
     #[serde(rename = "material_ids", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub material_ids: Option<Option<String>>,
+    /// Comma-separated condition IDs
     #[serde(rename = "status_ids", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub status_ids: Option<Option<String>>,
+    /// Pagination time from the preceding page
     #[serde(rename = "time", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub time: Option<Option<i32>>,
+    pub time: Option<Option<i64>>,
+    /// Reuse across pages of one search
     #[serde(rename = "search_session_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub search_session_id: Option<Option<String>>,
 }

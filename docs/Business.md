@@ -10,10 +10,10 @@ Name | Type | Description | Notes
 **trustpilot_url** | **String** |  | 
 **website_url** | Option<**String**> |  | [optional]
 **logo_url** | Option<**String**> |  | [optional]
-**trust_score** | Option<**f64**> |  | [optional]
-**stars** | Option<**f64**> |  | [optional]
-**review_count** | **i32** |  | 
-**review_count_last_12_months** | Option<**i32**> |  | [optional]
+**trust_score** | Option<**f64**> | TrustScore, 1.0-5.0. | [optional]
+**stars** | Option<**f64**> | Star rating shown, in half stars. | [optional]
+**review_count** | **i64** |  | 
+**review_count_last_12_months** | Option<**i64**> |  | [optional]
 **rating_distribution** | Option<[**models::RatingDistribution**](RatingDistribution.md)> |  | [optional]
 **categories** | [**Vec<models::Category>**](Category.md) |  | 
 **category_path** | [**Vec<models::CategoryLevel>**](CategoryLevel.md) | The primary category's path, top level first. | 

@@ -16,13 +16,13 @@ pub struct AllegroRatings {
     #[serde(rename = "market")]
     pub market: String,
     #[serde(rename = "total_results")]
-    pub total_results: i32,
+    pub total_results: i64,
     #[serde(rename = "total_pages")]
-    pub total_pages: i32,
+    pub total_pages: i64,
     #[serde(rename = "page")]
-    pub page: i32,
+    pub page: i64,
     #[serde(rename = "next_page", deserialize_with = "Option::deserialize")]
-    pub next_page: Option<i32>,
+    pub next_page: Option<i64>,
     #[serde(rename = "seller_id")]
     pub seller_id: String,
     #[serde(rename = "ratings")]
@@ -30,7 +30,7 @@ pub struct AllegroRatings {
 }
 
 impl AllegroRatings {
-    pub fn new(market: String, total_results: i32, total_pages: i32, page: i32, next_page: Option<i32>, seller_id: String, ratings: Vec<models::AllegroRating>) -> AllegroRatings {
+    pub fn new(market: String, total_results: i64, total_pages: i64, page: i64, next_page: Option<i64>, seller_id: String, ratings: Vec<models::AllegroRating>) -> AllegroRatings {
         AllegroRatings {
             market,
             total_results,

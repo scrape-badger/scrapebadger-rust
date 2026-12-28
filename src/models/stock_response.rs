@@ -18,7 +18,7 @@ pub struct StockResponse {
     #[serde(rename = "products")]
     pub products: Vec<models::StockProduct>,
     #[serde(rename = "missing_product_ids", skip_serializing_if = "Option::is_none")]
-    pub missing_product_ids: Option<Vec<i32>>,
+    pub missing_product_ids: Option<Vec<i64>>,
 }
 
 impl StockResponse {

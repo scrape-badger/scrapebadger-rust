@@ -64,7 +64,7 @@ pub enum BraveWebSearchError {
 
 
 /// Native search-box suggestions with entity descriptions and images. Two credits.
-pub async fn brave_autocomplete(configuration: &configuration::Configuration, query: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BraveAutocompleteResponse, Error<BraveAutocompleteError>> {
+pub async fn brave_autocomplete(configuration: &configuration::Configuration, query: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BraveAutocompleteResponse, Error<BraveAutocompleteError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -125,7 +125,7 @@ pub async fn brave_autocomplete(configuration: &configuration::Configuration, qu
 }
 
 /// Native image batch with original URLs, source pages, thumbnails and dimensions.
-pub async fn brave_image_search(configuration: &configuration::Configuration, query: &str, country: Option<&str>, ui_language: Option<&str>, safe_search: Option<&str>, count: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BraveResponse, Error<BraveImageSearchError>> {
+pub async fn brave_image_search(configuration: &configuration::Configuration, query: &str, country: Option<&str>, ui_language: Option<&str>, safe_search: Option<&str>, count: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BraveResponse, Error<BraveImageSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -195,7 +195,7 @@ pub async fn brave_image_search(configuration: &configuration::Configuration, qu
 }
 
 /// Native country and UI-language choices. Free; result language is a separate preference.
-pub async fn brave_list_supported_locales(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BraveLocalesResponse, Error<BraveListSupportedLocalesError>> {
+pub async fn brave_list_supported_locales(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BraveLocalesResponse, Error<BraveListSupportedLocalesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -252,7 +252,7 @@ pub async fn brave_list_supported_locales(configuration: &configuration::Configu
 }
 
 /// Native news batch; relative source dates stay display strings.
-pub async fn brave_news_search(configuration: &configuration::Configuration, query: &str, country: Option<&str>, ui_language: Option<&str>, safe_search: Option<&str>, count: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BraveResponse, Error<BraveNewsSearchError>> {
+pub async fn brave_news_search(configuration: &configuration::Configuration, query: &str, country: Option<&str>, ui_language: Option<&str>, safe_search: Option<&str>, count: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BraveResponse, Error<BraveNewsSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -322,7 +322,7 @@ pub async fn brave_news_search(configuration: &configuration::Configuration, que
 }
 
 /// Native video results with duration, creator, publisher and verified page ordinals.
-pub async fn brave_video_search(configuration: &configuration::Configuration, query: &str, country: Option<&str>, ui_language: Option<&str>, safe_search: Option<&str>, page: Option<i32>, count: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BravePagedResponse, Error<BraveVideoSearchError>> {
+pub async fn brave_video_search(configuration: &configuration::Configuration, query: &str, country: Option<&str>, ui_language: Option<&str>, safe_search: Option<&str>, page: Option<i64>, count: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BravePagedResponse, Error<BraveVideoSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -395,7 +395,7 @@ pub async fn brave_video_search(configuration: &configuration::Configuration, qu
 }
 
 /// Native Brave organic results, rich source blocks and page metadata. Seven credits.
-pub async fn brave_web_search(configuration: &configuration::Configuration, query: &str, country: Option<&str>, ui_language: Option<&str>, safe_search: Option<&str>, page: Option<i32>, count: Option<i32>, freshness: Option<&str>, spellcheck: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BraveSearchResponse, Error<BraveWebSearchError>> {
+pub async fn brave_web_search(configuration: &configuration::Configuration, query: &str, country: Option<&str>, ui_language: Option<&str>, safe_search: Option<&str>, page: Option<i64>, count: Option<i64>, freshness: Option<&str>, spellcheck: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BraveSearchResponse, Error<BraveWebSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

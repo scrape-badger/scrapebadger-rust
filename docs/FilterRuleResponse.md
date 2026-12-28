@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **tag** | **String** |  | 
 **query** | **String** |  | 
 **interval_seconds** | **f64** |  | 
-**max_results_per_poll** | **i32** |  | 
+**max_results_per_poll** | **i64** |  | 
 **status** | **String** |  | 
 **status_reason** | Option<**String**> |  | 
 **webhook_url** | Option<**String**> |  | 

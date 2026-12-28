@@ -78,7 +78,7 @@ pub enum YahooYahooScraperHealthCheckHeadError {
 
 
 /// Yahoo Images — thumbnail, full-size and source URL per result.
-pub async fn yahoo_image_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, count: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YahooImageSearchError>> {
+pub async fn yahoo_image_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, count: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YahooImageSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -142,7 +142,7 @@ pub async fn yahoo_image_search(configuration: &configuration::Configuration, qu
 }
 
 /// Supported Yahoo market codes. Free — costs no credits.
-pub async fn yahoo_list_supported_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YahooListSupportedMarketsError>> {
+pub async fn yahoo_list_supported_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YahooListSupportedMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -199,7 +199,7 @@ pub async fn yahoo_list_supported_markets(configuration: &configuration::Configu
 }
 
 /// Yahoo News — headline, source, published time and snippet per article.
-pub async fn yahoo_news_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YahooNewsSearchError>> {
+pub async fn yahoo_news_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YahooNewsSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -260,7 +260,7 @@ pub async fn yahoo_news_search(configuration: &configuration::Configuration, que
 }
 
 /// Yahoo search-box query suggestions.
-pub async fn yahoo_search_suggestions(configuration: &configuration::Configuration, query: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YahooSearchSuggestionsError>> {
+pub async fn yahoo_search_suggestions(configuration: &configuration::Configuration, query: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YahooSearchSuggestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -321,7 +321,7 @@ pub async fn yahoo_search_suggestions(configuration: &configuration::Configurati
 }
 
 /// Yahoo Videos — title, thumbnail, duration, publisher and source per result.
-pub async fn yahoo_video_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, count: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YahooVideoSearchError>> {
+pub async fn yahoo_video_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, count: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YahooVideoSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -385,7 +385,7 @@ pub async fn yahoo_video_search(configuration: &configuration::Configuration, qu
 }
 
 /// Yahoo web SERP — organic results, ads, related searches and total count.
-pub async fn yahoo_web_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, offset: Option<i32>, safe_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YahooWebSearchError>> {
+pub async fn yahoo_web_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, offset: Option<i64>, safe_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<YahooWebSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

@@ -27,14 +27,16 @@ pub struct Business {
     pub website_url: Option<Option<String>>,
     #[serde(rename = "logo_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub logo_url: Option<Option<String>>,
+    /// TrustScore, 1.0-5.0.
     #[serde(rename = "trust_score", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub trust_score: Option<Option<f64>>,
+    /// Star rating shown, in half stars.
     #[serde(rename = "stars", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub stars: Option<Option<f64>>,
     #[serde(rename = "review_count")]
-    pub review_count: i32,
+    pub review_count: i64,
     #[serde(rename = "review_count_last_12_months", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub review_count_last_12_months: Option<Option<i32>>,
+    pub review_count_last_12_months: Option<Option<i64>>,
     #[serde(rename = "rating_distribution", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub rating_distribution: Option<Option<models::RatingDistribution>>,
     #[serde(rename = "categories")]
@@ -63,7 +65,7 @@ pub struct Business {
 }
 
 impl Business {
-    pub fn new(id: String, name: String, domain: String, trustpilot_url: String, review_count: i32, categories: Vec<models::Category>, category_path: Vec<models::CategoryLevel>, is_claimed: bool, is_closed: bool, is_temporarily_closed: bool, is_collecting_reviews: bool, verification: models::Verification, contact: models::Contact) -> Business {
+    pub fn new(id: String, name: String, domain: String, trustpilot_url: String, review_count: i64, categories: Vec<models::Category>, category_path: Vec<models::CategoryLevel>, is_claimed: bool, is_closed: bool, is_temporarily_closed: bool, is_collecting_reviews: bool, verification: models::Verification, contact: models::Contact) -> Business {
         Business {
             id,
             name,

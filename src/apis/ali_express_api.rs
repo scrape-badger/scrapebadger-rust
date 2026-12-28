@@ -79,7 +79,7 @@ pub enum AliexpressSearchProductsError {
 }
 
 
-pub async fn aliexpress_get_category_navigation(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetCategoryNavigationError>> {
+pub async fn aliexpress_get_category_navigation(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetCategoryNavigationError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -135,7 +135,7 @@ pub async fn aliexpress_get_category_navigation(configuration: &configuration::C
     }
 }
 
-pub async fn aliexpress_get_product_detail(configuration: &configuration::Configuration, product_id: &str, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetProductDetailError>> {
+pub async fn aliexpress_get_product_detail(configuration: &configuration::Configuration, product_id: &str, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetProductDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -200,7 +200,7 @@ pub async fn aliexpress_get_product_detail(configuration: &configuration::Config
     }
 }
 
-pub async fn aliexpress_get_product_reviews(configuration: &configuration::Configuration, product_id: &str, page: Option<i32>, page_size: Option<i32>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetProductReviewsError>> {
+pub async fn aliexpress_get_product_reviews(configuration: &configuration::Configuration, product_id: &str, page: Option<i64>, page_size: Option<i64>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetProductReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -265,7 +265,7 @@ pub async fn aliexpress_get_product_reviews(configuration: &configuration::Confi
     }
 }
 
-pub async fn aliexpress_get_search_suggestions(configuration: &configuration::Configuration, query: &str, country: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetSearchSuggestionsError>> {
+pub async fn aliexpress_get_search_suggestions(configuration: &configuration::Configuration, query: &str, country: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetSearchSuggestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -328,7 +328,7 @@ pub async fn aliexpress_get_search_suggestions(configuration: &configuration::Co
     }
 }
 
-pub async fn aliexpress_get_store_product_categories(configuration: &configuration::Configuration, store_id: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetStoreProductCategoriesError>> {
+pub async fn aliexpress_get_store_product_categories(configuration: &configuration::Configuration, store_id: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetStoreProductCategoriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -387,7 +387,7 @@ pub async fn aliexpress_get_store_product_categories(configuration: &configurati
     }
 }
 
-pub async fn aliexpress_get_store_products(configuration: &configuration::Configuration, store_id: &str, page: Option<i32>, page_size: Option<i32>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, query: Option<&str>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetStoreProductsError>> {
+pub async fn aliexpress_get_store_products(configuration: &configuration::Configuration, store_id: &str, page: Option<i64>, page_size: Option<i64>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, query: Option<&str>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetStoreProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -464,7 +464,7 @@ pub async fn aliexpress_get_store_products(configuration: &configuration::Config
     }
 }
 
-pub async fn aliexpress_get_store_profile(configuration: &configuration::Configuration, store_id: &str, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetStoreProfileError>> {
+pub async fn aliexpress_get_store_profile(configuration: &configuration::Configuration, store_id: &str, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressGetStoreProfileError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -529,7 +529,7 @@ pub async fn aliexpress_get_store_profile(configuration: &configuration::Configu
     }
 }
 
-pub async fn aliexpress_search_products(configuration: &configuration::Configuration, query: &str, page: Option<i32>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, sort: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressSearchProductsError>> {
+pub async fn aliexpress_search_products(configuration: &configuration::Configuration, query: &str, page: Option<i64>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, sort: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AliexpressSearchProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

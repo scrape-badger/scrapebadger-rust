@@ -17,16 +17,16 @@ pub struct FilterRuleListResponse {
     #[serde(rename = "rules")]
     pub rules: Vec<models::FilterRuleResponse>,
     #[serde(rename = "total")]
-    pub total: i32,
+    pub total: i64,
     #[serde(rename = "page")]
-    pub page: i32,
+    pub page: i64,
     #[serde(rename = "page_size")]
-    pub page_size: i32,
+    pub page_size: i64,
 }
 
 impl FilterRuleListResponse {
     /// Paginated list of filter rules.
-    pub fn new(rules: Vec<models::FilterRuleResponse>, total: i32, page: i32, page_size: i32) -> FilterRuleListResponse {
+    pub fn new(rules: Vec<models::FilterRuleResponse>, total: i64, page: i64, page_size: i64) -> FilterRuleListResponse {
         FilterRuleListResponse {
             rules,
             total,

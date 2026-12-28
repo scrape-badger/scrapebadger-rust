@@ -154,7 +154,7 @@ pub async fn account_rotate_the_webhook_signing_secret(configuration: &configura
 }
 
 /// This account's async-request webhook deliveries of the last 24 h, newest first. Free. Needs a full-access API key, like the webhook secret: a trial key gets `403 trial_not_allowed`, a key restricted to some APIs `403 full_access_required`.
-pub async fn account_webhook_deliveries(configuration: &configuration::Configuration, limit: Option<i32>) -> Result<models::WebhookDeliveries, Error<AccountWebhookDeliveriesError>> {
+pub async fn account_webhook_deliveries(configuration: &configuration::Configuration, limit: Option<i64>) -> Result<models::WebhookDeliveries, Error<AccountWebhookDeliveriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

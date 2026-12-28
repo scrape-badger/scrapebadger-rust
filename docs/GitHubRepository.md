@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**position** | **i32** |  | 
+**position** | **i64** |  | 
 **name** | **String** |  | 
 **full_name** | **String** |  | 
 **owner** | [**models::GitHubAccountPreview**](GitHubAccountPreview.md) |  | 
 **link** | **String** |  | 
-**id** | Option<**i32**> |  | [optional]
+**id** | Option<**i64**> |  | [optional]
 **description** | Option<**String**> |  | [optional]
 **language** | Option<**String**> |  | [optional]
 **language_color** | Option<**String**> |  | [optional]
-**stars** | Option<**i32**> |  | [optional]
-**forks** | Option<**i32**> |  | [optional]
-**issues** | Option<**i32**> |  | [optional]
-**pull_requests** | Option<**i32**> |  | [optional]
+**stars** | Option<**i64**> |  | [optional]
+**forks** | Option<**i64**> |  | [optional]
+**issues** | Option<**i64**> |  | [optional]
+**pull_requests** | Option<**i64**> |  | [optional]
 **stars_approximate** | Option<**bool**> |  | [optional]
 **forks_approximate** | Option<**bool**> |  | [optional]
 **issues_approximate** | Option<**bool**> |  | [optional]
@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 **is_fork** | Option<**bool**> |  | [optional]
 **license** | Option<**String**> |  | [optional]
 **topics** | Option<**Vec<String>**> |  | [optional]
-**participation** | Option<**Vec<i32>**> |  | [optional]
+**participation** | Option<**Vec<i64>**> |  | [optional]
 **updated_at** | Option<**String**> |  | [optional]
 **updated_utc** | Option<**f64**> |  | [optional]
 

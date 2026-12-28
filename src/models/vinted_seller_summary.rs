@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VintedSellerSummary {
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: i64,
     #[serde(rename = "login", skip_serializing_if = "Option::is_none")]
     pub login: Option<String>,
     #[serde(rename = "photo_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -23,11 +23,11 @@ pub struct VintedSellerSummary {
     #[serde(rename = "business", skip_serializing_if = "Option::is_none")]
     pub business: Option<bool>,
     #[serde(rename = "feedback_count", skip_serializing_if = "Option::is_none")]
-    pub feedback_count: Option<i32>,
+    pub feedback_count: Option<i64>,
     #[serde(rename = "feedback_reputation", skip_serializing_if = "Option::is_none")]
     pub feedback_reputation: Option<f64>,
     #[serde(rename = "item_count", skip_serializing_if = "Option::is_none")]
-    pub item_count: Option<i32>,
+    pub item_count: Option<i64>,
     #[serde(rename = "location", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub location: Option<Option<String>>,
     #[serde(rename = "last_seen", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -38,7 +38,7 @@ pub struct VintedSellerSummary {
 
 impl VintedSellerSummary {
     /// Richer seller block carried on item detail.
-    pub fn new(id: i32) -> VintedSellerSummary {
+    pub fn new(id: i64) -> VintedSellerSummary {
         VintedSellerSummary {
             id,
             login: None,

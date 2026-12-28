@@ -29,13 +29,14 @@ pub struct GitHubProfileResponse {
     #[serde(rename = "sponsoring", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsoring: Option<Option<Vec<models::GitHubAccountPreview>>>,
     #[serde(rename = "additional_sponsors_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub additional_sponsors_count: Option<Option<i32>>,
+    pub additional_sponsors_count: Option<Option<i64>>,
     #[serde(rename = "additional_sponsoring_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub additional_sponsoring_count: Option<Option<i32>>,
+    pub additional_sponsoring_count: Option<Option<i64>>,
     #[serde(rename = "achievements", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub achievements: Option<Option<Vec<models::GitHubAchievement>>>,
     #[serde(rename = "highlights", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub highlights: Option<Option<Vec<models::GitHubTextLink>>>,
+    /// Public user overview only; omitted for organizations and other tabs.
     #[serde(rename = "contributions", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub contributions: Option<Option<models::GitHubContributions>>,
     #[serde(rename = "repositories", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

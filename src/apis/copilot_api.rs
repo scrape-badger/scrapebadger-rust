@@ -68,7 +68,7 @@ pub enum CopilotMeasureABrandSVisibilityInACopilotAnswerPostError {
 
 
 /// Ask Microsoft Copilot (Copilot Search in Bing) and get the answer plus its cited sources.
-pub async fn copilot_ask_copilot_a_question(configuration: &configuration::Configuration, prompt: &str, country: Option<&str>, market: Option<&str>, strict_country: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotAskCopilotAQuestionError>> {
+pub async fn copilot_ask_copilot_a_question(configuration: &configuration::Configuration, prompt: &str, country: Option<&str>, market: Option<&str>, strict_country: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotAskCopilotAQuestionError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -135,7 +135,7 @@ pub async fn copilot_ask_copilot_a_question(configuration: &configuration::Confi
 }
 
 /// POST form of `/ask`, for prompts too long for a query string.
-pub async fn copilot_ask_copilot_a_question_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotAskCopilotAQuestionPostError>> {
+pub async fn copilot_ask_copilot_a_question_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotAskCopilotAQuestionPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -264,7 +264,7 @@ pub async fn copilot_copilot_scraper_health_check_head(configuration: &configura
 }
 
 /// The Bing markets Copilot can be asked in.
-pub async fn copilot_list_copilot_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotListCopilotMarketsError>> {
+pub async fn copilot_list_copilot_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotListCopilotMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -321,7 +321,7 @@ pub async fn copilot_list_copilot_markets(configuration: &configuration::Configu
 }
 
 /// Ask Copilot, then report whether the brand is mentioned, cited and how prominently.
-pub async fn copilot_measure_a_brand_s_visibility_in_a_copilot_answer(configuration: &configuration::Configuration, prompt: &str, brand: &str, domain: Option<&str>, aliases: Option<&str>, competitors: Option<&str>, country: Option<&str>, market: Option<&str>, strict_country: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotMeasureABrandSVisibilityInACopilotAnswerError>> {
+pub async fn copilot_measure_a_brand_s_visibility_in_a_copilot_answer(configuration: &configuration::Configuration, prompt: &str, brand: &str, domain: Option<&str>, aliases: Option<&str>, competitors: Option<&str>, country: Option<&str>, market: Option<&str>, strict_country: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotMeasureABrandSVisibilityInACopilotAnswerError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -398,7 +398,7 @@ pub async fn copilot_measure_a_brand_s_visibility_in_a_copilot_answer(configurat
 }
 
 /// POST form, for longer prompts and larger competitor sets.
-pub async fn copilot_measure_a_brand_s_visibility_in_a_copilot_answer_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotMeasureABrandSVisibilityInACopilotAnswerPostError>> {
+pub async fn copilot_measure_a_brand_s_visibility_in_a_copilot_answer_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<CopilotMeasureABrandSVisibilityInACopilotAnswerPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

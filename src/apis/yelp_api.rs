@@ -32,7 +32,7 @@ pub enum YelpSearchBusinessesError {
 
 
 /// Yelp sites this API verifiably searches. Free.
-pub async fn yelp_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::YelpMarketsResponse, Error<YelpListMarketsError>> {
+pub async fn yelp_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::YelpMarketsResponse, Error<YelpListMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -89,7 +89,7 @@ pub async fn yelp_list_markets(configuration: &configuration::Configuration, pre
 }
 
 /// Ranked Yelp businesses for a location, with ads kept separate. 15 credits; empty results free.  Ten businesses per page, pages 1-11. Narrow the location, category or filters to reach more businesses. Business detail and reviews are not part of this API.
-pub async fn yelp_search_businesses(configuration: &configuration::Configuration, location: &str, query: Option<&str>, market: Option<&str>, category: Option<&str>, sort_by: Option<&str>, price: Option<&str>, features: Option<&str>, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::YelpSearchResponse, Error<YelpSearchBusinessesError>> {
+pub async fn yelp_search_businesses(configuration: &configuration::Configuration, location: &str, query: Option<&str>, market: Option<&str>, category: Option<&str>, sort_by: Option<&str>, price: Option<&str>, features: Option<&str>, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::YelpSearchResponse, Error<YelpSearchBusinessesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

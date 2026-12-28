@@ -20,7 +20,7 @@ pub struct GitHubAchievement {
     #[serde(rename = "link", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub link: Option<Option<String>>,
     #[serde(rename = "count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub count: Option<Option<i32>>,
+    pub count: Option<Option<i64>>,
 }
 
 impl GitHubAchievement {

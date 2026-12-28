@@ -215,7 +215,7 @@ pub enum FacebookSearchTheAdLibraryError {
 
 
 /// Browse Marketplace listings in a category (vehicles, electronics, ...).
-pub async fn facebook_browse_a_marketplace_category(configuration: &configuration::Configuration, category: &str, location: Option<&str>, min_price: Option<i32>, max_price: Option<i32>, sort_by: Option<&str>, radius: Option<i32>, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookBrowseAMarketplaceCategoryError>> {
+pub async fn facebook_browse_a_marketplace_category(configuration: &configuration::Configuration, category: &str, location: Option<&str>, min_price: Option<i64>, max_price: Option<i64>, sort_by: Option<&str>, radius: Option<i64>, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookBrowseAMarketplaceCategoryError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -290,7 +290,7 @@ pub async fn facebook_browse_a_marketplace_category(configuration: &configuratio
 }
 
 /// Get full detail for a single Marketplace listing.
-pub async fn facebook_get_a_marketplace_item(configuration: &configuration::Configuration, item_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetAMarketplaceItemError>> {
+pub async fn facebook_get_a_marketplace_item(configuration: &configuration::Configuration, item_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetAMarketplaceItemError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -347,7 +347,7 @@ pub async fn facebook_get_a_marketplace_item(configuration: &configuration::Conf
 }
 
 /// Get advertiser page info: category, followers, page transparency (creation date, name history, managing organization, admin-account locations), related pages, and ad spend (for political/issue advertisers).
-pub async fn facebook_get_advertiser_page_info(configuration: &configuration::Configuration, page_id: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetAdvertiserPageInfoError>> {
+pub async fn facebook_get_advertiser_page_info(configuration: &configuration::Configuration, page_id: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetAdvertiserPageInfoError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -407,7 +407,7 @@ pub async fn facebook_get_advertiser_page_info(configuration: &configuration::Co
 }
 
 /// Get a single Ad Library ad by its archive id. For EU/UK-targeted ads the response also includes transparency insights (payer/beneficiary, total EU reach, and age/gender/country reach breakdowns).
-pub async fn facebook_get_an_ad(configuration: &configuration::Configuration, ad_archive_id: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetAnAdError>> {
+pub async fn facebook_get_an_ad(configuration: &configuration::Configuration, ad_archive_id: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetAnAdError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -467,7 +467,7 @@ pub async fn facebook_get_an_ad(configuration: &configuration::Configuration, ad
 }
 
 /// Get a Facebook group's details.
-pub async fn facebook_get_group_detail(configuration: &configuration::Configuration, group_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetGroupDetailError>> {
+pub async fn facebook_get_group_detail(configuration: &configuration::Configuration, group_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetGroupDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -524,7 +524,7 @@ pub async fn facebook_get_group_detail(configuration: &configuration::Configurat
 }
 
 /// Get a public Facebook group's post feed.  ``sort`` is ``newest`` (newest first by post time, the default) or ``relevance`` (Facebook's \"top posts\" ranking, which moves posts with fresh comments up). Facebook serves 3 posts per page to logged-out visitors; follow ``end_cursor`` while ``has_next_page`` for older posts.
-pub async fn facebook_get_group_posts(configuration: &configuration::Configuration, group_id: &str, after: Option<&str>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetGroupPostsError>> {
+pub async fn facebook_get_group_posts(configuration: &configuration::Configuration, group_id: &str, after: Option<&str>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetGroupPostsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -587,7 +587,7 @@ pub async fn facebook_get_group_posts(configuration: &configuration::Configurati
 }
 
 /// Get a Facebook Page's profile (name, category, followers, about).
-pub async fn facebook_get_page_detail(configuration: &configuration::Configuration, identifier: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetPageDetailError>> {
+pub async fn facebook_get_page_detail(configuration: &configuration::Configuration, identifier: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetPageDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -644,7 +644,7 @@ pub async fn facebook_get_page_detail(configuration: &configuration::Configurati
 }
 
 /// Get a Facebook Page's timeline posts.
-pub async fn facebook_get_page_posts(configuration: &configuration::Configuration, identifier: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetPagePostsError>> {
+pub async fn facebook_get_page_posts(configuration: &configuration::Configuration, identifier: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetPagePostsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -704,7 +704,7 @@ pub async fn facebook_get_page_posts(configuration: &configuration::Configuratio
 }
 
 /// Get a Facebook post's comment thread, 10 per page.  ``sort`` is ``relevance`` (Facebook's ranked order, the default) or ``newest``. Follow ``end_cursor`` while ``has_next_page`` to walk the whole thread; ``total_count`` is how many the post has.
-pub async fn facebook_get_post_comments(configuration: &configuration::Configuration, post_id: &str, url: Option<&str>, after: Option<&str>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetPostCommentsError>> {
+pub async fn facebook_get_post_comments(configuration: &configuration::Configuration, post_id: &str, url: Option<&str>, after: Option<&str>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetPostCommentsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -770,7 +770,7 @@ pub async fn facebook_get_post_comments(configuration: &configuration::Configura
 }
 
 /// Get a Facebook post's detail: text, media, author, date and the reaction / comment / share counts. The comments themselves come from ``/posts/{post_id}/comments``.
-pub async fn facebook_get_post_detail(configuration: &configuration::Configuration, post_id: &str, url: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetPostDetailError>> {
+pub async fn facebook_get_post_detail(configuration: &configuration::Configuration, post_id: &str, url: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetPostDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -830,7 +830,7 @@ pub async fn facebook_get_post_detail(configuration: &configuration::Configurati
 }
 
 /// Get a Facebook profile's details.
-pub async fn facebook_get_profile_detail(configuration: &configuration::Configuration, identifier: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetProfileDetailError>> {
+pub async fn facebook_get_profile_detail(configuration: &configuration::Configuration, identifier: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetProfileDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -887,7 +887,7 @@ pub async fn facebook_get_profile_detail(configuration: &configuration::Configur
 }
 
 /// Get a Facebook profile's timeline posts.
-pub async fn facebook_get_profile_posts(configuration: &configuration::Configuration, identifier: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetProfilePostsError>> {
+pub async fn facebook_get_profile_posts(configuration: &configuration::Configuration, identifier: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookGetProfilePostsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -947,7 +947,7 @@ pub async fn facebook_get_profile_posts(configuration: &configuration::Configura
 }
 
 /// List Marketplace category slugs (free).
-pub async fn facebook_list_categories(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookListCategoriesError>> {
+pub async fn facebook_list_categories(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookListCategoriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1004,7 +1004,7 @@ pub async fn facebook_list_categories(configuration: &configuration::Configurati
 }
 
 /// List common Marketplace location slugs (free).
-pub async fn facebook_list_locations(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookListLocationsError>> {
+pub async fn facebook_list_locations(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookListLocationsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1061,7 +1061,7 @@ pub async fn facebook_list_locations(configuration: &configuration::Configuratio
 }
 
 /// Resolve a town, postcode or coordinates to a Facebook Marketplace place id.  Facebook keys Marketplace by place, not coordinates, and only a place slug or numeric place id works as ``location``. Pass the returned ``place_id`` as ``location`` on Marketplace search/category to centre results anywhere, not just the preset catalogue. Postcodes resolve exactly; a bare town name in an ambiguous country is best paired with ``country`` (e.g. ``gb``).
-pub async fn facebook_resolve_a_town_postcode_to_a_marketplace_location(configuration: &configuration::Configuration, query: Option<&str>, latitude: Option<f64>, longitude: Option<f64>, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookResolveATownPostcodeToAMarketplaceLocationError>> {
+pub async fn facebook_resolve_a_town_postcode_to_a_marketplace_location(configuration: &configuration::Configuration, query: Option<&str>, latitude: Option<f64>, longitude: Option<f64>, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookResolveATownPostcodeToAMarketplaceLocationError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1130,7 +1130,7 @@ pub async fn facebook_resolve_a_town_postcode_to_a_marketplace_location(configur
 }
 
 /// Search advertiser Pages in the Ad Library — returns page ids, categories, likes/followers, verification and Instagram handles.
-pub async fn facebook_search_advertiser_pages(configuration: &configuration::Configuration, query: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchAdvertiserPagesError>> {
+pub async fn facebook_search_advertiser_pages(configuration: &configuration::Configuration, query: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchAdvertiserPagesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1191,7 +1191,7 @@ pub async fn facebook_search_advertiser_pages(configuration: &configuration::Con
 }
 
 /// Search Facebook events.
-pub async fn facebook_search_events(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchEventsError>> {
+pub async fn facebook_search_events(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchEventsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1252,7 +1252,7 @@ pub async fn facebook_search_events(configuration: &configuration::Configuration
 }
 
 /// Global Facebook search (top results across pages, people, groups, posts).
-pub async fn facebook_search_everything(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchEverythingError>> {
+pub async fn facebook_search_everything(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchEverythingError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1313,7 +1313,7 @@ pub async fn facebook_search_everything(configuration: &configuration::Configura
 }
 
 /// Search Facebook groups.
-pub async fn facebook_search_groups(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchGroupsError>> {
+pub async fn facebook_search_groups(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchGroupsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1374,7 +1374,7 @@ pub async fn facebook_search_groups(configuration: &configuration::Configuration
 }
 
 /// Search Facebook Marketplace listings by keyword and location.  ``location`` must be a Facebook location slug (``london``, ``newcastleupontyne``) or a numeric Facebook place id — the ``city_page_id`` on any listing is one. Human-readable names such as ``Durham, UK`` are rejected with a 400 rather than silently searching Facebook's San Francisco default.  Set strict_filters=true for locally enforced radius (always km) and age. Public price-range continuations are bounded to eight pages; sort the full collected set for newest-first monitoring. Coverage and freshness are partial.
-pub async fn facebook_search_marketplace(configuration: &configuration::Configuration, query: &str, location: Option<&str>, min_price: Option<i32>, max_price: Option<i32>, days_since_listed: Option<i32>, sort_by: Option<&str>, item_condition: Option<&str>, delivery_method: Option<&str>, radius: Option<i32>, after: Option<&str>, strict_filters: Option<bool>, include_details: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchMarketplaceError>> {
+pub async fn facebook_search_marketplace(configuration: &configuration::Configuration, query: &str, location: Option<&str>, min_price: Option<i64>, max_price: Option<i64>, days_since_listed: Option<i64>, sort_by: Option<&str>, item_condition: Option<&str>, delivery_method: Option<&str>, radius: Option<i64>, after: Option<&str>, strict_filters: Option<bool>, include_details: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchMarketplaceError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1465,7 +1465,7 @@ pub async fn facebook_search_marketplace(configuration: &configuration::Configur
 }
 
 /// Search Facebook Pages.
-pub async fn facebook_search_pages(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchPagesError>> {
+pub async fn facebook_search_pages(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchPagesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1526,7 +1526,7 @@ pub async fn facebook_search_pages(configuration: &configuration::Configuration,
 }
 
 /// Search Facebook profiles.
-pub async fn facebook_search_people(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchPeopleError>> {
+pub async fn facebook_search_people(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchPeopleError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1587,7 +1587,7 @@ pub async fn facebook_search_people(configuration: &configuration::Configuration
 }
 
 /// Search Facebook places.
-pub async fn facebook_search_places(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchPlacesError>> {
+pub async fn facebook_search_places(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchPlacesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1648,7 +1648,7 @@ pub async fn facebook_search_places(configuration: &configuration::Configuration
 }
 
 /// Search public Facebook posts.
-pub async fn facebook_search_posts(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchPostsError>> {
+pub async fn facebook_search_posts(configuration: &configuration::Configuration, q: &str, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchPostsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1709,7 +1709,7 @@ pub async fn facebook_search_posts(configuration: &configuration::Configuration,
 }
 
 /// Search the Facebook Ad Library.
-pub async fn facebook_search_the_ad_library(configuration: &configuration::Configuration, query: &str, country: Option<&str>, ad_type: Option<&str>, active_status: Option<&str>, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchTheAdLibraryError>> {
+pub async fn facebook_search_the_ad_library(configuration: &configuration::Configuration, query: &str, country: Option<&str>, ad_type: Option<&str>, active_status: Option<&str>, after: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<FacebookSearchTheAdLibraryError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

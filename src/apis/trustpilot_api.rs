@@ -64,7 +64,7 @@ pub enum TrustpilotSearchBusinessesError {
 
 
 /// A business's Trustpilot profile: TrustScore, star distribution, categories, contact details, reply behaviour, AI review summary and topics, review languages and similar businesses. 10 credits.
-pub async fn trustpilot_get_business(configuration: &configuration::Configuration, domain: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BusinessResponse, Error<TrustpilotGetBusinessError>> {
+pub async fn trustpilot_get_business(configuration: &configuration::Configuration, domain: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BusinessResponse, Error<TrustpilotGetBusinessError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -121,7 +121,7 @@ pub async fn trustpilot_get_business(configuration: &configuration::Configuratio
 }
 
 /// A business's reviews, 20 per page, newest first, with the business's replies. 10 credits; empty pages free.  Filter by stars, language, period, verified, replied-to, text or topic. Trustpilot shows 10 pages of each list to visitors, so narrow the filters to reach older reviews.
-pub async fn trustpilot_get_business_reviews(configuration: &configuration::Configuration, domain: &str, page: Option<i32>, stars: Option<&str>, languages: Option<&str>, sort: Option<&str>, date: Option<&str>, verified: Option<bool>, replies: Option<bool>, search: Option<&str>, topics: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::ReviewsResponse, Error<TrustpilotGetBusinessReviewsError>> {
+pub async fn trustpilot_get_business_reviews(configuration: &configuration::Configuration, domain: &str, page: Option<i64>, stars: Option<&str>, languages: Option<&str>, sort: Option<&str>, date: Option<&str>, verified: Option<bool>, replies: Option<bool>, search: Option<&str>, topics: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::ReviewsResponse, Error<TrustpilotGetBusinessReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -205,7 +205,7 @@ pub async fn trustpilot_get_business_reviews(configuration: &configuration::Conf
 }
 
 /// Businesses in a category and country, 20 per page, with their latest reviews. Sort by relevance, review count or latest review; filter by star rating and claimed profiles. 10 credits; empty pages free.
-pub async fn trustpilot_get_category_businesses(configuration: &configuration::Configuration, category_id: &str, country: Option<&str>, page: Option<i32>, sort: Option<&str>, min_stars: Option<&str>, claimed: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::CategoryResponse, Error<TrustpilotGetCategoryBusinessesError>> {
+pub async fn trustpilot_get_category_businesses(configuration: &configuration::Configuration, category_id: &str, country: Option<&str>, page: Option<i64>, sort: Option<&str>, min_stars: Option<&str>, claimed: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::CategoryResponse, Error<TrustpilotGetCategoryBusinessesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -277,7 +277,7 @@ pub async fn trustpilot_get_category_businesses(configuration: &configuration::C
 }
 
 /// One review with its reviewer, the business's reply and the business it is about. 10 credits.
-pub async fn trustpilot_get_review(configuration: &configuration::Configuration, review_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::ReviewResponse, Error<TrustpilotGetReviewError>> {
+pub async fn trustpilot_get_review(configuration: &configuration::Configuration, review_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::ReviewResponse, Error<TrustpilotGetReviewError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -334,7 +334,7 @@ pub async fn trustpilot_get_review(configuration: &configuration::Configuration,
 }
 
 /// Trustpilot's category tree: 22 top-level categories and their subcategories. 2 credits.
-pub async fn trustpilot_list_categories(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::CategoriesResponse, Error<TrustpilotListCategoriesError>> {
+pub async fn trustpilot_list_categories(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::CategoriesResponse, Error<TrustpilotListCategoriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -391,7 +391,7 @@ pub async fn trustpilot_list_categories(configuration: &configuration::Configura
 }
 
 /// Businesses on Trustpilot matching a name or website, with TrustScore, review count, categories and address. 5 credits; empty results free.
-pub async fn trustpilot_search_businesses(configuration: &configuration::Configuration, query: &str, country: Option<&str>, page: Option<i32>, page_size: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::PortalApiRoutersV1TrustpilotSearchResponse, Error<TrustpilotSearchBusinessesError>> {
+pub async fn trustpilot_search_businesses(configuration: &configuration::Configuration, query: &str, country: Option<&str>, page: Option<i64>, page_size: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::PortalApiRoutersV1TrustpilotSearchResponse, Error<TrustpilotSearchBusinessesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

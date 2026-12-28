@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GitHubContributions {
     #[serde(rename = "total")]
-    pub total: i32,
+    pub total: i64,
     #[serde(rename = "calendar")]
     pub calendar: Vec<models::GitHubCalendarDay>,
     #[serde(rename = "from")]
@@ -26,7 +26,7 @@ pub struct GitHubContributions {
     #[serde(rename = "activity", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub activity: Option<Option<Vec<models::GitHubActivityBlock>>>,
     #[serde(rename = "private_contributions", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub private_contributions: Option<Option<i32>>,
+    pub private_contributions: Option<Option<i64>>,
     #[serde(rename = "activity_from", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub activity_from: Option<Option<String>>,
     #[serde(rename = "activity_to", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -34,11 +34,11 @@ pub struct GitHubContributions {
     #[serde(rename = "previous_activity_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub previous_activity_url: Option<Option<String>>,
     #[serde(rename = "years", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub years: Option<Option<Vec<i32>>>,
+    pub years: Option<Option<Vec<i64>>>,
 }
 
 impl GitHubContributions {
-    pub fn new(total: i32, calendar: Vec<models::GitHubCalendarDay>, from: String, to: String) -> GitHubContributions {
+    pub fn new(total: i64, calendar: Vec<models::GitHubCalendarDay>, from: String, to: String) -> GitHubContributions {
         GitHubContributions {
             total,
             calendar,

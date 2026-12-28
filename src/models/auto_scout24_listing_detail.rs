@@ -47,7 +47,7 @@ pub struct AutoScout24ListingDetail {
     #[serde(rename = "median_price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub median_price: Option<Option<f64>>,
     #[serde(rename = "price_evaluation", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub price_evaluation: Option<Option<i32>>,
+    pub price_evaluation: Option<Option<i64>>,
     #[serde(rename = "price_details", skip_serializing_if = "Option::is_none")]
     pub price_details: Option<std::collections::HashMap<String, serde_json::Value>>,
     #[serde(rename = "prices", skip_serializing_if = "Option::is_none")]
@@ -63,19 +63,20 @@ pub struct AutoScout24ListingDetail {
     #[serde(rename = "version", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub version: Option<Option<String>>,
     #[serde(rename = "mileage_km", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub mileage_km: Option<Option<i32>>,
+    pub mileage_km: Option<Option<i64>>,
+    /// Month precision, YYYY-MM; no invented day or timestamp.
     #[serde(rename = "first_registration", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub first_registration: Option<Option<String>>,
     #[serde(rename = "registration_year", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub registration_year: Option<Option<i32>>,
+    pub registration_year: Option<Option<i64>>,
     #[serde(rename = "registration_month", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub registration_month: Option<Option<i32>>,
+    pub registration_month: Option<Option<i64>>,
     #[serde(rename = "power_kw", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub power_kw: Option<Option<f64>>,
     #[serde(rename = "power_hp", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub power_hp: Option<Option<f64>>,
     #[serde(rename = "displacement_cc", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub displacement_cc: Option<Option<i32>>,
+    pub displacement_cc: Option<Option<i64>>,
     #[serde(rename = "transmission", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub transmission: Option<Option<String>>,
     #[serde(rename = "body_type", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -85,9 +86,9 @@ pub struct AutoScout24ListingDetail {
     #[serde(rename = "fuel_type", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub fuel_type: Option<Option<String>>,
     #[serde(rename = "seats", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub seats: Option<Option<i32>>,
+    pub seats: Option<Option<i64>>,
     #[serde(rename = "doors", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub doors: Option<Option<i32>>,
+    pub doors: Option<Option<i64>>,
     /// Complete useful native specifications, including rawData, energy and history.
     #[serde(rename = "vehicle", skip_serializing_if = "Option::is_none")]
     pub vehicle: Option<std::collections::HashMap<String, serde_json::Value>>,
@@ -124,7 +125,7 @@ pub struct AutoScout24ListingDetail {
     #[serde(rename = "rating", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub rating: Option<Option<f64>>,
     #[serde(rename = "rating_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub rating_count: Option<Option<i32>>,
+    pub rating_count: Option<Option<i64>>,
     #[serde(rename = "recommend_percentage", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub recommend_percentage: Option<Option<f64>>,
     #[serde(rename = "whatsapp_number", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -157,8 +158,10 @@ pub struct AutoScout24ListingDetail {
     pub has_warranty: Option<Option<bool>>,
     #[serde(rename = "financing_flags", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub financing_flags: Option<Option<serde_json::Value>>,
+    /// Summary of the financing, insurance and leasing offers shown on the listing (no tracking links).
     #[serde(rename = "financing_and_insurance", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub financing_and_insurance: Option<Option<serde_json::Value>>,
+    /// Online-purchase (smyle) details; null for ordinary dealer listings.
     #[serde(rename = "online_purchase", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub online_purchase: Option<Option<serde_json::Value>>,
     #[serde(rename = "seals", skip_serializing_if = "Option::is_none")]

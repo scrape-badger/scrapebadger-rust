@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **monitor_id** | **String** |  | 
 **monitor_name** | **String** |  | 
 **billed_at** | **String** |  | 
-**num_accounts** | **i32** |  | 
+**num_accounts** | **i64** |  | 
 **credits_deducted** | **f64** |  | 
 **tier_label** | **String** |  | 
 **rate_applied** | **f64** |  | 

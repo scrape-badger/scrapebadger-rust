@@ -14,13 +14,13 @@ Name | Type | Description | Notes
 **seller_id** | **String** |  | 
 **super_seller** | Option<**bool**> |  | 
 **rating** | Option<**f64**> |  | 
-**rating_count** | Option<**i32**> |  | 
+**rating_count** | Option<**i64**> |  | 
 **parameters** | [**std::collections::HashMap<String, Vec<String>>**](Vec.md) |  | 
 **offer_status** | Option<**String**> |  | [optional][default to ]
 **original_title** | Option<**String**> |  | [optional][default to ]
 **buy_now** | Option<**bool**> |  | [optional]
-**buyer_count** | Option<**i32**> |  | [optional]
-**offer_count** | Option<**i32**> |  | [optional]
+**buyer_count** | Option<**i64**> |  | [optional]
+**offer_count** | Option<**i64**> |  | [optional]
 **product_offers_url** | Option<**String**> |  | [optional][default to ]
 **dispatch_country** | Option<**String**> |  | [optional][default to ]
 **dispatch_country_name** | Option<**String**> |  | [optional][default to ]
@@ -35,8 +35,8 @@ Name | Type | Description | Notes
 **withdrawal_period_label** | Option<**String**> |  | [optional][default to ]
 **return_cost_label** | Option<**String**> |  | [optional][default to ]
 **seller_company_verified** | Option<**bool**> |  | [optional]
-**seller_positive_count_last_year** | Option<**i32**> |  | [optional]
-**seller_negative_count_last_year** | Option<**i32**> |  | [optional]
+**seller_positive_count_last_year** | Option<**i64**> |  | [optional]
+**seller_negative_count_last_year** | Option<**i64**> |  | [optional]
 **seller_positive_percent_last_year** | Option<**f64**> |  | [optional]
 **seller_negative_percent_last_year** | Option<**f64**> |  | [optional]
 **started_at** | Option<**String**> |  | [optional]
@@ -62,11 +62,11 @@ Name | Type | Description | Notes
 **stock_label** | **String** |  | 
 **stock_type** | **String** |  | 
 **stock_hidden** | Option<**bool**> |  | 
-**purchase_limit** | Option<**i32**> |  | 
+**purchase_limit** | Option<**i64**> |  | 
 **verified_international_seller** | Option<**bool**> |  | 
 **rating_label** | **String** |  | 
-**review_count** | Option<**i32**> |  | 
-**deleted_rating_count** | Option<**i32**> |  | 
+**review_count** | Option<**i64**> |  | 
+**deleted_rating_count** | Option<**i64**> |  | 
 **rating_distribution** | [**std::collections::HashMap<String, models::AllegroRatingBucket>**](AllegroRatingBucket.md) |  | 
 **features** | [**Vec<models::AllegroFeature>**](AllegroFeature.md) |  | 
 **breadcrumbs** | [**Vec<models::AllegroBreadcrumb>**](AllegroBreadcrumb.md) |  | 
@@ -80,8 +80,8 @@ Name | Type | Description | Notes
 **images** | **Vec<String>** |  | 
 **condition** | **String** |  | 
 **availability** | **String** |  | 
-**stock** | Option<**i32**> |  | 
-**return_days** | Option<**i32**> |  | 
+**stock** | Option<**i64**> |  | 
+**return_days** | Option<**i64**> |  | 
 **seller_rating** | **String** |  | 
 **reviews** | [**Vec<models::AllegroReview>**](AllegroReview.md) |  | 
 

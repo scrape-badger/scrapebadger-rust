@@ -31,7 +31,7 @@ pub struct SubscriptionInfo {
     #[serde(rename = "cancel_effective_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub cancel_effective_at: Option<Option<String>>,
     #[serde(rename = "monthly_credits", skip_serializing_if = "Option::is_none")]
-    pub monthly_credits: Option<i32>,
+    pub monthly_credits: Option<i64>,
     #[serde(rename = "pending_plan_code", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub pending_plan_code: Option<Option<String>>,
     #[serde(rename = "pending_plan_title", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

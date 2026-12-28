@@ -14,12 +14,16 @@ use serde::{Deserialize, Serialize};
 /// GoogleResolveRow : One row of the answer: resolved, not ready or failed. Fields sent on the row are returned too.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GoogleResolveRow {
+    /// On a resolved row: the result's own URL. On any other row: the `link` that was sent, if any.
     #[serde(rename = "link", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub link: Option<Option<String>>,
+    /// Absent on a resolved row. On a row that is not ready: the token to send next time. It can differ from the one sent, so keep the latest. On a failed row: the token that was sent.
     #[serde(rename = "link_token", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub link_token: Option<Option<String>>,
+    /// Set on a row that is not ready: how many seconds to wait before sending its `link_token` again. At least 1.
     #[serde(rename = "retry_after_seconds", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub retry_after_seconds: Option<Option<i32>>,
+    pub retry_after_seconds: Option<Option<i64>>,
+    /// Set on a failed row: why the link will not resolve. Do not send this `link_token` again.
     #[serde(rename = "error", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub error: Option<Option<String>>,
 }

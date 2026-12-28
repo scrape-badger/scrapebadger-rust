@@ -95,7 +95,7 @@ pub enum BestbuySearchProductsError {
 }
 
 
-pub async fn bestbuy_browse_a_category(configuration: &configuration::Configuration, category_id: &str, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyBrowseACategoryError>> {
+pub async fn bestbuy_browse_a_category(configuration: &configuration::Configuration, category_id: &str, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyBrowseACategoryError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -155,7 +155,7 @@ pub async fn bestbuy_browse_a_category(configuration: &configuration::Configurat
     }
 }
 
-pub async fn bestbuy_get_categories(configuration: &configuration::Configuration, query: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetCategoriesError>> {
+pub async fn bestbuy_get_categories(configuration: &configuration::Configuration, query: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetCategoriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -214,7 +214,7 @@ pub async fn bestbuy_get_categories(configuration: &configuration::Configuration
     }
 }
 
-pub async fn bestbuy_get_laptop_and_computer_deals(configuration: &configuration::Configuration, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetLaptopAndComputerDealsError>> {
+pub async fn bestbuy_get_laptop_and_computer_deals(configuration: &configuration::Configuration, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetLaptopAndComputerDealsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -273,7 +273,7 @@ pub async fn bestbuy_get_laptop_and_computer_deals(configuration: &configuration
     }
 }
 
-pub async fn bestbuy_get_product_availability(configuration: &configuration::Configuration, sku: &str, zip_code: &str, store_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetProductAvailabilityError>> {
+pub async fn bestbuy_get_product_availability(configuration: &configuration::Configuration, sku: &str, zip_code: &str, store_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetProductAvailabilityError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -333,7 +333,7 @@ pub async fn bestbuy_get_product_availability(configuration: &configuration::Con
     }
 }
 
-pub async fn bestbuy_get_product_detail(configuration: &configuration::Configuration, sku: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetProductDetailError>> {
+pub async fn bestbuy_get_product_detail(configuration: &configuration::Configuration, sku: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetProductDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -389,7 +389,7 @@ pub async fn bestbuy_get_product_detail(configuration: &configuration::Configura
     }
 }
 
-pub async fn bestbuy_get_product_questions(configuration: &configuration::Configuration, sku: &str, page: Option<i32>, page_size: Option<i32>, query: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetProductQuestionsError>> {
+pub async fn bestbuy_get_product_questions(configuration: &configuration::Configuration, sku: &str, page: Option<i64>, page_size: Option<i64>, query: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetProductQuestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -454,7 +454,7 @@ pub async fn bestbuy_get_product_questions(configuration: &configuration::Config
     }
 }
 
-pub async fn bestbuy_get_product_reviews(configuration: &configuration::Configuration, sku: &str, page: Option<i32>, page_size: Option<i32>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetProductReviewsError>> {
+pub async fn bestbuy_get_product_reviews(configuration: &configuration::Configuration, sku: &str, page: Option<i64>, page_size: Option<i64>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetProductReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -519,7 +519,7 @@ pub async fn bestbuy_get_product_reviews(configuration: &configuration::Configur
     }
 }
 
-pub async fn bestbuy_get_search_suggestions(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetSearchSuggestionsError>> {
+pub async fn bestbuy_get_search_suggestions(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyGetSearchSuggestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -576,7 +576,7 @@ pub async fn bestbuy_get_search_suggestions(configuration: &configuration::Confi
     }
 }
 
-pub async fn bestbuy_list_supported_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyListSupportedMarketsError>> {
+pub async fn bestbuy_list_supported_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuyListSupportedMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -632,7 +632,7 @@ pub async fn bestbuy_list_supported_markets(configuration: &configuration::Confi
     }
 }
 
-pub async fn bestbuy_search_products(configuration: &configuration::Configuration, query: &str, page: Option<i32>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuySearchProductsError>> {
+pub async fn bestbuy_search_products(configuration: &configuration::Configuration, query: &str, page: Option<i64>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BestbuySearchProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

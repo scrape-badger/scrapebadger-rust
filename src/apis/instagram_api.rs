@@ -199,7 +199,7 @@ pub enum InstagramTopHashtagPostsError {
 
 
 /// Country, join date and former usernames.
-pub async fn instagram_about_this_account(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramAboutThisAccountError>> {
+pub async fn instagram_about_this_account(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramAboutThisAccountError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -256,7 +256,7 @@ pub async fn instagram_about_this_account(configuration: &configuration::Configu
 }
 
 /// Top results for a keyword: the posts Instagram's search shows for it, under `media_grid.sections[].layout_content.fill_items[].media`. Pass `next_cursor` back as `cursor` for the next page. An unbilled 503 means no results could be read right now; retry later.
-pub async fn instagram_blended_top_search(configuration: &configuration::Configuration, query: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramBlendedTopSearchError>> {
+pub async fn instagram_blended_top_search(configuration: &configuration::Configuration, query: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramBlendedTopSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -317,7 +317,7 @@ pub async fn instagram_blended_top_search(configuration: &configuration::Configu
 }
 
 /// Active stories.
-pub async fn instagram_get_active_stories(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetActiveStoriesError>> {
+pub async fn instagram_get_active_stories(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetActiveStoriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -373,7 +373,7 @@ pub async fn instagram_get_active_stories(configuration: &configuration::Configu
     }
 }
 
-pub async fn instagram_get_audio_track(configuration: &configuration::Configuration, audio_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetAudioTrackError>> {
+pub async fn instagram_get_audio_track(configuration: &configuration::Configuration, audio_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetAudioTrackError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -429,7 +429,7 @@ pub async fn instagram_get_audio_track(configuration: &configuration::Configurat
     }
 }
 
-pub async fn instagram_get_comments(configuration: &configuration::Configuration, code: &str, amount: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetCommentsError>> {
+pub async fn instagram_get_comments(configuration: &configuration::Configuration, code: &str, amount: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetCommentsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -492,7 +492,7 @@ pub async fn instagram_get_comments(configuration: &configuration::Configuration
 }
 
 /// Followers list, paginated.
-pub async fn instagram_get_followers(configuration: &configuration::Configuration, username: &str, amount: Option<i32>, cursor: Option<&str>, order: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetFollowersError>> {
+pub async fn instagram_get_followers(configuration: &configuration::Configuration, username: &str, amount: Option<i64>, cursor: Option<&str>, order: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetFollowersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -557,7 +557,7 @@ pub async fn instagram_get_followers(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn instagram_get_following(configuration: &configuration::Configuration, username: &str, amount: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetFollowingError>> {
+pub async fn instagram_get_following(configuration: &configuration::Configuration, username: &str, amount: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetFollowingError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -619,7 +619,7 @@ pub async fn instagram_get_following(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn instagram_get_hashtag_info(configuration: &configuration::Configuration, tag: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetHashtagInfoError>> {
+pub async fn instagram_get_hashtag_info(configuration: &configuration::Configuration, tag: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetHashtagInfoError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -675,7 +675,7 @@ pub async fn instagram_get_hashtag_info(configuration: &configuration::Configura
     }
 }
 
-pub async fn instagram_get_highlights(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetHighlightsError>> {
+pub async fn instagram_get_highlights(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetHighlightsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -731,7 +731,7 @@ pub async fn instagram_get_highlights(configuration: &configuration::Configurati
     }
 }
 
-pub async fn instagram_get_likers(configuration: &configuration::Configuration, code: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetLikersError>> {
+pub async fn instagram_get_likers(configuration: &configuration::Configuration, code: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetLikersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -787,7 +787,7 @@ pub async fn instagram_get_likers(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn instagram_get_location(configuration: &configuration::Configuration, location_pk: i32, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetLocationError>> {
+pub async fn instagram_get_location(configuration: &configuration::Configuration, location_pk: i64, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetLocationError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -844,7 +844,7 @@ pub async fn instagram_get_location(configuration: &configuration::Configuration
 }
 
 /// Single post or reel: caption, media, counts, tags, location, carousel.
-pub async fn instagram_get_post_reel_detail(configuration: &configuration::Configuration, code: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetPostReelDetailError>> {
+pub async fn instagram_get_post_reel_detail(configuration: &configuration::Configuration, code: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetPostReelDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -901,7 +901,7 @@ pub async fn instagram_get_post_reel_detail(configuration: &configuration::Confi
 }
 
 /// Full public profile: bio, counts, verification, business contact, links.
-pub async fn instagram_get_profile(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetProfileError>> {
+pub async fn instagram_get_profile(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetProfileError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -957,7 +957,7 @@ pub async fn instagram_get_profile(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn instagram_get_tagged_posts(configuration: &configuration::Configuration, username: &str, amount: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetTaggedPostsError>> {
+pub async fn instagram_get_tagged_posts(configuration: &configuration::Configuration, username: &str, amount: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetTaggedPostsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1020,7 +1020,7 @@ pub async fn instagram_get_tagged_posts(configuration: &configuration::Configura
 }
 
 /// Timeline posts, paginated.
-pub async fn instagram_get_user_posts(configuration: &configuration::Configuration, username: &str, amount: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetUserPostsError>> {
+pub async fn instagram_get_user_posts(configuration: &configuration::Configuration, username: &str, amount: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetUserPostsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1082,7 +1082,7 @@ pub async fn instagram_get_user_posts(configuration: &configuration::Configurati
     }
 }
 
-pub async fn instagram_get_user_reels(configuration: &configuration::Configuration, username: &str, amount: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetUserReelsError>> {
+pub async fn instagram_get_user_reels(configuration: &configuration::Configuration, username: &str, amount: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramGetUserReelsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1215,7 +1215,7 @@ pub async fn instagram_health_head(configuration: &configuration::Configuration,
 }
 
 /// Posts for a hashtag, newest first. Instagram no longer lists a hashtag's posts by date: this returns the posts Instagram shows for `#tag` (as `top` does), each page ordered by `taken_at`, newest first. An unbilled 503 means they can't be read right now; retry later.
-pub async fn instagram_recent_hashtag_posts(configuration: &configuration::Configuration, tag: &str, amount: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramRecentHashtagPostsError>> {
+pub async fn instagram_recent_hashtag_posts(configuration: &configuration::Configuration, tag: &str, amount: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramRecentHashtagPostsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1277,7 +1277,7 @@ pub async fn instagram_recent_hashtag_posts(configuration: &configuration::Confi
     }
 }
 
-pub async fn instagram_related_profiles(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramRelatedProfilesError>> {
+pub async fn instagram_related_profiles(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramRelatedProfilesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1333,7 +1333,7 @@ pub async fn instagram_related_profiles(configuration: &configuration::Configura
     }
 }
 
-pub async fn instagram_search_hashtags(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramSearchHashtagsError>> {
+pub async fn instagram_search_hashtags(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramSearchHashtagsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1390,7 +1390,7 @@ pub async fn instagram_search_hashtags(configuration: &configuration::Configurat
     }
 }
 
-pub async fn instagram_search_users(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramSearchUsersError>> {
+pub async fn instagram_search_users(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramSearchUsersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1448,7 +1448,7 @@ pub async fn instagram_search_users(configuration: &configuration::Configuration
 }
 
 /// Top posts for a hashtag: the posts Instagram shows for `#tag`, in its order. An unbilled 503 means they can't be read right now; retry later.
-pub async fn instagram_top_hashtag_posts(configuration: &configuration::Configuration, tag: &str, amount: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramTopHashtagPostsError>> {
+pub async fn instagram_top_hashtag_posts(configuration: &configuration::Configuration, tag: &str, amount: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramTopHashtagPostsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

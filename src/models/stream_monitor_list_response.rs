@@ -17,16 +17,16 @@ pub struct StreamMonitorListResponse {
     #[serde(rename = "monitors")]
     pub monitors: Vec<models::StreamMonitorResponse>,
     #[serde(rename = "total")]
-    pub total: i32,
+    pub total: i64,
     #[serde(rename = "page")]
-    pub page: i32,
+    pub page: i64,
     #[serde(rename = "page_size")]
-    pub page_size: i32,
+    pub page_size: i64,
 }
 
 impl StreamMonitorListResponse {
     /// Paginated list of stream monitors.
-    pub fn new(monitors: Vec<models::StreamMonitorResponse>, total: i32, page: i32, page_size: i32) -> StreamMonitorListResponse {
+    pub fn new(monitors: Vec<models::StreamMonitorResponse>, total: i64, page: i64, page_size: i64) -> StreamMonitorListResponse {
         StreamMonitorListResponse {
             monitors,
             total,

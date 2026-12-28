@@ -30,7 +30,7 @@ pub struct SearchBusiness {
     #[serde(rename = "stars", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub stars: Option<Option<f64>>,
     #[serde(rename = "review_count")]
-    pub review_count: i32,
+    pub review_count: i64,
     #[serde(rename = "country_code", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub country_code: Option<Option<String>>,
     #[serde(rename = "is_verified")]
@@ -46,7 +46,7 @@ pub struct SearchBusiness {
 }
 
 impl SearchBusiness {
-    pub fn new(id: String, name: String, domain: String, trustpilot_url: String, review_count: i32, is_verified: bool, categories: Vec<models::Category>, address: models::Address) -> SearchBusiness {
+    pub fn new(id: String, name: String, domain: String, trustpilot_url: String, review_count: i64, is_verified: bool, categories: Vec<models::Category>, address: models::Address) -> SearchBusiness {
         SearchBusiness {
             id,
             name,

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**level** | **i32** |  | 
+**level** | **i64** |  | 
 **text** | **String** |  | 
 **anchor** | **String** |  | 
 

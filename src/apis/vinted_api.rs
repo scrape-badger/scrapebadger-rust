@@ -117,7 +117,7 @@ pub enum VintedVintedScraperHealthCheckHeadError {
 
 
 /// Get detailed information about a Vinted item.
-pub async fn vinted_get_item_details(configuration: &configuration::Configuration, item_id: i32, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::ItemDetailResponse, Error<VintedGetItemDetailsError>> {
+pub async fn vinted_get_item_details(configuration: &configuration::Configuration, item_id: i64, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::ItemDetailResponse, Error<VintedGetItemDetailsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -177,7 +177,7 @@ pub async fn vinted_get_item_details(configuration: &configuration::Configuratio
 }
 
 /// Get a Vinted user's profile.
-pub async fn vinted_get_user_profile(configuration: &configuration::Configuration, user_id: i32, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::UserProfileResponse, Error<VintedGetUserProfileError>> {
+pub async fn vinted_get_user_profile(configuration: &configuration::Configuration, user_id: i64, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::UserProfileResponse, Error<VintedGetUserProfileError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -237,7 +237,7 @@ pub async fn vinted_get_user_profile(configuration: &configuration::Configuratio
 }
 
 /// Get items listed by a Vinted user.
-pub async fn vinted_get_user_s_listed_items(configuration: &configuration::Configuration, user_id: i32, market: Option<&str>, page: Option<i32>, per_page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::UserItemsResponse, Error<VintedGetUserSListedItemsError>> {
+pub async fn vinted_get_user_s_listed_items(configuration: &configuration::Configuration, user_id: i64, market: Option<&str>, page: Option<i64>, per_page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::UserItemsResponse, Error<VintedGetUserSListedItemsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -303,7 +303,7 @@ pub async fn vinted_get_user_s_listed_items(configuration: &configuration::Confi
 }
 
 /// Get available Vinted colors for filtering.
-pub async fn vinted_list_colors(configuration: &configuration::Configuration, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::ColorsResponse, Error<VintedListColorsError>> {
+pub async fn vinted_list_colors(configuration: &configuration::Configuration, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::ColorsResponse, Error<VintedListColorsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -363,7 +363,7 @@ pub async fn vinted_list_colors(configuration: &configuration::Configuration, ma
 }
 
 /// Get available item condition statuses.
-pub async fn vinted_list_item_conditions(configuration: &configuration::Configuration, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::StatusesResponse, Error<VintedListItemConditionsError>> {
+pub async fn vinted_list_item_conditions(configuration: &configuration::Configuration, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::StatusesResponse, Error<VintedListItemConditionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -423,7 +423,7 @@ pub async fn vinted_list_item_conditions(configuration: &configuration::Configur
 }
 
 /// List all supported Vinted markets.
-pub async fn vinted_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::MarketsResponse, Error<VintedListMarketsError>> {
+pub async fn vinted_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::MarketsResponse, Error<VintedListMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -480,7 +480,7 @@ pub async fn vinted_list_markets(configuration: &configuration::Configuration, p
 }
 
 /// Discover public read operations, parameters and runnable examples. Free.
-pub async fn vinted_list_public_vinted_mobile_operations(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<VintedListPublicVintedMobileOperationsError>> {
+pub async fn vinted_list_public_vinted_mobile_operations(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<VintedListPublicVintedMobileOperationsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -537,7 +537,7 @@ pub async fn vinted_list_public_vinted_mobile_operations(configuration: &configu
 }
 
 /// Read catalog, listing, seller, review, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted's own JSON under data. One credit.
-pub async fn vinted_read_vinted_mobile_data(configuration: &configuration::Configuration, operation: &str, vinted_mobile_read_request: models::VintedMobileReadRequest, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<VintedReadVintedMobileDataError>> {
+pub async fn vinted_read_vinted_mobile_data(configuration: &configuration::Configuration, operation: &str, vinted_mobile_read_request: models::VintedMobileReadRequest, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<VintedReadVintedMobileDataError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -595,7 +595,7 @@ pub async fn vinted_read_vinted_mobile_data(configuration: &configuration::Confi
 }
 
 /// Search Vinted brands.
-pub async fn vinted_search_brands(configuration: &configuration::Configuration, keyword: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BrandsResponse, Error<VintedSearchBrandsError>> {
+pub async fn vinted_search_brands(configuration: &configuration::Configuration, keyword: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BrandsResponse, Error<VintedSearchBrandsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -656,7 +656,7 @@ pub async fn vinted_search_brands(configuration: &configuration::Configuration, 
 }
 
 /// Find active Vinted listings from a photo, ranked by visual similarity.  10 credits per successful request. Returns the usual items, pagination and market envelope. Each item carries a `similarity_score` when Vinted ranks the call, null when it does not (a null says nothing about the item). The score is on Vinted's own scale, which has no fixed range and can change without notice: compare it only with the other items in the same response, never with a fixed cut-off. For the next pages, send the same image with the `pagination.time` of the first page. Structured brand data may be null.
-pub async fn vinted_search_by_image(configuration: &configuration::Configuration, vinted_image_search_request: models::VintedImageSearchRequest, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::PortalApiRoutersVintedSchemasSearchResponse, Error<VintedSearchByImageError>> {
+pub async fn vinted_search_by_image(configuration: &configuration::Configuration, vinted_image_search_request: models::VintedImageSearchRequest, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::PortalApiRoutersVintedSchemasSearchResponse, Error<VintedSearchByImageError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -714,7 +714,7 @@ pub async fn vinted_search_by_image(configuration: &configuration::Configuration
 }
 
 /// Search Vinted catalog items with filters.
-pub async fn vinted_search_vinted_items(configuration: &configuration::Configuration, query: &str, market: Option<&str>, seller_country: Option<&str>, page: Option<i32>, per_page: Option<i32>, price_from: Option<f64>, price_to: Option<f64>, brand_ids: Option<&str>, catalog_ids: Option<&str>, color_ids: Option<&str>, size_ids: Option<&str>, material_ids: Option<&str>, time: Option<i32>, search_session_id: Option<&str>, status_ids: Option<&str>, order: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::PortalApiRoutersVintedSchemasSearchResponse, Error<VintedSearchVintedItemsError>> {
+pub async fn vinted_search_vinted_items(configuration: &configuration::Configuration, query: &str, market: Option<&str>, seller_country: Option<&str>, page: Option<i64>, per_page: Option<i64>, price_from: Option<f64>, price_to: Option<f64>, brand_ids: Option<&str>, catalog_ids: Option<&str>, color_ids: Option<&str>, size_ids: Option<&str>, material_ids: Option<&str>, time: Option<i64>, search_session_id: Option<&str>, status_ids: Option<&str>, order: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::PortalApiRoutersVintedSchemasSearchResponse, Error<VintedSearchVintedItemsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

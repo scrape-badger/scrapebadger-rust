@@ -20,7 +20,7 @@ pub struct GitHubProfile {
     #[serde(rename = "is_organization")]
     pub is_organization: bool,
     #[serde(rename = "id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub id: Option<Option<i32>>,
+    pub id: Option<Option<i64>>,
     #[serde(rename = "node_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub node_id: Option<Option<String>>,
     #[serde(rename = "type", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -41,6 +41,7 @@ pub struct GitHubProfile {
     pub pronouns: Option<Option<String>>,
     #[serde(rename = "local_time", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub local_time: Option<Option<String>>,
+    /// Public profile UTC offset in hours.
     #[serde(rename = "utc_offset", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub utc_offset: Option<Option<f64>>,
     #[serde(rename = "company", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -59,22 +60,23 @@ pub struct GitHubProfile {
     pub social_accounts: Option<Option<Vec<models::GitHubSocialAccount>>>,
     #[serde(rename = "status", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub status: Option<Option<models::GitHubStatus>>,
+    /// Exact when public metadata is available.
     #[serde(rename = "followers", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub followers: Option<Option<i32>>,
+    pub followers: Option<Option<i64>>,
     #[serde(rename = "following", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub following: Option<Option<i32>>,
+    pub following: Option<Option<i64>>,
     #[serde(rename = "repos", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub repos: Option<Option<i32>>,
+    pub repos: Option<Option<i64>>,
     #[serde(rename = "public_repos", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub public_repos: Option<Option<i32>>,
+    pub public_repos: Option<Option<i64>>,
     #[serde(rename = "public_gists", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub public_gists: Option<Option<i32>>,
+    pub public_gists: Option<Option<i64>>,
     #[serde(rename = "followers_display_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub followers_display_count: Option<Option<i32>>,
+    pub followers_display_count: Option<Option<i64>>,
     #[serde(rename = "following_display_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub following_display_count: Option<Option<i32>>,
+    pub following_display_count: Option<Option<i64>>,
     #[serde(rename = "repos_display_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub repos_display_count: Option<Option<i32>>,
+    pub repos_display_count: Option<Option<i64>>,
     #[serde(rename = "followers_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub followers_approximate: Option<Option<bool>>,
     #[serde(rename = "following_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -82,19 +84,19 @@ pub struct GitHubProfile {
     #[serde(rename = "repos_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub repos_approximate: Option<Option<bool>>,
     #[serde(rename = "starred_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub starred_count: Option<Option<i32>>,
+    pub starred_count: Option<Option<i64>>,
     #[serde(rename = "starred_count_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub starred_count_approximate: Option<Option<bool>>,
     #[serde(rename = "projects_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub projects_count: Option<Option<i32>>,
+    pub projects_count: Option<Option<i64>>,
     #[serde(rename = "projects_count_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub projects_count_approximate: Option<Option<bool>>,
     #[serde(rename = "packages_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub packages_count: Option<Option<i32>>,
+    pub packages_count: Option<Option<i64>>,
     #[serde(rename = "packages_count_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub packages_count_approximate: Option<Option<bool>>,
     #[serde(rename = "sponsoring_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub sponsoring_count: Option<Option<i32>>,
+    pub sponsoring_count: Option<Option<i64>>,
     #[serde(rename = "sponsoring_count_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsoring_count_approximate: Option<Option<bool>>,
     #[serde(rename = "is_sponsorable", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

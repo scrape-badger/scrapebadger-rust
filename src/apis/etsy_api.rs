@@ -80,7 +80,7 @@ pub enum EtsySearchListingsError {
 }
 
 
-pub async fn etsy_get_categories(configuration: &configuration::Configuration, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetCategoriesError>> {
+pub async fn etsy_get_categories(configuration: &configuration::Configuration, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetCategoriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -145,7 +145,7 @@ pub async fn etsy_get_categories(configuration: &configuration::Configuration, c
     }
 }
 
-pub async fn etsy_get_listing_detail(configuration: &configuration::Configuration, listing_id: &str, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetListingDetailError>> {
+pub async fn etsy_get_listing_detail(configuration: &configuration::Configuration, listing_id: &str, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetListingDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -210,7 +210,7 @@ pub async fn etsy_get_listing_detail(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn etsy_get_listing_reviews(configuration: &configuration::Configuration, listing_id: &str, page: Option<i32>, sort: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetListingReviewsError>> {
+pub async fn etsy_get_listing_reviews(configuration: &configuration::Configuration, listing_id: &str, page: Option<i64>, sort: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetListingReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -281,7 +281,7 @@ pub async fn etsy_get_listing_reviews(configuration: &configuration::Configurati
     }
 }
 
-pub async fn etsy_get_search_suggestions(configuration: &configuration::Configuration, query: &str, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetSearchSuggestionsError>> {
+pub async fn etsy_get_search_suggestions(configuration: &configuration::Configuration, query: &str, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetSearchSuggestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -347,7 +347,7 @@ pub async fn etsy_get_search_suggestions(configuration: &configuration::Configur
     }
 }
 
-pub async fn etsy_get_shop_listings(configuration: &configuration::Configuration, shop_name: &str, page: Option<i32>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetShopListingsError>> {
+pub async fn etsy_get_shop_listings(configuration: &configuration::Configuration, shop_name: &str, page: Option<i64>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetShopListingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -415,7 +415,7 @@ pub async fn etsy_get_shop_listings(configuration: &configuration::Configuration
     }
 }
 
-pub async fn etsy_get_shop_profile(configuration: &configuration::Configuration, shop_name: &str, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetShopProfileError>> {
+pub async fn etsy_get_shop_profile(configuration: &configuration::Configuration, shop_name: &str, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetShopProfileError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -480,7 +480,7 @@ pub async fn etsy_get_shop_profile(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn etsy_get_shop_reviews(configuration: &configuration::Configuration, shop_name: &str, page: Option<i32>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetShopReviewsError>> {
+pub async fn etsy_get_shop_reviews(configuration: &configuration::Configuration, shop_name: &str, page: Option<i64>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsyGetShopReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -548,7 +548,7 @@ pub async fn etsy_get_shop_reviews(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn etsy_search_listings(configuration: &configuration::Configuration, query: &str, page: Option<i32>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, sort: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsySearchListingsError>> {
+pub async fn etsy_search_listings(configuration: &configuration::Configuration, query: &str, page: Option<i64>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, sort: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EtsySearchListingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

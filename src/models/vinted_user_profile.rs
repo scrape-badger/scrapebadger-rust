@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VintedUserProfile {
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: i64,
     #[serde(rename = "login")]
     pub login: String,
     #[serde(rename = "photo_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -27,23 +27,23 @@ pub struct VintedUserProfile {
     #[serde(rename = "city", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub city: Option<Option<String>>,
     #[serde(rename = "feedback_count", skip_serializing_if = "Option::is_none")]
-    pub feedback_count: Option<i32>,
+    pub feedback_count: Option<i64>,
     #[serde(rename = "feedback_reputation", skip_serializing_if = "Option::is_none")]
     pub feedback_reputation: Option<f64>,
     #[serde(rename = "positive_feedback_count", skip_serializing_if = "Option::is_none")]
-    pub positive_feedback_count: Option<i32>,
+    pub positive_feedback_count: Option<i64>,
     #[serde(rename = "neutral_feedback_count", skip_serializing_if = "Option::is_none")]
-    pub neutral_feedback_count: Option<i32>,
+    pub neutral_feedback_count: Option<i64>,
     #[serde(rename = "negative_feedback_count", skip_serializing_if = "Option::is_none")]
-    pub negative_feedback_count: Option<i32>,
+    pub negative_feedback_count: Option<i64>,
     #[serde(rename = "item_count", skip_serializing_if = "Option::is_none")]
-    pub item_count: Option<i32>,
+    pub item_count: Option<i64>,
     #[serde(rename = "total_items_count", skip_serializing_if = "Option::is_none")]
-    pub total_items_count: Option<i32>,
+    pub total_items_count: Option<i64>,
     #[serde(rename = "followers_count", skip_serializing_if = "Option::is_none")]
-    pub followers_count: Option<i32>,
+    pub followers_count: Option<i64>,
     #[serde(rename = "following_count", skip_serializing_if = "Option::is_none")]
-    pub following_count: Option<i32>,
+    pub following_count: Option<i64>,
     #[serde(rename = "is_online", skip_serializing_if = "Option::is_none")]
     pub is_online: Option<bool>,
     #[serde(rename = "is_on_holiday", skip_serializing_if = "Option::is_none")]
@@ -58,7 +58,7 @@ pub struct VintedUserProfile {
 
 impl VintedUserProfile {
     /// A seller's public profile.
-    pub fn new(id: i32, login: String) -> VintedUserProfile {
+    pub fn new(id: i64, login: String) -> VintedUserProfile {
         VintedUserProfile {
             id,
             login,

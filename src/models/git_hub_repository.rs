@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GitHubRepository {
     #[serde(rename = "position")]
-    pub position: i32,
+    pub position: i64,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "full_name")]
@@ -24,7 +24,7 @@ pub struct GitHubRepository {
     #[serde(rename = "link")]
     pub link: String,
     #[serde(rename = "id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub id: Option<Option<i32>>,
+    pub id: Option<Option<i64>>,
     #[serde(rename = "description", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub description: Option<Option<String>>,
     #[serde(rename = "language", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -32,13 +32,13 @@ pub struct GitHubRepository {
     #[serde(rename = "language_color", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub language_color: Option<Option<String>>,
     #[serde(rename = "stars", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub stars: Option<Option<i32>>,
+    pub stars: Option<Option<i64>>,
     #[serde(rename = "forks", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub forks: Option<Option<i32>>,
+    pub forks: Option<Option<i64>>,
     #[serde(rename = "issues", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub issues: Option<Option<i32>>,
+    pub issues: Option<Option<i64>>,
     #[serde(rename = "pull_requests", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub pull_requests: Option<Option<i32>>,
+    pub pull_requests: Option<Option<i64>>,
     #[serde(rename = "stars_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub stars_approximate: Option<Option<bool>>,
     #[serde(rename = "forks_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -56,7 +56,7 @@ pub struct GitHubRepository {
     #[serde(rename = "topics", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub topics: Option<Option<Vec<String>>>,
     #[serde(rename = "participation", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub participation: Option<Option<Vec<i32>>>,
+    pub participation: Option<Option<Vec<i64>>>,
     #[serde(rename = "updated_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<Option<String>>,
     #[serde(rename = "updated_utc", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -64,7 +64,7 @@ pub struct GitHubRepository {
 }
 
 impl GitHubRepository {
-    pub fn new(position: i32, name: String, full_name: String, owner: models::GitHubAccountPreview, link: String) -> GitHubRepository {
+    pub fn new(position: i64, name: String, full_name: String, owner: models::GitHubAccountPreview, link: String) -> GitHubRepository {
         GitHubRepository {
             position,
             name,

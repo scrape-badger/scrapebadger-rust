@@ -17,16 +17,16 @@ pub struct BillingLogListResponse {
     #[serde(rename = "logs")]
     pub logs: Vec<models::BillingLogResponse>,
     #[serde(rename = "total")]
-    pub total: i32,
+    pub total: i64,
     #[serde(rename = "page")]
-    pub page: i32,
+    pub page: i64,
     #[serde(rename = "page_size")]
-    pub page_size: i32,
+    pub page_size: i64,
 }
 
 impl BillingLogListResponse {
     /// Paginated billing logs.
-    pub fn new(logs: Vec<models::BillingLogResponse>, total: i32, page: i32, page_size: i32) -> BillingLogListResponse {
+    pub fn new(logs: Vec<models::BillingLogResponse>, total: i64, page: i64, page_size: i64) -> BillingLogListResponse {
         BillingLogListResponse {
             logs,
             total,

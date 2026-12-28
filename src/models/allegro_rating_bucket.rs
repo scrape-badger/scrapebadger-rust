@@ -14,13 +14,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AllegroRatingBucket {
     #[serde(rename = "count")]
-    pub count: i32,
+    pub count: i64,
     #[serde(rename = "percent")]
-    pub percent: i32,
+    pub percent: i64,
 }
 
 impl AllegroRatingBucket {
-    pub fn new(count: i32, percent: i32) -> AllegroRatingBucket {
+    pub fn new(count: i64, percent: i64) -> AllegroRatingBucket {
         AllegroRatingBucket {
             count,
             percent,

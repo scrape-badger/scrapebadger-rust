@@ -20,17 +20,17 @@ pub struct AllegroFeature {
     #[serde(rename = "sentiment")]
     pub sentiment: String,
     #[serde(rename = "mentions")]
-    pub mentions: i32,
+    pub mentions: i64,
     #[serde(rename = "positive")]
-    pub positive: i32,
+    pub positive: i64,
     #[serde(rename = "negative")]
-    pub negative: i32,
+    pub negative: i64,
     #[serde(rename = "neutral")]
-    pub neutral: i32,
+    pub neutral: i64,
 }
 
 impl AllegroFeature {
-    pub fn new(id: String, label: String, sentiment: String, mentions: i32, positive: i32, negative: i32, neutral: i32) -> AllegroFeature {
+    pub fn new(id: String, label: String, sentiment: String, mentions: i64, positive: i64, negative: i64, neutral: i64) -> AllegroFeature {
         AllegroFeature {
             id,
             label,

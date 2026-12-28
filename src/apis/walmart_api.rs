@@ -110,7 +110,7 @@ pub enum WalmartWalmartScraperHealthCheckHeadError {
 
 
 /// Browse a Walmart category. Same result shape as search.  No `sort`: Walmart's browse pages ignore it. Sort on `/search` instead.
-pub async fn walmart_browse_a_category(configuration: &configuration::Configuration, path: &str, page: Option<i32>, min_price: Option<f64>, max_price: Option<f64>, facet: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartBrowseACategoryError>> {
+pub async fn walmart_browse_a_category(configuration: &configuration::Configuration, path: &str, page: Option<i64>, min_price: Option<f64>, max_price: Option<f64>, facet: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartBrowseACategoryError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -180,7 +180,7 @@ pub async fn walmart_browse_a_category(configuration: &configuration::Configurat
 }
 
 /// Walmart's current deals, rollbacks and clearance.
-pub async fn walmart_deals_rollbacks_and_clearance(configuration: &configuration::Configuration, page: Option<i32>, min_price: Option<f64>, max_price: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartDealsRollbacksAndClearanceError>> {
+pub async fn walmart_deals_rollbacks_and_clearance(configuration: &configuration::Configuration, page: Option<i64>, min_price: Option<f64>, max_price: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartDealsRollbacksAndClearanceError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -246,7 +246,7 @@ pub async fn walmart_deals_rollbacks_and_clearance(configuration: &configuration
 }
 
 /// A marketplace seller's catalogue, scoped by a search term.
-pub async fn walmart_get_a_seller_s_catalogue(configuration: &configuration::Configuration, seller_id: &str, query: &str, page: Option<i32>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartGetASellerSCatalogueError>> {
+pub async fn walmart_get_a_seller_s_catalogue(configuration: &configuration::Configuration, seller_id: &str, query: &str, page: Option<i64>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartGetASellerSCatalogueError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -310,7 +310,7 @@ pub async fn walmart_get_a_seller_s_catalogue(configuration: &configuration::Con
 }
 
 /// Full product detail — price, stock, specs, variants, seller, reviews sample.
-pub async fn walmart_get_product_detail(configuration: &configuration::Configuration, item_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartGetProductDetailError>> {
+pub async fn walmart_get_product_detail(configuration: &configuration::Configuration, item_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartGetProductDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -367,7 +367,7 @@ pub async fn walmart_get_product_detail(configuration: &configuration::Configura
 }
 
 /// Paginated reviews with the full star histogram. 10 per page.
-pub async fn walmart_get_product_reviews(configuration: &configuration::Configuration, item_id: &str, page: Option<i32>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartGetProductReviewsError>> {
+pub async fn walmart_get_product_reviews(configuration: &configuration::Configuration, item_id: &str, page: Option<i64>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartGetProductReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -430,7 +430,7 @@ pub async fn walmart_get_product_reviews(configuration: &configuration::Configur
 }
 
 /// Marketplace seller profile — contact details, address, rating, policies.  Takes no `page` parameter: use `/sellers/{id}/products` for the catalogue.
-pub async fn walmart_get_seller_profile(configuration: &configuration::Configuration, seller_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartGetSellerProfileError>> {
+pub async fn walmart_get_seller_profile(configuration: &configuration::Configuration, seller_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartGetSellerProfileError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -487,7 +487,7 @@ pub async fn walmart_get_seller_profile(configuration: &configuration::Configura
 }
 
 /// Store detail with hours, per-department services, and nearby stores.
-pub async fn walmart_get_store_nearby_stores(configuration: &configuration::Configuration, store_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartGetStoreNearbyStoresError>> {
+pub async fn walmart_get_store_nearby_stores(configuration: &configuration::Configuration, store_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartGetStoreNearbyStoresError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -544,7 +544,7 @@ pub async fn walmart_get_store_nearby_stores(configuration: &configuration::Conf
 }
 
 /// Supported Walmart markets.
-pub async fn walmart_list_supported_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartListSupportedMarketsError>> {
+pub async fn walmart_list_supported_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartListSupportedMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -601,7 +601,7 @@ pub async fn walmart_list_supported_markets(configuration: &configuration::Confi
 }
 
 /// Search walmart.com. ~40-60 organic products per page; ad tiles are dropped.
-pub async fn walmart_search_products(configuration: &configuration::Configuration, query: &str, page: Option<i32>, sort: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, facet: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartSearchProductsError>> {
+pub async fn walmart_search_products(configuration: &configuration::Configuration, query: &str, page: Option<i64>, sort: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, facet: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartSearchProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -674,7 +674,7 @@ pub async fn walmart_search_products(configuration: &configuration::Configuratio
 }
 
 /// Walmart search-box suggestions.
-pub async fn walmart_search_suggestions(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartSearchSuggestionsError>> {
+pub async fn walmart_search_suggestions(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<WalmartSearchSuggestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

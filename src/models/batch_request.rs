@@ -15,6 +15,7 @@ use serde::{Deserialize, Serialize};
 pub struct BatchRequest {
     #[serde(rename = "requests")]
     pub requests: Vec<models::BatchItem>,
+    /// Webhook for every item.
     #[serde(rename = "callback_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub callback_url: Option<Option<String>>,
 }

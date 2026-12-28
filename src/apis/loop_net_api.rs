@@ -69,7 +69,7 @@ pub enum LoopnetSearchCommercialRealEstateError {
 
 
 /// Get a LoopNet broker profile + their listings by slug + id.
-pub async fn loopnet_get_broker_profile(configuration: &configuration::Configuration, slug: &str, broker_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LoopnetGetBrokerProfileError>> {
+pub async fn loopnet_get_broker_profile(configuration: &configuration::Configuration, slug: &str, broker_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LoopnetGetBrokerProfileError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -129,7 +129,7 @@ pub async fn loopnet_get_broker_profile(configuration: &configuration::Configura
 }
 
 /// Get a single LoopNet listing's full detail by its numeric id.
-pub async fn loopnet_get_listing_detail(configuration: &configuration::Configuration, listing_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LoopnetGetListingDetailError>> {
+pub async fn loopnet_get_listing_detail(configuration: &configuration::Configuration, listing_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LoopnetGetListingDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -189,7 +189,7 @@ pub async fn loopnet_get_listing_detail(configuration: &configuration::Configura
 }
 
 /// List LoopNet coverage markets (US, CA, UK, FR, ES).
-pub async fn loopnet_list_coverage_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LoopnetListCoverageMarketsError>> {
+pub async fn loopnet_list_coverage_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LoopnetListCoverageMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -246,7 +246,7 @@ pub async fn loopnet_list_coverage_markets(configuration: &configuration::Config
 }
 
 /// List LoopNet property-type facets accepted by /search.
-pub async fn loopnet_list_property_types(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LoopnetListPropertyTypesError>> {
+pub async fn loopnet_list_property_types(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LoopnetListPropertyTypesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -375,7 +375,7 @@ pub async fn loopnet_loopnet_scraper_health_check_head(configuration: &configura
 }
 
 /// Search LoopNet for-lease / for-sale / auction listings across all markets.
-pub async fn loopnet_search_commercial_real_estate(configuration: &configuration::Configuration, location: &str, market: Option<&str>, listing_type: Option<&str>, property_type: Option<&str>, page: Option<i32>, min_price: Option<i32>, max_price: Option<i32>, price_type: Option<&str>, min_size: Option<i32>, max_size: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LoopnetSearchCommercialRealEstateError>> {
+pub async fn loopnet_search_commercial_real_estate(configuration: &configuration::Configuration, location: &str, market: Option<&str>, listing_type: Option<&str>, property_type: Option<&str>, page: Option<i64>, min_price: Option<i64>, max_price: Option<i64>, price_type: Option<&str>, min_size: Option<i64>, max_size: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LoopnetSearchCommercialRealEstateError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

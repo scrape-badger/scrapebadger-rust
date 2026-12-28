@@ -16,38 +16,40 @@ use serde::{Deserialize, Serialize};
 pub struct WebhookEvent {
     #[serde(rename = "event")]
     pub event: Event,
-    #[serde(rename = "request_id", deserialize_with = "Option::deserialize")]
-    pub request_id: Option<String>,
+    #[serde(rename = "request_id")]
+    pub request_id: String,
+    /// Set for an item of `POST /v1/batch`.
     #[serde(rename = "batch_id", deserialize_with = "Option::deserialize")]
     pub batch_id: Option<String>,
     /// The call's own HTTP status.
     #[serde(rename = "status")]
-    pub status: i32,
+    pub status: i64,
     /// The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms).
     #[serde(rename = "headers")]
     pub headers: std::collections::HashMap<String, String>,
-    #[serde(rename = "result_url", deserialize_with = "Option::deserialize")]
-    pub result_url: Option<String>,
+    #[serde(rename = "result_url")]
+    pub result_url: String,
     /// Unix time.
     #[serde(rename = "result_expires_at")]
-    pub result_expires_at: i32,
-    #[serde(rename = "body_size", deserialize_with = "Option::deserialize")]
-    pub body_size: Option<i32>,
+    pub result_expires_at: i64,
+    #[serde(rename = "body_size")]
+    pub body_size: i64,
+    /// The call's body: parsed JSON for a JSON response, else text; null when omitted.
     #[serde(rename = "body", deserialize_with = "Option::deserialize")]
     pub body: Option<serde_json::Value>,
     /// Present (true) when the body was over 1 MB: fetch `result_url`.
     #[serde(rename = "body_omitted", skip_serializing_if = "Option::is_none")]
     pub body_omitted: Option<bool>,
-    #[serde(rename = "attempt", deserialize_with = "Option::deserialize")]
-    pub attempt: Option<i32>,
+    #[serde(rename = "attempt")]
+    pub attempt: i64,
     /// Unix time of this attempt.
     #[serde(rename = "sent_at")]
-    pub sent_at: i32,
+    pub sent_at: i64,
 }
 
 impl WebhookEvent {
     /// The `request.completed` webhook. Signed: `X-ScrapeBadger-Signature` is `sha256=` + hex HMAC-SHA256 of the raw body with the account's webhook secret (`GET /v1/account/webhook-secret`). Deliveries can repeat: deduplicate on `request_id`.
-    pub fn new(event: Event, request_id: Option<String>, batch_id: Option<String>, status: i32, headers: std::collections::HashMap<String, String>, result_url: Option<String>, result_expires_at: i32, body_size: Option<i32>, body: Option<serde_json::Value>, attempt: Option<i32>, sent_at: i32) -> WebhookEvent {
+    pub fn new(event: Event, request_id: String, batch_id: Option<String>, status: i64, headers: std::collections::HashMap<String, String>, result_url: String, result_expires_at: i64, body_size: i64, body: Option<serde_json::Value>, attempt: i64, sent_at: i64) -> WebhookEvent {
         WebhookEvent {
             event,
             request_id,

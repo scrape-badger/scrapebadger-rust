@@ -19,15 +19,15 @@ pub struct ReplyBehavior {
     #[serde(rename = "average_days_to_reply")]
     pub average_days_to_reply: f64,
     #[serde(rename = "negative_reviews_count")]
-    pub negative_reviews_count: i32,
+    pub negative_reviews_count: i64,
     #[serde(rename = "negative_reviews_with_replies_count")]
-    pub negative_reviews_with_replies_count: i32,
+    pub negative_reviews_with_replies_count: i64,
     #[serde(rename = "last_reply_to_negative_review_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub last_reply_to_negative_review_at: Option<Option<String>>,
 }
 
 impl ReplyBehavior {
-    pub fn new(reply_percentage: f64, average_days_to_reply: f64, negative_reviews_count: i32, negative_reviews_with_replies_count: i32) -> ReplyBehavior {
+    pub fn new(reply_percentage: f64, average_days_to_reply: f64, negative_reviews_count: i64, negative_reviews_with_replies_count: i64) -> ReplyBehavior {
         ReplyBehavior {
             reply_percentage,
             average_days_to_reply,

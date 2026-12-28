@@ -16,6 +16,7 @@ pub struct ExtractRule {
     /// CSS or XPath selector.
     #[serde(rename = "selector")]
     pub selector: String,
+    /// Selector language; inferred from the selector when unset.
     #[serde(rename = "type", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<Option<Type>>,
     /// Return every match as a list, not just the first.
@@ -36,7 +37,7 @@ impl ExtractRule {
         }
     }
 }
-/// 
+/// Selector language; inferred from the selector when unset.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Type {
     #[serde(rename = "css")]

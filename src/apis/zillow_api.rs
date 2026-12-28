@@ -86,7 +86,7 @@ pub enum ZillowZillowScraperHealthCheckHeadError {
 
 
 /// Get a Zillow professional's profile and their active listings.
-pub async fn zillow_get_agent_profile_listings(configuration: &configuration::Configuration, username: Option<&str>, url: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowGetAgentProfileListingsError>> {
+pub async fn zillow_get_agent_profile_listings(configuration: &configuration::Configuration, username: Option<&str>, url: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowGetAgentProfileListingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -149,7 +149,7 @@ pub async fn zillow_get_agent_profile_listings(configuration: &configuration::Co
 }
 
 /// Get a Zillow apartment community with per-unit pricing and availability.  Multi-unit rentals are served on `/apartments/...` and `/b/...` pages, which `/property` cannot read — pass a `home_type=BUILDING` search result's `detail_url` here instead.
-pub async fn zillow_get_multifamily_building(configuration: &configuration::Configuration, url: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowGetMultifamilyBuildingError>> {
+pub async fn zillow_get_multifamily_building(configuration: &configuration::Configuration, url: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowGetMultifamilyBuildingError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -207,7 +207,7 @@ pub async fn zillow_get_multifamily_building(configuration: &configuration::Conf
 }
 
 /// Get a single Zillow property's full detail by zpid.
-pub async fn zillow_get_property_detail(configuration: &configuration::Configuration, zpid: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowGetPropertyDetailError>> {
+pub async fn zillow_get_property_detail(configuration: &configuration::Configuration, zpid: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowGetPropertyDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -264,7 +264,7 @@ pub async fn zillow_get_property_detail(configuration: &configuration::Configura
 }
 
 /// Get a single Zillow property's full detail by its homedetails URL.
-pub async fn zillow_get_property_detail_by_url(configuration: &configuration::Configuration, url: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowGetPropertyDetailByUrlError>> {
+pub async fn zillow_get_property_detail_by_url(configuration: &configuration::Configuration, url: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowGetPropertyDetailByUrlError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -322,7 +322,7 @@ pub async fn zillow_get_property_detail_by_url(configuration: &configuration::Co
 }
 
 /// List Zillow coverage regions (US + Canada).
-pub async fn zillow_list_coverage_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowListCoverageMarketsError>> {
+pub async fn zillow_list_coverage_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowListCoverageMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -379,7 +379,7 @@ pub async fn zillow_list_coverage_markets(configuration: &configuration::Configu
 }
 
 /// Resolve a search term to Zillow regions/addresses.
-pub async fn zillow_region_address_suggestions(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowRegionAddressSuggestionsError>> {
+pub async fn zillow_region_address_suggestions(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowRegionAddressSuggestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -437,7 +437,7 @@ pub async fn zillow_region_address_suggestions(configuration: &configuration::Co
 }
 
 /// Search Zillow for for-sale / for-rent / recently-sold properties.
-pub async fn zillow_search_properties(configuration: &configuration::Configuration, location: &str, status: Option<&str>, page: Option<i32>, sort: Option<&str>, price_min: Option<i32>, price_max: Option<i32>, beds_min: Option<i32>, baths_min: Option<f64>, home_type: Option<&str>, sqft_min: Option<i32>, sqft_max: Option<i32>, lot_min: Option<i32>, lot_max: Option<i32>, year_built_min: Option<i32>, year_built_max: Option<i32>, hoa_max: Option<i32>, keywords: Option<&str>, days_on: Option<&str>, north: Option<f64>, south: Option<f64>, east: Option<f64>, west: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowSearchPropertiesError>> {
+pub async fn zillow_search_properties(configuration: &configuration::Configuration, location: &str, status: Option<&str>, page: Option<i64>, sort: Option<&str>, price_min: Option<i64>, price_max: Option<i64>, beds_min: Option<i64>, baths_min: Option<f64>, home_type: Option<&str>, sqft_min: Option<i64>, sqft_max: Option<i64>, lot_min: Option<i64>, lot_max: Option<i64>, year_built_min: Option<i64>, year_built_max: Option<i64>, hoa_max: Option<i64>, keywords: Option<&str>, days_on: Option<&str>, north: Option<f64>, south: Option<f64>, east: Option<f64>, west: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ZillowSearchPropertiesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

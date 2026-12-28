@@ -150,7 +150,7 @@ pub async fn bing_bing_scraper_health_check_head(configuration: &configuration::
 }
 
 /// Bing Images — thumbnail, full-size and source URL per result.
-pub async fn bing_image_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, count: Option<i32>, safe_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingImageSearchError>> {
+pub async fn bing_image_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, count: Option<i64>, safe_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingImageSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -217,7 +217,7 @@ pub async fn bing_image_search(configuration: &configuration::Configuration, que
 }
 
 /// Supported Bing market codes. Free — costs no credits.
-pub async fn bing_list_supported_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingListSupportedMarketsError>> {
+pub async fn bing_list_supported_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingListSupportedMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -274,7 +274,7 @@ pub async fn bing_list_supported_markets(configuration: &configuration::Configur
 }
 
 /// Bing News — headline, source, published time and snippet per article.
-pub async fn bing_news_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, freshness: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingNewsSearchError>> {
+pub async fn bing_news_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, freshness: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingNewsSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -338,7 +338,7 @@ pub async fn bing_news_search(configuration: &configuration::Configuration, quer
 }
 
 /// Bing search-box query suggestions.
-pub async fn bing_search_suggestions(configuration: &configuration::Configuration, query: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingSearchSuggestionsError>> {
+pub async fn bing_search_suggestions(configuration: &configuration::Configuration, query: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingSearchSuggestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -399,7 +399,7 @@ pub async fn bing_search_suggestions(configuration: &configuration::Configuratio
 }
 
 /// Bing Videos — title, thumbnail, duration, publisher and source per result.
-pub async fn bing_video_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, count: Option<i32>, safe_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingVideoSearchError>> {
+pub async fn bing_video_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, count: Option<i64>, safe_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingVideoSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -466,7 +466,7 @@ pub async fn bing_video_search(configuration: &configuration::Configuration, que
 }
 
 /// Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its `block` on the page (top, middle, bottom or right). `total_results` is null when Bing shows no result count.
-pub async fn bing_web_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, count: Option<i32>, offset: Option<i32>, safe_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingWebSearchError>> {
+pub async fn bing_web_search(configuration: &configuration::Configuration, query: &str, market: Option<&str>, count: Option<i64>, offset: Option<i64>, safe_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<BingWebSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

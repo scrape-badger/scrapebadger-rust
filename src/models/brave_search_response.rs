@@ -22,7 +22,7 @@ pub struct BraveSearchResponse {
     #[serde(rename = "safe_search")]
     pub safe_search: String,
     #[serde(rename = "result_count")]
-    pub result_count: i32,
+    pub result_count: i64,
     #[serde(rename = "results")]
     pub results: Vec<models::BraveResult>,
     /// How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`.
@@ -36,11 +36,11 @@ pub struct BraveSearchResponse {
     #[serde(rename = "fetched_utc")]
     pub fetched_utc: f64,
     #[serde(rename = "page")]
-    pub page: i32,
+    pub page: i64,
     #[serde(rename = "has_next")]
     pub has_next: bool,
     #[serde(rename = "next_page", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub next_page: Option<Option<Box<models::NextPage>>>,
+    pub next_page: Option<Option<i64>>,
     #[serde(rename = "faq", skip_serializing_if = "Option::is_none")]
     pub faq: Option<Vec<std::collections::HashMap<String, serde_json::Value>>>,
     #[serde(rename = "discussions", skip_serializing_if = "Option::is_none")]
@@ -58,7 +58,7 @@ pub struct BraveSearchResponse {
 }
 
 impl BraveSearchResponse {
-    pub fn new(query: String, country: String, ui_language: String, safe_search: String, result_count: i32, results: Vec<models::BraveResult>, query_info: std::collections::HashMap<String, serde_json::Value>, source_url: String, fetched_at: String, fetched_utc: f64, page: i32, has_next: bool) -> BraveSearchResponse {
+    pub fn new(query: String, country: String, ui_language: String, safe_search: String, result_count: i64, results: Vec<models::BraveResult>, query_info: std::collections::HashMap<String, serde_json::Value>, source_url: String, fetched_at: String, fetched_utc: f64, page: i64, has_next: bool) -> BraveSearchResponse {
         BraveSearchResponse {
             query,
             country,

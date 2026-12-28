@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct YelpBusiness {
     /// 1-based place in Yelp's organic order across pages (page 2 starts at 11): Yelp's own number where it numbers the results; services searches are unnumbered and keep Yelp's order. For ads, the slot order.
     #[serde(rename = "position")]
-    pub position: i32,
+    pub position: i64,
     #[serde(rename = "is_ad")]
     pub is_ad: bool,
     /// Yelp encrypted business ID.
@@ -32,25 +32,29 @@ pub struct YelpBusiness {
     #[serde(rename = "rating", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub rating: Option<Option<f64>>,
     #[serde(rename = "review_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub review_count: Option<Option<i32>>,
+    pub review_count: Option<Option<i64>>,
+    /// Price symbols as shown, e.g. $$.
     #[serde(rename = "price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub price: Option<Option<String>>,
     #[serde(rename = "price_level", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub price_level: Option<Option<i32>>,
+    pub price_level: Option<Option<i64>>,
     #[serde(rename = "categories", skip_serializing_if = "Option::is_none")]
     pub categories: Option<Vec<models::YelpCategory>>,
     #[serde(rename = "neighborhoods", skip_serializing_if = "Option::is_none")]
     pub neighborhoods: Option<Vec<String>>,
+    /// Street line as shown on the card.
     #[serde(rename = "address", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub address: Option<Option<String>>,
     #[serde(rename = "city", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub city: Option<Option<String>>,
+    /// Shown on sponsored cards only.
     #[serde(rename = "phone", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub phone: Option<Option<String>>,
     #[serde(rename = "timezone", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub timezone: Option<Option<String>>,
     #[serde(rename = "opening_hours", skip_serializing_if = "Option::is_none")]
     pub opening_hours: Option<Vec<models::YelpHours>>,
+    /// Short excerpt, not a full review.
     #[serde(rename = "snippet", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub snippet: Option<Option<String>>,
     #[serde(rename = "snippet_type", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -69,13 +73,14 @@ pub struct YelpBusiness {
     pub is_yelp_guaranteed: Option<Option<bool>>,
     #[serde(rename = "has_verified_license", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub has_verified_license: Option<Option<bool>>,
+    /// Ads only: Yelp's ad slot.
     #[serde(rename = "ad_placement", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub ad_placement: Option<Option<String>>,
 }
 
 impl YelpBusiness {
     /// A business card as ranked on the search page; nullable fields are absent from some cards.
-    pub fn new(position: i32, is_ad: bool, id: String, alias: String, name: String, url: String) -> YelpBusiness {
+    pub fn new(position: i64, is_ad: bool, id: String, alias: String, name: String, url: String) -> YelpBusiness {
         YelpBusiness {
             position,
             is_ad,

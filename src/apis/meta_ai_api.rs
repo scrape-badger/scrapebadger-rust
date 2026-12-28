@@ -54,7 +54,7 @@ pub enum MetaAiMetaAiScraperHealthCheckHeadError {
 
 
 /// Send a prompt to meta.ai and get the answer (anonymous, no Meta account).
-pub async fn meta_ai_ask_meta_ai_a_question(configuration: &configuration::Configuration, prompt: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<MetaAiAskMetaAiAQuestionError>> {
+pub async fn meta_ai_ask_meta_ai_a_question(configuration: &configuration::Configuration, prompt: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<MetaAiAskMetaAiAQuestionError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -115,7 +115,7 @@ pub async fn meta_ai_ask_meta_ai_a_question(configuration: &configuration::Confi
 }
 
 /// POST form of `/ask`, for prompts too long for a query string.
-pub async fn meta_ai_ask_meta_ai_a_question_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<MetaAiAskMetaAiAQuestionPostError>> {
+pub async fn meta_ai_ask_meta_ai_a_question_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<MetaAiAskMetaAiAQuestionPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -172,7 +172,7 @@ pub async fn meta_ai_ask_meta_ai_a_question_post(configuration: &configuration::
 }
 
 /// Assistant modes meta.ai currently serves to an anonymous visitor.
-pub async fn meta_ai_list_meta_ai_assistant_modes(configuration: &configuration::Configuration, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<MetaAiListMetaAiAssistantModesError>> {
+pub async fn meta_ai_list_meta_ai_assistant_modes(configuration: &configuration::Configuration, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<MetaAiListMetaAiAssistantModesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

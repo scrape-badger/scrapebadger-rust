@@ -36,11 +36,11 @@ pub struct AllegroReview {
     #[serde(rename = "flags")]
     pub flags: Vec<String>,
     #[serde(rename = "helpful", deserialize_with = "Option::deserialize")]
-    pub helpful: Option<i32>,
+    pub helpful: Option<i64>,
 }
 
 impl AllegroReview {
-    pub fn new(rating: f64, body: String, published_at: String, published_utc: f64, id: String, source: String, seller: String, language: String, pros: String, cons: String, flags: Vec<String>, helpful: Option<i32>) -> AllegroReview {
+    pub fn new(rating: f64, body: String, published_at: String, published_utc: f64, id: String, source: String, seller: String, language: String, pros: String, cons: String, flags: Vec<String>, helpful: Option<i64>) -> AllegroReview {
         AllegroReview {
             rating,
             body,

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**product_id** | **i32** |  | 
+**product_id** | **i64** |  | 
 **product_price** | Option<[**models::Price**](Price.md)> |  | [optional]
 **is_in_stock** | **bool** |  | 
 **variants** | Option<[**Vec<models::Variant>**](Variant.md)> |  | [optional]

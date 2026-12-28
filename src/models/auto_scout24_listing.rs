@@ -19,7 +19,7 @@ pub struct AutoScout24Listing {
     #[serde(rename = "cross_reference_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub cross_reference_id: Option<Option<String>>,
     #[serde(rename = "position")]
-    pub position: i32,
+    pub position: i64,
     #[serde(rename = "title")]
     pub title: String,
     #[serde(rename = "url")]
@@ -35,7 +35,7 @@ pub struct AutoScout24Listing {
     #[serde(rename = "price_formatted", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub price_formatted: Option<Option<String>>,
     #[serde(rename = "price_evaluation", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub price_evaluation: Option<Option<i32>>,
+    pub price_evaluation: Option<Option<i64>>,
     #[serde(rename = "price_evaluation_enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub price_evaluation_enabled: Option<Option<bool>>,
     #[serde(rename = "price_details", skip_serializing_if = "Option::is_none")]
@@ -53,7 +53,7 @@ pub struct AutoScout24Listing {
     #[serde(rename = "model", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub model: Option<Option<String>>,
     #[serde(rename = "model_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub model_id: Option<Option<i32>>,
+    pub model_id: Option<Option<i64>>,
     #[serde(rename = "model_group", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub model_group: Option<Option<String>>,
     #[serde(rename = "variant", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -75,19 +75,20 @@ pub struct AutoScout24Listing {
     #[serde(rename = "transmission", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub transmission: Option<Option<String>>,
     #[serde(rename = "mileage_km", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub mileage_km: Option<Option<i32>>,
+    pub mileage_km: Option<Option<i64>>,
+    /// Month precision, YYYY-MM; no invented day.
     #[serde(rename = "first_registration", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub first_registration: Option<Option<String>>,
     #[serde(rename = "registration_year", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub registration_year: Option<Option<i32>>,
+    pub registration_year: Option<Option<i64>>,
     #[serde(rename = "registration_month", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub registration_month: Option<Option<i32>>,
+    pub registration_month: Option<Option<i64>>,
     #[serde(rename = "power_kw", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub power_kw: Option<Option<f64>>,
     #[serde(rename = "power_hp", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub power_hp: Option<Option<f64>>,
     #[serde(rename = "displacement_cc", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub displacement_cc: Option<Option<i32>>,
+    pub displacement_cc: Option<Option<i64>>,
     #[serde(rename = "is_damaged", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub is_damaged: Option<Option<bool>>,
     #[serde(rename = "available_now", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -97,7 +98,7 @@ pub struct AutoScout24Listing {
     #[serde(rename = "available_utc", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub available_utc: Option<Option<f64>>,
     #[serde(rename = "availability_in_days", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub availability_in_days: Option<Option<i32>>,
+    pub availability_in_days: Option<Option<i64>>,
     #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
     pub location: Option<std::collections::HashMap<String, serde_json::Value>>,
     #[serde(rename = "seller", skip_serializing_if = "Option::is_none")]
@@ -105,7 +106,7 @@ pub struct AutoScout24Listing {
     #[serde(rename = "rating", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub rating: Option<Option<f64>>,
     #[serde(rename = "rating_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub rating_count: Option<Option<i32>>,
+    pub rating_count: Option<Option<i64>>,
     #[serde(rename = "ratings_enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub ratings_enabled: Option<Option<bool>>,
     #[serde(rename = "leasing", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -145,7 +146,7 @@ pub struct AutoScout24Listing {
 
 impl AutoScout24Listing {
     /// Public data on a search card; nullable fields are absent from some cards.
-    pub fn new(id: String, position: i32, title: String, url: String) -> AutoScout24Listing {
+    pub fn new(id: String, position: i64, title: String, url: String) -> AutoScout24Listing {
         AutoScout24Listing {
             id,
             cross_reference_id: None,

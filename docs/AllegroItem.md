@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **seller_id** | **String** |  | 
 **super_seller** | Option<**bool**> |  | 
 **rating** | Option<**f64**> |  | 
-**rating_count** | Option<**i32**> |  | 
+**rating_count** | Option<**i64**> |  | 
 **parameters** | [**std::collections::HashMap<String, Vec<String>>**](Vec.md) |  | 
 **large_image** | Option<**String**> |  | [optional][default to ]
 **bundle_label** | Option<**String**> |  | [optional][default to ]
@@ -34,7 +34,7 @@ Name | Type | Description | Notes
 **unit_prices** | **Vec<String>** |  | 
 **badges** | [**std::collections::HashMap<String, Vec<String>>**](Vec.md) |  | 
 **popularity_tooltip** | **String** |  | 
-**position** | **i32** |  | 
+**position** | **i64** |  | 
 **images** | **Vec<String>** |  | 
 **company** | Option<**bool**> |  | 
 **seller_url** | **String** |  | 
@@ -51,7 +51,7 @@ Name | Type | Description | Notes
 **price_with_delivery** | Option<**String**> |  | 
 **delivery** | **String** |  | 
 **popularity** | **String** |  | 
-**offer_count** | Option<**i32**> |  | 
+**offer_count** | Option<**i64**> |  | 
 **sponsored** | **bool** |  | 
 **promoted** | **bool** |  | 
 

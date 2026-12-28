@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**one** | **i32** |  | 
-**two** | **i32** |  | 
-**three** | **i32** |  | 
-**four** | **i32** |  | 
-**five** | **i32** |  | 
+**one** | **i64** |  | 
+**two** | **i64** |  | 
+**three** | **i64** |  | 
+**four** | **i64** |  | 
+**five** | **i64** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

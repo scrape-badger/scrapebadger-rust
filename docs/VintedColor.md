@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **i32** |  | 
+**id** | **i64** |  | 
 **title** | **String** |  | 
 **hex** | **String** |  | 
 **code** | **String** |  | 

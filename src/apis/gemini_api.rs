@@ -61,7 +61,7 @@ pub enum GeminiMeasureABrandSVisibilityInAGeminiAnswerPostError {
 
 
 /// Send a prompt to Gemini and get the answer plus the web sources it cited.
-pub async fn gemini_ask_gemini_a_question(configuration: &configuration::Configuration, prompt: &str, country: Option<&str>, web_search: Option<&str>, image_url: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GeminiAskGeminiAQuestionError>> {
+pub async fn gemini_ask_gemini_a_question(configuration: &configuration::Configuration, prompt: &str, country: Option<&str>, web_search: Option<&str>, image_url: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GeminiAskGeminiAQuestionError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -128,7 +128,7 @@ pub async fn gemini_ask_gemini_a_question(configuration: &configuration::Configu
 }
 
 /// POST form of `/ask`, for prompts too long for a query string.
-pub async fn gemini_ask_gemini_a_question_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GeminiAskGeminiAQuestionPostError>> {
+pub async fn gemini_ask_gemini_a_question_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GeminiAskGeminiAQuestionPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -257,7 +257,7 @@ pub async fn gemini_gemini_scraper_health_check_head(configuration: &configurati
 }
 
 /// Ask Gemini, then report whether the brand is mentioned, cited and how prominently.
-pub async fn gemini_measure_a_brand_s_visibility_in_a_gemini_answer(configuration: &configuration::Configuration, prompt: &str, brand: &str, domain: Option<&str>, aliases: Option<&str>, competitors: Option<&str>, country: Option<&str>, web_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GeminiMeasureABrandSVisibilityInAGeminiAnswerError>> {
+pub async fn gemini_measure_a_brand_s_visibility_in_a_gemini_answer(configuration: &configuration::Configuration, prompt: &str, brand: &str, domain: Option<&str>, aliases: Option<&str>, competitors: Option<&str>, country: Option<&str>, web_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GeminiMeasureABrandSVisibilityInAGeminiAnswerError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -331,7 +331,7 @@ pub async fn gemini_measure_a_brand_s_visibility_in_a_gemini_answer(configuratio
 }
 
 /// POST form, for longer prompts and larger competitor sets.
-pub async fn gemini_measure_a_brand_s_visibility_in_a_gemini_answer_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GeminiMeasureABrandSVisibilityInAGeminiAnswerPostError>> {
+pub async fn gemini_measure_a_brand_s_visibility_in_a_gemini_answer_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GeminiMeasureABrandSVisibilityInAGeminiAnswerPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

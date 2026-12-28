@@ -18,11 +18,11 @@ pub struct Language {
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "review_count")]
-    pub review_count: i32,
+    pub review_count: i64,
 }
 
 impl Language {
-    pub fn new(code: String, name: String, review_count: i32) -> Language {
+    pub fn new(code: String, name: String, review_count: i64) -> Language {
         Language {
             code,
             name,

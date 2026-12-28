@@ -19,6 +19,7 @@ pub struct YelpResolvedLocation {
     pub state: Option<Option<String>>,
     #[serde(rename = "country", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub country: Option<Option<String>>,
+    /// Search centre, not a business.
     #[serde(rename = "latitude", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub latitude: Option<Option<f64>>,
     #[serde(rename = "longitude", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

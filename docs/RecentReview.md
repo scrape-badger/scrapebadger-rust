@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
-**rating** | **i32** |  | 
+**rating** | **i64** |  | 
 **text** | **String** |  | 
 **published_at** | Option<**String**> |  | [optional]
 **consumer_name** | **String** |  | 

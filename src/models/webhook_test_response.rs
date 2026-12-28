@@ -16,11 +16,13 @@ use serde::{Deserialize, Serialize};
 pub struct WebhookTestResponse {
     #[serde(rename = "success")]
     pub success: bool,
+    /// HTTP status code from the webhook URL
     #[serde(rename = "status_code", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub status_code: Option<Option<i32>>,
+    pub status_code: Option<Option<i64>>,
     /// Round-trip time in milliseconds
     #[serde(rename = "response_time_ms")]
     pub response_time_ms: f64,
+    /// Error message if delivery failed
     #[serde(rename = "error", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub error: Option<Option<String>>,
 }

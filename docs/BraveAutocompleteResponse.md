@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **query** | **String** |  | 
 **country** | **String** |  | 
 **suggestions** | [**Vec<models::BraveSuggestion>**](BraveSuggestion.md) |  | 
-**result_count** | **i32** |  | 
+**result_count** | **i64** |  | 
 **source_url** | **String** |  | 
 **fetched_at** | **String** |  | 
 **fetched_utc** | **f64** |  | 

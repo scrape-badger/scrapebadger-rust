@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **languages** | **String** |  | 
-**stars** | **Vec<i32>** |  | 
+**stars** | **Vec<i64>** |  | 
 **date** | Option<**String**> |  | [optional]
 **sort** | **String** |  | 
 **verified** | **bool** |  | 

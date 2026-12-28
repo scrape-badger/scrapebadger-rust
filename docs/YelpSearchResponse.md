@@ -10,12 +10,12 @@ Name | Type | Description | Notes
 **location_resolved** | [**models::YelpResolvedLocation**](YelpResolvedLocation.md) |  | 
 **did_you_mean** | Option<**String**> |  | [optional]
 **query_matched** | **bool** | False when Yelp could not place the query; results are then Yelp's broader ranking for the location, as Yelp shows them. | 
-**total_results** | **i32** | Yelp's reported total; at most 110 are browsable. | 
-**page** | **i32** |  | 
-**page_size** | **i32** |  | 
-**total_pages** | **i32** |  | 
+**total_results** | **i64** | Yelp's reported total; at most 110 are browsable. | 
+**page** | **i64** |  | 
+**page_size** | **i64** |  | 
+**total_pages** | **i64** |  | 
 **has_next_page** | **bool** |  | 
-**next_page** | Option<**i32**> |  | [optional]
+**next_page** | Option<**i64**> |  | [optional]
 **results** | [**Vec<models::YelpBusiness>**](YelpBusiness.md) |  | 
 **ads** | [**Vec<models::YelpBusiness>**](YelpBusiness.md) |  | 
 **filters** | [**std::collections::HashMap<String, models::YelpFilterGroup>**](YelpFilterGroup.md) |  | 

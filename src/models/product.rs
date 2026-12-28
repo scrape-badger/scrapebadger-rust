@@ -14,49 +14,49 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Product {
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: i64,
     #[serde(rename = "name")]
     pub name: String,
-    #[serde(rename = "productCode", skip_serializing_if = "Option::is_none")]
-    pub product_code: Option<Box<models::Productcode>>,
-    #[serde(rename = "brandName", skip_serializing_if = "Option::is_none")]
-    pub brand_name: Option<Box<models::Brandname>>,
-    #[serde(rename = "brandId", skip_serializing_if = "Option::is_none")]
-    pub brand_id: Option<Box<models::Brandid>>,
-    #[serde(rename = "colour", skip_serializing_if = "Option::is_none")]
-    pub colour: Option<Box<models::Colour>>,
-    #[serde(rename = "colourWayId", skip_serializing_if = "Option::is_none")]
-    pub colour_way_id: Option<Box<models::Colourwayid>>,
-    #[serde(rename = "price", skip_serializing_if = "Option::is_none")]
-    pub price: Option<Box<models::ProductPrice>>,
+    #[serde(rename = "productCode", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub product_code: Option<Option<serde_json::Value>>,
+    #[serde(rename = "brandName", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub brand_name: Option<Option<String>>,
+    #[serde(rename = "brandId", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub brand_id: Option<Option<i64>>,
+    #[serde(rename = "colour", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub colour: Option<Option<String>>,
+    #[serde(rename = "colourWayId", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub colour_way_id: Option<Option<i64>>,
+    #[serde(rename = "price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub price: Option<Option<models::Price>>,
     #[serde(rename = "url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub url: Option<Option<Box<models::Url>>>,
-    #[serde(rename = "imageUrl", skip_serializing_if = "Option::is_none")]
-    pub image_url: Option<Box<models::Imageurl>>,
+    pub url: Option<Option<String>>,
+    #[serde(rename = "imageUrl", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub image_url: Option<Option<String>>,
     #[serde(rename = "additionalImageUrls", skip_serializing_if = "Option::is_none")]
     pub additional_image_urls: Option<Vec<String>>,
     #[serde(rename = "images", skip_serializing_if = "Option::is_none")]
     pub images: Option<Vec<std::collections::HashMap<String, serde_json::Value>>>,
     #[serde(rename = "variants", skip_serializing_if = "Option::is_none")]
     pub variants: Option<Vec<models::Variant>>,
-    #[serde(rename = "isSellingFast", skip_serializing_if = "Option::is_none")]
-    pub is_selling_fast: Option<Box<models::Issellingfast>>,
-    #[serde(rename = "isRestockingSoon", skip_serializing_if = "Option::is_none")]
-    pub is_restocking_soon: Option<Box<models::Isrestockingsoon>>,
-    #[serde(rename = "isInStock", skip_serializing_if = "Option::is_none")]
-    pub is_in_stock: Option<Box<models::Isinstock>>,
-    #[serde(rename = "gender", skip_serializing_if = "Option::is_none")]
-    pub gender: Option<Box<models::Gender>>,
-    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
-    pub description: Option<Box<models::Description1>>,
-    #[serde(rename = "ratings", skip_serializing_if = "Option::is_none")]
-    pub ratings: Option<Box<models::Ratings>>,
+    #[serde(rename = "isSellingFast", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub is_selling_fast: Option<Option<bool>>,
+    #[serde(rename = "isRestockingSoon", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub is_restocking_soon: Option<Option<bool>>,
+    #[serde(rename = "isInStock", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub is_in_stock: Option<Option<bool>>,
+    #[serde(rename = "gender", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub gender: Option<Option<String>>,
+    #[serde(rename = "description", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub description: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "ratings", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub ratings: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
     #[serde(rename = "breadcrumbs", skip_serializing_if = "Option::is_none")]
     pub breadcrumbs: Option<Vec<std::collections::HashMap<String, serde_json::Value>>>,
 }
 
 impl Product {
-    pub fn new(id: i32, name: String) -> Product {
+    pub fn new(id: i64, name: String) -> Product {
         Product {
             id,
             name,

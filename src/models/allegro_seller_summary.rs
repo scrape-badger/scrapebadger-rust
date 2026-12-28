@@ -24,27 +24,27 @@ pub struct AllegroSellerSummary {
     #[serde(rename = "super_seller", deserialize_with = "Option::deserialize")]
     pub super_seller: Option<bool>,
     #[serde(rename = "recommended")]
-    pub recommended: i32,
+    pub recommended: i64,
     #[serde(rename = "not_recommended")]
-    pub not_recommended: i32,
+    pub not_recommended: i64,
     #[serde(rename = "unique_recommended")]
-    pub unique_recommended: i32,
+    pub unique_recommended: i64,
     #[serde(rename = "unique_not_recommended")]
-    pub unique_not_recommended: i32,
+    pub unique_not_recommended: i64,
     #[serde(rename = "recommended_percent", deserialize_with = "Option::deserialize")]
     pub recommended_percent: Option<f64>,
     #[serde(rename = "received")]
-    pub received: i32,
+    pub received: i64,
     #[serde(rename = "removed")]
-    pub removed: i32,
+    pub removed: i64,
     #[serde(rename = "removed_by_admin", deserialize_with = "Option::deserialize")]
-    pub removed_by_admin: Option<i32>,
+    pub removed_by_admin: Option<i64>,
     #[serde(rename = "removed_by_buyer", deserialize_with = "Option::deserialize")]
-    pub removed_by_buyer: Option<i32>,
+    pub removed_by_buyer: Option<i64>,
     #[serde(rename = "removed_after_compensation", deserialize_with = "Option::deserialize")]
-    pub removed_after_compensation: Option<i32>,
+    pub removed_after_compensation: Option<i64>,
     #[serde(rename = "excluded")]
-    pub excluded: i32,
+    pub excluded: i64,
     #[serde(rename = "created_at", deserialize_with = "Option::deserialize")]
     pub created_at: Option<String>,
     #[serde(rename = "created_utc", deserialize_with = "Option::deserialize")]
@@ -52,7 +52,7 @@ pub struct AllegroSellerSummary {
 }
 
 impl AllegroSellerSummary {
-    pub fn new(market: String, seller_id: String, login: String, company: Option<bool>, super_seller: Option<bool>, recommended: i32, not_recommended: i32, unique_recommended: i32, unique_not_recommended: i32, recommended_percent: Option<f64>, received: i32, removed: i32, removed_by_admin: Option<i32>, removed_by_buyer: Option<i32>, removed_after_compensation: Option<i32>, excluded: i32, created_at: Option<String>, created_utc: Option<f64>) -> AllegroSellerSummary {
+    pub fn new(market: String, seller_id: String, login: String, company: Option<bool>, super_seller: Option<bool>, recommended: i64, not_recommended: i64, unique_recommended: i64, unique_not_recommended: i64, recommended_percent: Option<f64>, received: i64, removed: i64, removed_by_admin: Option<i64>, removed_by_buyer: Option<i64>, removed_after_compensation: Option<i64>, excluded: i64, created_at: Option<String>, created_utc: Option<f64>) -> AllegroSellerSummary {
         AllegroSellerSummary {
             market,
             seller_id,

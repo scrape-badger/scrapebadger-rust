@@ -14,19 +14,19 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Variant {
     #[serde(rename = "variantId", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub variant_id: Option<Option<i32>>,
+    pub variant_id: Option<Option<i64>>,
     #[serde(rename = "id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub id: Option<Option<i32>>,
+    pub id: Option<Option<i64>>,
     #[serde(rename = "size", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub size: Option<Option<String>>,
     #[serde(rename = "brandSize", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub brand_size: Option<Option<String>>,
     #[serde(rename = "sizeId", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub size_id: Option<Option<i32>>,
+    pub size_id: Option<Option<i64>>,
     #[serde(rename = "colour", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub colour: Option<Option<String>>,
     #[serde(rename = "colourWayId", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub colour_way_id: Option<Option<i32>>,
+    pub colour_way_id: Option<Option<i64>>,
     #[serde(rename = "sku", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sku: Option<Option<String>>,
     #[serde(rename = "isAvailable", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

@@ -23,7 +23,7 @@ pub struct BillingLogResponse {
     #[serde(rename = "billed_at")]
     pub billed_at: String,
     #[serde(rename = "num_accounts")]
-    pub num_accounts: i32,
+    pub num_accounts: i64,
     #[serde(rename = "credits_deducted")]
     pub credits_deducted: f64,
     #[serde(rename = "tier_label")]
@@ -34,7 +34,7 @@ pub struct BillingLogResponse {
 
 impl BillingLogResponse {
     /// Billing activity log entry.
-    pub fn new(id: String, monitor_id: String, monitor_name: String, billed_at: String, num_accounts: i32, credits_deducted: f64, tier_label: String, rate_applied: f64) -> BillingLogResponse {
+    pub fn new(id: String, monitor_id: String, monitor_name: String, billed_at: String, num_accounts: i64, credits_deducted: f64, tier_label: String, rate_applied: f64) -> BillingLogResponse {
         BillingLogResponse {
             id,
             monitor_id,

@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **market** | **String** |  | 
-**total_results** | **i32** |  | 
-**total_pages** | **i32** |  | 
-**page** | **i32** |  | 
-**next_page** | Option<**i32**> |  | 
+**total_results** | **i64** |  | 
+**total_pages** | **i64** |  | 
+**page** | **i64** |  | 
+**next_page** | Option<**i64**> |  | 
 **seller_id** | **String** |  | 
 **ratings** | [**Vec<models::AllegroRating>**](AllegroRating.md) |  | 
 

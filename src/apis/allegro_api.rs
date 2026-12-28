@@ -113,7 +113,7 @@ pub enum AllegroSearchOffersError {
 
 
 /// List offers using the category slug from an Allegro category URL. 5 credits. Empty lists are free.
-pub async fn allegro_browse_category(configuration: &configuration::Configuration, category: &str, market: Option<&str>, page: Option<i32>, sort: Option<&str>, min_price: Option<&str>, max_price: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroPage, Error<AllegroBrowseCategoryError>> {
+pub async fn allegro_browse_category(configuration: &configuration::Configuration, category: &str, market: Option<&str>, page: Option<i64>, sort: Option<&str>, min_price: Option<&str>, max_price: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroPage, Error<AllegroBrowseCategoryError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -185,7 +185,7 @@ pub async fn allegro_browse_category(configuration: &configuration::Configuratio
 }
 
 /// Look up a numeric offer ID for specifications, stock, price, images and seller information. 10 credits.
-pub async fn allegro_get_offer(configuration: &configuration::Configuration, offer_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroDetail, Error<AllegroGetOfferError>> {
+pub async fn allegro_get_offer(configuration: &configuration::Configuration, offer_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroDetail, Error<AllegroGetOfferError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -245,7 +245,7 @@ pub async fn allegro_get_offer(configuration: &configuration::Configuration, off
 }
 
 /// Compare competing offers using the complete product slug ending in its UUID. 5 credits. Empty lists are free.
-pub async fn allegro_get_product_offers(configuration: &configuration::Configuration, product: &str, market: Option<&str>, page: Option<i32>, sort: Option<&str>, min_price: Option<&str>, max_price: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroPage, Error<AllegroGetProductOffersError>> {
+pub async fn allegro_get_product_offers(configuration: &configuration::Configuration, product: &str, market: Option<&str>, page: Option<i64>, sort: Option<&str>, min_price: Option<&str>, max_price: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroPage, Error<AllegroGetProductOffersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -317,7 +317,7 @@ pub async fn allegro_get_product_offers(configuration: &configuration::Configura
 }
 
 /// Read the sample of product reviews shown on an offer page. This is not a full review history. 5 credits. Empty lists are free.
-pub async fn allegro_get_product_reviews(configuration: &configuration::Configuration, offer_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroReviews, Error<AllegroGetProductReviewsError>> {
+pub async fn allegro_get_product_reviews(configuration: &configuration::Configuration, offer_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroReviews, Error<AllegroGetProductReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -377,7 +377,7 @@ pub async fn allegro_get_product_reviews(configuration: &configuration::Configur
 }
 
 /// Resolve the offer selected by Allegro for this product and market. 5 credits. A missing offer returns 404 at no charge.
-pub async fn allegro_get_representative_offer(configuration: &configuration::Configuration, product_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroRepresentativeOffer, Error<AllegroGetRepresentativeOfferError>> {
+pub async fn allegro_get_representative_offer(configuration: &configuration::Configuration, product_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroRepresentativeOffer, Error<AllegroGetRepresentativeOfferError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -437,7 +437,7 @@ pub async fn allegro_get_representative_offer(configuration: &configuration::Con
 }
 
 /// Browse the inventory of a seller by their Allegro login. 5 credits. Empty lists are free.
-pub async fn allegro_get_seller_offers(configuration: &configuration::Configuration, login: &str, market: Option<&str>, page: Option<i32>, sort: Option<&str>, min_price: Option<&str>, max_price: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroPage, Error<AllegroGetSellerOffersError>> {
+pub async fn allegro_get_seller_offers(configuration: &configuration::Configuration, login: &str, market: Option<&str>, page: Option<i64>, sort: Option<&str>, min_price: Option<&str>, max_price: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroPage, Error<AllegroGetSellerOffersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -509,7 +509,7 @@ pub async fn allegro_get_seller_offers(configuration: &configuration::Configurat
 }
 
 /// Get the public shop name, numeric seller ID and localized navigation tabs by seller login. 5 credits.
-pub async fn allegro_get_seller_shop(configuration: &configuration::Configuration, login: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroShop, Error<AllegroGetSellerShopError>> {
+pub async fn allegro_get_seller_shop(configuration: &configuration::Configuration, login: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroShop, Error<AllegroGetSellerShopError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -569,7 +569,7 @@ pub async fn allegro_get_seller_shop(configuration: &configuration::Configuratio
 }
 
 /// Get a seller's numeric ID, feedback totals and account creation date by login. 5 credits.
-pub async fn allegro_get_seller_summary(configuration: &configuration::Configuration, login: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroSellerSummary, Error<AllegroGetSellerSummaryError>> {
+pub async fn allegro_get_seller_summary(configuration: &configuration::Configuration, login: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroSellerSummary, Error<AllegroGetSellerSummaryError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -629,7 +629,7 @@ pub async fn allegro_get_seller_summary(configuration: &configuration::Configura
 }
 
 /// Complete a search phrase with suggested queries, labels and images. 2 credits. Empty lists are free.
-pub async fn allegro_get_suggestions(configuration: &configuration::Configuration, query: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroSuggestions, Error<AllegroGetSuggestionsError>> {
+pub async fn allegro_get_suggestions(configuration: &configuration::Configuration, query: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroSuggestions, Error<AllegroGetSuggestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -690,7 +690,7 @@ pub async fn allegro_get_suggestions(configuration: &configuration::Configuratio
 }
 
 /// Page through product reviews by UUID. Filter by rating or feature and sentiment. Sort by newest or most helpful. 5 credits. Empty lists are free.
-pub async fn allegro_list_product_reviews(configuration: &configuration::Configuration, product_id: &str, market: Option<&str>, page: Option<i32>, rating: Option<i32>, sort: Option<&str>, feature_id: Option<&str>, sentiment: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroOpinions, Error<AllegroListProductReviewsError>> {
+pub async fn allegro_list_product_reviews(configuration: &configuration::Configuration, product_id: &str, market: Option<&str>, page: Option<i64>, rating: Option<i64>, sort: Option<&str>, feature_id: Option<&str>, sentiment: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroOpinions, Error<AllegroListProductReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -765,7 +765,7 @@ pub async fn allegro_list_product_reviews(configuration: &configuration::Configu
 }
 
 /// Read seller feedback by numeric seller ID, including comments, reasons and rated offers. 5 credits. Empty lists are free.
-pub async fn allegro_list_seller_ratings(configuration: &configuration::Configuration, seller_id: &str, market: Option<&str>, page: Option<i32>, recommend: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroRatings, Error<AllegroListSellerRatingsError>> {
+pub async fn allegro_list_seller_ratings(configuration: &configuration::Configuration, seller_id: &str, market: Option<&str>, page: Option<i64>, recommend: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroRatings, Error<AllegroListSellerRatingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -831,7 +831,7 @@ pub async fn allegro_list_seller_ratings(configuration: &configuration::Configur
 }
 
 /// Search by keyword or EAN and compare prices, delivery, ratings and sellers. 5 credits. Empty lists are free.
-pub async fn allegro_search_offers(configuration: &configuration::Configuration, query: &str, market: Option<&str>, page: Option<i32>, sort: Option<&str>, min_price: Option<&str>, max_price: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroPage, Error<AllegroSearchOffersError>> {
+pub async fn allegro_search_offers(configuration: &configuration::Configuration, query: &str, market: Option<&str>, page: Option<i64>, sort: Option<&str>, min_price: Option<&str>, max_price: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::AllegroPage, Error<AllegroSearchOffersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

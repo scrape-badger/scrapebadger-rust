@@ -21,7 +21,7 @@ pub struct FilterRuleCreate {
     #[serde(rename = "interval_seconds")]
     pub interval_seconds: f64,
     #[serde(rename = "max_results_per_poll", skip_serializing_if = "Option::is_none")]
-    pub max_results_per_poll: Option<i32>,
+    pub max_results_per_poll: Option<i64>,
     #[serde(rename = "webhook_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub webhook_url: Option<Option<String>>,
     #[serde(rename = "webhook_secret", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

@@ -26,11 +26,11 @@ pub struct SimilarBusiness {
     #[serde(rename = "stars", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub stars: Option<Option<f64>>,
     #[serde(rename = "review_count")]
-    pub review_count: i32,
+    pub review_count: i64,
 }
 
 impl SimilarBusiness {
-    pub fn new(id: String, name: String, domain: String, review_count: i32) -> SimilarBusiness {
+    pub fn new(id: String, name: String, domain: String, review_count: i64) -> SimilarBusiness {
         SimilarBusiness {
             id,
             name,

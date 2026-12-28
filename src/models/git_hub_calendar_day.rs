@@ -16,13 +16,13 @@ pub struct GitHubCalendarDay {
     #[serde(rename = "date")]
     pub date: String,
     #[serde(rename = "count")]
-    pub count: i32,
+    pub count: i64,
     #[serde(rename = "level")]
-    pub level: i32,
+    pub level: i64,
 }
 
 impl GitHubCalendarDay {
-    pub fn new(date: String, count: i32, level: i32) -> GitHubCalendarDay {
+    pub fn new(date: String, count: i64, level: i64) -> GitHubCalendarDay {
         GitHubCalendarDay {
             date,
             count,

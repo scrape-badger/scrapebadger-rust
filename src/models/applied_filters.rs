@@ -16,7 +16,7 @@ pub struct AppliedFilters {
     #[serde(rename = "languages")]
     pub languages: String,
     #[serde(rename = "stars")]
-    pub stars: Vec<i32>,
+    pub stars: Vec<i64>,
     #[serde(rename = "date", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub date: Option<Option<String>>,
     #[serde(rename = "sort")]
@@ -32,7 +32,7 @@ pub struct AppliedFilters {
 }
 
 impl AppliedFilters {
-    pub fn new(languages: String, stars: Vec<i32>, sort: String, verified: bool, replies: bool, topics: Vec<String>) -> AppliedFilters {
+    pub fn new(languages: String, stars: Vec<i64>, sort: String, verified: bool, replies: bool, topics: Vec<String>) -> AppliedFilters {
         AppliedFilters {
             languages,
             stars,

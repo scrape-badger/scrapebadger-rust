@@ -20,7 +20,7 @@ pub struct Consumer {
     #[serde(rename = "country_code", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub country_code: Option<Option<String>>,
     #[serde(rename = "review_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub review_count: Option<Option<i32>>,
+    pub review_count: Option<Option<i64>>,
     #[serde(rename = "image_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub image_url: Option<Option<String>>,
     #[serde(rename = "is_verified")]

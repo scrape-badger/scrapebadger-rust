@@ -72,7 +72,7 @@ pub enum AsosSearchSuggestionsError {
 
 
 /// Product, live per-size stock and price, images, descriptions, reviews and breadcrumbs.
-pub async fn asos_get_product_detail(configuration: &configuration::Configuration, product_id: i32, market: Option<&str>, store: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::ProductResponse, Error<AsosGetProductDetailError>> {
+pub async fn asos_get_product_detail(configuration: &configuration::Configuration, product_id: i64, market: Option<&str>, store: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::ProductResponse, Error<AsosGetProductDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -144,7 +144,7 @@ pub async fn asos_get_product_detail(configuration: &configuration::Configuratio
 }
 
 /// Refresh product and variant stock/prices; reports missing product ids explicitly.
-pub async fn asos_get_stock_and_prices(configuration: &configuration::Configuration, product_ids: &str, market: Option<&str>, store: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::StockResponse, Error<AsosGetStockAndPricesError>> {
+pub async fn asos_get_stock_and_prices(configuration: &configuration::Configuration, product_ids: &str, market: Option<&str>, store: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::StockResponse, Error<AsosGetStockAndPricesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -217,7 +217,7 @@ pub async fn asos_get_stock_and_prices(configuration: &configuration::Configurat
 }
 
 /// Full nested navigation with category ids, names, images and links.
-pub async fn asos_list_categories(configuration: &configuration::Configuration, gender: Option<&str>, market: Option<&str>, store: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AsosListCategoriesError>> {
+pub async fn asos_list_categories(configuration: &configuration::Configuration, gender: Option<&str>, market: Option<&str>, store: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AsosListCategoriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -291,7 +291,7 @@ pub async fn asos_list_categories(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn asos_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AsosListMarketsError>> {
+pub async fn asos_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AsosListMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -348,7 +348,7 @@ pub async fn asos_list_markets(configuration: &configuration::Configuration, pre
 }
 
 /// Facet ids, labels, option counts and selections for a query or category.
-pub async fn asos_list_search_filters(configuration: &configuration::Configuration, query: Option<&str>, category_id: Option<i32>, market: Option<&str>, store: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AsosListSearchFiltersError>> {
+pub async fn asos_list_search_filters(configuration: &configuration::Configuration, query: Option<&str>, category_id: Option<i64>, market: Option<&str>, store: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AsosListSearchFiltersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -426,7 +426,7 @@ pub async fn asos_list_search_filters(configuration: &configuration::Configurati
 }
 
 /// Search by query, category_id, or both. Includes price, images and filter facets.
-pub async fn asos_search_products(configuration: &configuration::Configuration, query: Option<&str>, category_id: Option<i32>, offset: Option<i32>, limit: Option<i32>, sort: Option<&str>, brand: Option<&str>, colour: Option<&str>, size: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, market: Option<&str>, store: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::PortalApiRoutersV1AsosSearchResponse, Error<AsosSearchProductsError>> {
+pub async fn asos_search_products(configuration: &configuration::Configuration, query: Option<&str>, category_id: Option<i64>, offset: Option<i64>, limit: Option<i64>, sort: Option<&str>, brand: Option<&str>, colour: Option<&str>, size: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, market: Option<&str>, store: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::PortalApiRoutersV1AsosSearchResponse, Error<AsosSearchProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -528,7 +528,7 @@ pub async fn asos_search_products(configuration: &configuration::Configuration, 
 }
 
 /// Search suggestions with result counts.
-pub async fn asos_search_suggestions(configuration: &configuration::Configuration, query: &str, market: Option<&str>, store: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AsosSearchSuggestionsError>> {
+pub async fn asos_search_suggestions(configuration: &configuration::Configuration, query: &str, market: Option<&str>, store: Option<&str>, country: Option<&str>, currency: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AsosSearchSuggestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

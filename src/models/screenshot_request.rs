@@ -16,8 +16,10 @@ pub struct ScreenshotRequest {
     /// The page to fetch.
     #[serde(rename = "url")]
     pub url: String,
+    /// CSS selector to wait for before capturing (browser render).
     #[serde(rename = "wait_for", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub wait_for: Option<Option<String>>,
+    /// Proxy exit country (ISO code).
     #[serde(rename = "country", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub country: Option<Option<String>>,
     /// Proxy pool: simple, premium or ultra.
@@ -26,10 +28,12 @@ pub struct ScreenshotRequest {
     /// Capture the whole scrollable page instead of the viewport.
     #[serde(rename = "full_page", skip_serializing_if = "Option::is_none")]
     pub full_page: Option<bool>,
+    /// Viewport width in pixels.
     #[serde(rename = "width", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub width: Option<Option<i32>>,
+    pub width: Option<Option<i64>>,
+    /// Viewport height in pixels.
     #[serde(rename = "height", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub height: Option<Option<i32>>,
+    pub height: Option<Option<i64>>,
 }
 
 impl ScreenshotRequest {

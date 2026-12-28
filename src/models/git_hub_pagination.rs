@@ -16,15 +16,16 @@ pub struct GitHubPagination {
     #[serde(rename = "has_next")]
     pub has_next: bool,
     #[serde(rename = "page", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub page: Option<Option<i32>>,
+    pub page: Option<Option<i64>>,
     #[serde(rename = "next_page", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub next_page: Option<Option<i32>>,
+    pub next_page: Option<Option<i64>>,
+    /// Opaque cursor for the stars tab only.
     #[serde(rename = "next_page_token", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub next_page_token: Option<Option<String>>,
     #[serde(rename = "total", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub total: Option<Option<i32>>,
+    pub total: Option<Option<i64>>,
     #[serde(rename = "page_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub page_count: Option<Option<i32>>,
+    pub page_count: Option<Option<i64>>,
 }
 
 impl GitHubPagination {

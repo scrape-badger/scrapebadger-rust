@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **tag** | Option<**String**> |  | [optional]
 **query** | Option<**String**> |  | [optional]
 **interval_seconds** | Option<**f64**> |  | [optional]
-**max_results_per_poll** | Option<**i32**> |  | [optional]
+**max_results_per_poll** | Option<**i64**> |  | [optional]
 **status** | Option<**String**> |  | [optional]
 **webhook_url** | Option<**String**> |  | [optional]
 **webhook_secret** | Option<**String**> |  | [optional]

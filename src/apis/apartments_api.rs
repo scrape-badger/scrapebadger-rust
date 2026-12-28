@@ -127,7 +127,7 @@ pub async fn apartments_apartments_scraper_health_check_head(configuration: &con
 }
 
 /// Get a property by its SEO slug and 7-character listing id.
-pub async fn apartments_get_property_detail_by_slug_id(configuration: &configuration::Configuration, slug: &str, property_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ApartmentsGetPropertyDetailBySlugIdError>> {
+pub async fn apartments_get_property_detail_by_slug_id(configuration: &configuration::Configuration, slug: &str, property_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ApartmentsGetPropertyDetailBySlugIdError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -184,7 +184,7 @@ pub async fn apartments_get_property_detail_by_slug_id(configuration: &configura
 }
 
 /// Get an apartments.com property with full per-unit pricing and availability.
-pub async fn apartments_get_property_detail_by_url(configuration: &configuration::Configuration, url: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ApartmentsGetPropertyDetailByUrlError>> {
+pub async fn apartments_get_property_detail_by_url(configuration: &configuration::Configuration, url: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ApartmentsGetPropertyDetailByUrlError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -242,7 +242,7 @@ pub async fn apartments_get_property_detail_by_url(configuration: &configuration
 }
 
 /// Search apartments.com for rental properties. 40 cards per page.
-pub async fn apartments_search_rental_listings(configuration: &configuration::Configuration, location: &str, page: Option<i32>, beds: Option<i32>, min_price: Option<i32>, max_price: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ApartmentsSearchRentalListingsError>> {
+pub async fn apartments_search_rental_listings(configuration: &configuration::Configuration, location: &str, page: Option<i64>, beds: Option<i64>, min_price: Option<i64>, max_price: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ApartmentsSearchRentalListingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

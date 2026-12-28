@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VintedItemSummary {
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: i64,
     #[serde(rename = "title")]
     pub title: String,
     #[serde(rename = "price")]
@@ -39,17 +39,19 @@ pub struct VintedItemSummary {
     #[serde(rename = "promoted", skip_serializing_if = "Option::is_none")]
     pub promoted: Option<bool>,
     #[serde(rename = "favourite_count", skip_serializing_if = "Option::is_none")]
-    pub favourite_count: Option<i32>,
+    pub favourite_count: Option<i64>,
     #[serde(rename = "view_count", skip_serializing_if = "Option::is_none")]
-    pub view_count: Option<i32>,
+    pub view_count: Option<i64>,
     #[serde(rename = "service_fee", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub service_fee: Option<Option<String>>,
     #[serde(rename = "total_item_price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub total_item_price: Option<Option<String>>,
     #[serde(rename = "content_source", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub content_source: Option<Option<String>>,
+    /// Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.
     #[serde(rename = "seller_country_code", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub seller_country_code: Option<Option<String>>,
+    /// Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.
     #[serde(rename = "similarity_score", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub similarity_score: Option<Option<f64>>,
     #[serde(rename = "user", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -62,7 +64,7 @@ pub struct VintedItemSummary {
 
 impl VintedItemSummary {
     /// An item as search, image search and wardrobe listings return it.
-    pub fn new(id: i32, title: String, price: models::VintedPrice, url: String) -> VintedItemSummary {
+    pub fn new(id: i64, title: String, price: models::VintedPrice, url: String) -> VintedItemSummary {
         VintedItemSummary {
             id,
             title,

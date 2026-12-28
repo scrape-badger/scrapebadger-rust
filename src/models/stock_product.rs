@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StockProduct {
     #[serde(rename = "productId")]
-    pub product_id: i32,
+    pub product_id: i64,
     #[serde(rename = "productPrice", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub product_price: Option<Option<models::Price>>,
     #[serde(rename = "isInStock")]
@@ -24,7 +24,7 @@ pub struct StockProduct {
 }
 
 impl StockProduct {
-    pub fn new(product_id: i32, is_in_stock: bool) -> StockProduct {
+    pub fn new(product_id: i64, is_in_stock: bool) -> StockProduct {
         StockProduct {
             product_id,
             product_price: None,

@@ -15,14 +15,14 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VintedStatus {
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: i64,
     #[serde(rename = "title")]
     pub title: String,
 }
 
 impl VintedStatus {
     /// A condition filter value.
-    pub fn new(id: i32, title: String) -> VintedStatus {
+    pub fn new(id: i64, title: String) -> VintedStatus {
         VintedStatus {
             id,
             title,

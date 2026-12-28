@@ -62,7 +62,7 @@ pub enum RealtorSearchPropertyListingsError {
 
 
 /// Full listing detail: features, tax & price history, schools, photos, agents.
-pub async fn realtor_get_full_property_detail(configuration: &configuration::Configuration, property_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RealtorGetFullPropertyDetailError>> {
+pub async fn realtor_get_full_property_detail(configuration: &configuration::Configuration, property_id: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RealtorGetFullPropertyDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -122,7 +122,7 @@ pub async fn realtor_get_full_property_detail(configuration: &configuration::Con
 }
 
 /// List supported Realtor markets (US = realtor.com, CA = realtor.ca).
-pub async fn realtor_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RealtorListMarketsError>> {
+pub async fn realtor_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RealtorListMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -179,7 +179,7 @@ pub async fn realtor_list_markets(configuration: &configuration::Configuration, 
 }
 
 /// Resolve a location query into candidate places to feed /search.
-pub async fn realtor_location_autocomplete(configuration: &configuration::Configuration, query: &str, market: Option<&str>, limit: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RealtorLocationAutocompleteError>> {
+pub async fn realtor_location_autocomplete(configuration: &configuration::Configuration, query: &str, market: Option<&str>, limit: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RealtorLocationAutocompleteError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -315,7 +315,7 @@ pub async fn realtor_realtor_scraper_health_check_head(configuration: &configura
 }
 
 /// Search for-sale/for-rent/sold listings with rich filters.
-pub async fn realtor_search_property_listings(configuration: &configuration::Configuration, location: Option<&str>, market: Option<&str>, status: Option<&str>, price_min: Option<f64>, price_max: Option<f64>, beds_min: Option<i32>, baths_min: Option<i32>, sqft_min: Option<i32>, sqft_max: Option<i32>, property_type: Option<&str>, sort: Option<&str>, page: Option<i32>, limit: Option<i32>, lat_min: Option<f64>, lat_max: Option<f64>, lng_min: Option<f64>, lng_max: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RealtorSearchPropertyListingsError>> {
+pub async fn realtor_search_property_listings(configuration: &configuration::Configuration, location: Option<&str>, market: Option<&str>, status: Option<&str>, price_min: Option<f64>, price_max: Option<f64>, beds_min: Option<i64>, baths_min: Option<i64>, sqft_min: Option<i64>, sqft_max: Option<i64>, property_type: Option<&str>, sort: Option<&str>, page: Option<i64>, limit: Option<i64>, lat_min: Option<f64>, lat_max: Option<f64>, lng_min: Option<f64>, lng_max: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RealtorSearchPropertyListingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

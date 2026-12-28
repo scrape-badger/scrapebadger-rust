@@ -22,17 +22,19 @@ pub struct Review {
     #[serde(rename = "text")]
     pub text: String,
     #[serde(rename = "rating")]
-    pub rating: i32,
+    pub rating: i64,
     #[serde(rename = "language", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub language: Option<Option<String>>,
     #[serde(rename = "published_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub published_at: Option<Option<String>>,
+    /// Date of the experience.
     #[serde(rename = "experienced_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub experienced_at: Option<Option<String>>,
     #[serde(rename = "updated_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<Option<String>>,
     #[serde(rename = "likes")]
-    pub likes: i32,
+    pub likes: i64,
+    /// How the review was collected, e.g. Organic, Invitation.
     #[serde(rename = "source", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub source: Option<Option<String>>,
     #[serde(rename = "is_verified")]
@@ -43,12 +45,13 @@ pub struct Review {
     pub verification_source: Option<Option<String>>,
     #[serde(rename = "consumer")]
     pub consumer: models::Consumer,
+    /// The business's public reply.
     #[serde(rename = "reply", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub reply: Option<Option<models::Reply>>,
 }
 
 impl Review {
-    pub fn new(id: String, url: String, text: String, rating: i32, likes: i32, is_verified: bool, consumer: models::Consumer) -> Review {
+    pub fn new(id: String, url: String, text: String, rating: i64, likes: i64, is_verified: bool, consumer: models::Consumer) -> Review {
         Review {
             id,
             url,

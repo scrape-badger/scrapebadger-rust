@@ -14,19 +14,19 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct RatingDistribution {
     #[serde(rename = "one")]
-    pub one: i32,
+    pub one: i64,
     #[serde(rename = "two")]
-    pub two: i32,
+    pub two: i64,
     #[serde(rename = "three")]
-    pub three: i32,
+    pub three: i64,
     #[serde(rename = "four")]
-    pub four: i32,
+    pub four: i64,
     #[serde(rename = "five")]
-    pub five: i32,
+    pub five: i64,
 }
 
 impl RatingDistribution {
-    pub fn new(one: i32, two: i32, three: i32, four: i32, five: i32) -> RatingDistribution {
+    pub fn new(one: i64, two: i64, three: i64, four: i64, five: i64) -> RatingDistribution {
         RatingDistribution {
             one,
             two,

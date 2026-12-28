@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **market** | **String** |  | 
-**search_term** | Option<[**models::Searchterm**](Searchterm.md)> |  | [optional]
-**category_name** | Option<[**models::Categoryname**](Categoryname.md)> |  | [optional]
-**total_results** | **i32** |  | 
-**offset** | **i32** |  | 
-**limit** | **i32** |  | 
-**next_offset** | Option<[**models::NextOffset**](Next_Offset.md)> |  | [optional]
+**search_term** | Option<**String**> |  | [optional]
+**category_name** | Option<**String**> |  | [optional]
+**total_results** | **i64** |  | 
+**offset** | **i64** |  | 
+**limit** | **i64** |  | 
+**next_offset** | Option<**i64**> |  | [optional]
 **products** | [**Vec<models::Product>**](Product.md) |  | 
 **facets** | Option<[**Vec<std::collections::HashMap<String, serde_json::Value>>**](std::collections::HashMap.md)> |  | [optional]
 

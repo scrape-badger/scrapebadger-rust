@@ -20,11 +20,11 @@ pub struct AutoScout24FiltersResponse {
     #[serde(rename = "filters")]
     pub filters: std::collections::HashMap<String, serde_json::Value>,
     #[serde(rename = "latency_ms")]
-    pub latency_ms: i32,
+    pub latency_ms: i64,
 }
 
 impl AutoScout24FiltersResponse {
-    pub fn new(market: String, source_url: String, filters: std::collections::HashMap<String, serde_json::Value>, latency_ms: i32) -> AutoScout24FiltersResponse {
+    pub fn new(market: String, source_url: String, filters: std::collections::HashMap<String, serde_json::Value>, latency_ms: i64) -> AutoScout24FiltersResponse {
         AutoScout24FiltersResponse {
             market,
             source_url,

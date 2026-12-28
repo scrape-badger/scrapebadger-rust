@@ -16,17 +16,22 @@ pub struct ExtractRequest {
     /// The page to fetch.
     #[serde(rename = "url")]
     pub url: String,
+    /// CSS selector to wait for before capturing (browser render).
     #[serde(rename = "wait_for", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub wait_for: Option<Option<String>>,
+    /// Proxy exit country (ISO code).
     #[serde(rename = "country", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub country: Option<Option<String>>,
     /// Proxy pool: simple, premium or ultra.
     #[serde(rename = "proxy_tier", skip_serializing_if = "Option::is_none")]
     pub proxy_tier: Option<ProxyTier>,
+    /// Field -> CSS/XPath selector, e.g. {\"title\": \"h1\", \"links\": {\"selector\": \"a::attr(href)\", \"all\": true}}. A selector starting with \"/\" or \"(\" is XPath.
     #[serde(rename = "extract_rules", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub extract_rules: Option<Option<std::collections::HashMap<String, models::ExtractRequestExtractRulesValue>>>,
+    pub extract_rules: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    /// Field -> description for the AI, e.g. {\"price\": \"product price\"}.
     #[serde(rename = "ai_extract_rules", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub ai_extract_rules: Option<Option<std::collections::HashMap<String, String>>>,
+    /// Freeform question about the page.
     #[serde(rename = "ai_query", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub ai_query: Option<Option<String>>,
     /// Render the page in a browser first.

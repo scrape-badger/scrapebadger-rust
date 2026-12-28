@@ -16,11 +16,11 @@ pub struct WebhookDeliveries {
     #[serde(rename = "deliveries")]
     pub deliveries: Vec<models::WebhookDelivery>,
     #[serde(rename = "window_hours")]
-    pub window_hours: i32,
+    pub window_hours: i64,
 }
 
 impl WebhookDeliveries {
-    pub fn new(deliveries: Vec<models::WebhookDelivery>, window_hours: i32) -> WebhookDeliveries {
+    pub fn new(deliveries: Vec<models::WebhookDelivery>, window_hours: i64) -> WebhookDeliveries {
         WebhookDeliveries {
             deliveries,
             window_hours,

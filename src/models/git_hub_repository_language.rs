@@ -20,7 +20,7 @@ pub struct GitHubRepositoryLanguage {
     #[serde(rename = "color", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub color: Option<Option<String>>,
     #[serde(rename = "bytes", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub bytes: Option<Option<i32>>,
+    pub bytes: Option<Option<i64>>,
 }
 
 impl GitHubRepositoryLanguage {

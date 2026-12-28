@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **i32** |  | 
+**id** | **i64** |  | 
 **title** | **String** |  | 
 **slug** | **String** |  | 
-**item_count** | Option<**i32**> |  | [optional][default to 0]
-**favourite_count** | Option<**i32**> |  | [optional][default to 0]
+**item_count** | Option<**i64**> |  | [optional][default to 0]
+**favourite_count** | Option<**i64**> |  | [optional][default to 0]
 **is_luxury** | Option<**bool**> |  | [optional][default to false]
 **url** | Option<**String**> |  | [optional]
 

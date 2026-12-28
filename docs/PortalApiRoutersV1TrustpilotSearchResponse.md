@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **query** | **String** |  | 
 **country** | **String** |  | 
-**page** | **i32** |  | 
-**total_pages** | **i32** |  | 
-**total_results** | **i32** |  | 
+**page** | **i64** |  | 
+**total_pages** | **i64** |  | 
+**total_results** | **i64** |  | 
 **has_more** | **bool** |  | 
 **businesses** | [**Vec<models::SearchBusiness>**](SearchBusiness.md) |  | 
 

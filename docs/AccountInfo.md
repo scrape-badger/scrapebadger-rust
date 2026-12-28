@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**credits_balance** | **i32** |  | 
-**subscription_credits_balance** | **i32** |  | 
-**total_credits_balance** | **i32** |  | 
-**max_concurrency** | **i32** |  | 
-**concurrent_requests** | **i32** |  | 
+**credits_balance** | **i64** |  | 
+**subscription_credits_balance** | **i64** |  | 
+**total_credits_balance** | **i64** |  | 
+**max_concurrency** | **i64** |  | 
+**concurrent_requests** | **i64** |  | 
 **subscription** | Option<[**models::SubscriptionInfo**](SubscriptionInfo.md)> |  | [optional]
 **agent_trial** | Option<[**models::AgentTrialInfo**](AgentTrialInfo.md)> |  | [optional]
 

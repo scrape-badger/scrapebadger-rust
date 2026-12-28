@@ -34,7 +34,7 @@ pub struct AllegroDetail {
     #[serde(rename = "rating", deserialize_with = "Option::deserialize")]
     pub rating: Option<f64>,
     #[serde(rename = "rating_count", deserialize_with = "Option::deserialize")]
-    pub rating_count: Option<i32>,
+    pub rating_count: Option<i64>,
     #[serde(rename = "parameters")]
     pub parameters: std::collections::HashMap<String, Vec<String>>,
     #[serde(rename = "offer_status", skip_serializing_if = "Option::is_none")]
@@ -44,9 +44,9 @@ pub struct AllegroDetail {
     #[serde(rename = "buy_now", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub buy_now: Option<Option<bool>>,
     #[serde(rename = "buyer_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub buyer_count: Option<Option<i32>>,
+    pub buyer_count: Option<Option<i64>>,
     #[serde(rename = "offer_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub offer_count: Option<Option<i32>>,
+    pub offer_count: Option<Option<i64>>,
     #[serde(rename = "product_offers_url", skip_serializing_if = "Option::is_none")]
     pub product_offers_url: Option<String>,
     #[serde(rename = "dispatch_country", skip_serializing_if = "Option::is_none")]
@@ -76,9 +76,9 @@ pub struct AllegroDetail {
     #[serde(rename = "seller_company_verified", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub seller_company_verified: Option<Option<bool>>,
     #[serde(rename = "seller_positive_count_last_year", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub seller_positive_count_last_year: Option<Option<i32>>,
+    pub seller_positive_count_last_year: Option<Option<i64>>,
     #[serde(rename = "seller_negative_count_last_year", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub seller_negative_count_last_year: Option<Option<i32>>,
+    pub seller_negative_count_last_year: Option<Option<i64>>,
     #[serde(rename = "seller_positive_percent_last_year", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub seller_positive_percent_last_year: Option<Option<f64>>,
     #[serde(rename = "seller_negative_percent_last_year", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -130,15 +130,15 @@ pub struct AllegroDetail {
     #[serde(rename = "stock_hidden", deserialize_with = "Option::deserialize")]
     pub stock_hidden: Option<bool>,
     #[serde(rename = "purchase_limit", deserialize_with = "Option::deserialize")]
-    pub purchase_limit: Option<i32>,
+    pub purchase_limit: Option<i64>,
     #[serde(rename = "verified_international_seller", deserialize_with = "Option::deserialize")]
     pub verified_international_seller: Option<bool>,
     #[serde(rename = "rating_label")]
     pub rating_label: String,
     #[serde(rename = "review_count", deserialize_with = "Option::deserialize")]
-    pub review_count: Option<i32>,
+    pub review_count: Option<i64>,
     #[serde(rename = "deleted_rating_count", deserialize_with = "Option::deserialize")]
-    pub deleted_rating_count: Option<i32>,
+    pub deleted_rating_count: Option<i64>,
     #[serde(rename = "rating_distribution")]
     pub rating_distribution: std::collections::HashMap<String, models::AllegroRatingBucket>,
     #[serde(rename = "features")]
@@ -166,9 +166,9 @@ pub struct AllegroDetail {
     #[serde(rename = "availability")]
     pub availability: String,
     #[serde(rename = "stock", deserialize_with = "Option::deserialize")]
-    pub stock: Option<i32>,
+    pub stock: Option<i64>,
     #[serde(rename = "return_days", deserialize_with = "Option::deserialize")]
-    pub return_days: Option<i32>,
+    pub return_days: Option<i64>,
     #[serde(rename = "seller_rating")]
     pub seller_rating: String,
     #[serde(rename = "reviews")]
@@ -176,7 +176,7 @@ pub struct AllegroDetail {
 }
 
 impl AllegroDetail {
-    pub fn new(offer_id: String, product_id: String, title: String, url: String, price: String, currency: String, seller: String, seller_id: String, super_seller: Option<bool>, rating: Option<f64>, rating_count: Option<i32>, parameters: std::collections::HashMap<String, Vec<String>>, shipping_options: Vec<models::AllegroShippingOption>, return_policy_url: String, return_policy_category: String, return_methods: Vec<String>, popularity: String, popularity_tooltip: String, stock_label: String, stock_type: String, stock_hidden: Option<bool>, purchase_limit: Option<i32>, verified_international_seller: Option<bool>, rating_label: String, review_count: Option<i32>, deleted_rating_count: Option<i32>, rating_distribution: std::collections::HashMap<String, models::AllegroRatingBucket>, features: Vec<models::AllegroFeature>, breadcrumbs: Vec<models::AllegroBreadcrumb>, delivery_cost_label: String, seller_url: String, private_seller: Option<bool>, market: String, gtin: String, brand: String, description: String, images: Vec<String>, condition: String, availability: String, stock: Option<i32>, return_days: Option<i32>, seller_rating: String, reviews: Vec<models::AllegroReview>) -> AllegroDetail {
+    pub fn new(offer_id: String, product_id: String, title: String, url: String, price: String, currency: String, seller: String, seller_id: String, super_seller: Option<bool>, rating: Option<f64>, rating_count: Option<i64>, parameters: std::collections::HashMap<String, Vec<String>>, shipping_options: Vec<models::AllegroShippingOption>, return_policy_url: String, return_policy_category: String, return_methods: Vec<String>, popularity: String, popularity_tooltip: String, stock_label: String, stock_type: String, stock_hidden: Option<bool>, purchase_limit: Option<i64>, verified_international_seller: Option<bool>, rating_label: String, review_count: Option<i64>, deleted_rating_count: Option<i64>, rating_distribution: std::collections::HashMap<String, models::AllegroRatingBucket>, features: Vec<models::AllegroFeature>, breadcrumbs: Vec<models::AllegroBreadcrumb>, delivery_cost_label: String, seller_url: String, private_seller: Option<bool>, market: String, gtin: String, brand: String, description: String, images: Vec<String>, condition: String, availability: String, stock: Option<i64>, return_days: Option<i64>, seller_rating: String, reviews: Vec<models::AllegroReview>) -> AllegroDetail {
         AllegroDetail {
             offer_id,
             product_id,

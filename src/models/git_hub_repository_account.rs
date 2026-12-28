@@ -18,7 +18,7 @@ pub struct GitHubRepositoryAccount {
     #[serde(rename = "link", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub link: Option<Option<String>>,
     #[serde(rename = "id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub id: Option<Option<i32>>,
+    pub id: Option<Option<i64>>,
     #[serde(rename = "avatar_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub avatar_url: Option<Option<String>>,
     #[serde(rename = "node_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

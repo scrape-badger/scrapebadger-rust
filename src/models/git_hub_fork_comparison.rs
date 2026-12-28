@@ -14,9 +14,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GitHubForkComparison {
     #[serde(rename = "ahead")]
-    pub ahead: i32,
+    pub ahead: i64,
     #[serde(rename = "behind")]
-    pub behind: i32,
+    pub behind: i64,
     #[serde(rename = "base_branch")]
     pub base_branch: String,
     #[serde(rename = "current_ref")]
@@ -26,7 +26,7 @@ pub struct GitHubForkComparison {
 }
 
 impl GitHubForkComparison {
-    pub fn new(ahead: i32, behind: i32, base_branch: String, current_ref: String) -> GitHubForkComparison {
+    pub fn new(ahead: i64, behind: i64, base_branch: String, current_ref: String) -> GitHubForkComparison {
         GitHubForkComparison {
             ahead,
             behind,

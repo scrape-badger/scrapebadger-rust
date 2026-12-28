@@ -20,13 +20,13 @@ pub struct GitHubActivityOverview {
     #[serde(rename = "repositories", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub repositories: Option<Option<Vec<models::GitHubNamedLink>>>,
     #[serde(rename = "commits_percentage", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub commits_percentage: Option<Option<i32>>,
+    pub commits_percentage: Option<Option<i64>>,
     #[serde(rename = "code_review_percentage", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub code_review_percentage: Option<Option<i32>>,
+    pub code_review_percentage: Option<Option<i64>>,
     #[serde(rename = "pull_requests_percentage", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub pull_requests_percentage: Option<Option<i32>>,
+    pub pull_requests_percentage: Option<Option<i64>>,
     #[serde(rename = "issues_percentage", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub issues_percentage: Option<Option<i32>>,
+    pub issues_percentage: Option<Option<i64>>,
 }
 
 impl GitHubActivityOverview {

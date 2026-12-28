@@ -15,20 +15,20 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VintedPagination {
     #[serde(rename = "current_page")]
-    pub current_page: i32,
+    pub current_page: i64,
     #[serde(rename = "total_pages")]
-    pub total_pages: i32,
+    pub total_pages: i64,
     #[serde(rename = "total_entries")]
-    pub total_entries: i32,
+    pub total_entries: i64,
     #[serde(rename = "per_page")]
-    pub per_page: i32,
+    pub per_page: i64,
     #[serde(rename = "time", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub time: Option<Option<i32>>,
+    pub time: Option<Option<i64>>,
 }
 
 impl VintedPagination {
     /// Page metadata. Resend `time` to page a search deterministically.
-    pub fn new(current_page: i32, total_pages: i32, total_entries: i32, per_page: i32) -> VintedPagination {
+    pub fn new(current_page: i64, total_pages: i64, total_entries: i64, per_page: i64) -> VintedPagination {
         VintedPagination {
             current_page,
             total_pages,

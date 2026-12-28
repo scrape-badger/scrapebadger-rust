@@ -9,17 +9,17 @@ Name | Type | Description | Notes
 **login** | **String** |  | 
 **company** | Option<**bool**> |  | 
 **super_seller** | Option<**bool**> |  | 
-**recommended** | **i32** |  | 
-**not_recommended** | **i32** |  | 
-**unique_recommended** | **i32** |  | 
-**unique_not_recommended** | **i32** |  | 
+**recommended** | **i64** |  | 
+**not_recommended** | **i64** |  | 
+**unique_recommended** | **i64** |  | 
+**unique_not_recommended** | **i64** |  | 
 **recommended_percent** | Option<**f64**> |  | 
-**received** | **i32** |  | 
-**removed** | **i32** |  | 
-**removed_by_admin** | Option<**i32**> |  | 
-**removed_by_buyer** | Option<**i32**> |  | 
-**removed_after_compensation** | Option<**i32**> |  | 
-**excluded** | **i32** |  | 
+**received** | **i64** |  | 
+**removed** | **i64** |  | 
+**removed_by_admin** | Option<**i64**> |  | 
+**removed_by_buyer** | Option<**i64**> |  | 
+**removed_after_compensation** | Option<**i64**> |  | 
+**excluded** | **i64** |  | 
 **created_at** | Option<**String**> |  | 
 **created_utc** | Option<**f64**> |  | 
 

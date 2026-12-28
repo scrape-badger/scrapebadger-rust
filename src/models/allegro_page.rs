@@ -21,11 +21,11 @@ pub struct AllegroPage {
     #[serde(rename = "order")]
     pub order: String,
     #[serde(rename = "available_count", deserialize_with = "Option::deserialize")]
-    pub available_count: Option<i32>,
+    pub available_count: Option<i64>,
     #[serde(rename = "products_count", deserialize_with = "Option::deserialize")]
-    pub products_count: Option<i32>,
+    pub products_count: Option<i64>,
     #[serde(rename = "applied_filters_count", deserialize_with = "Option::deserialize")]
-    pub applied_filters_count: Option<i32>,
+    pub applied_filters_count: Option<i64>,
     #[serde(rename = "products_listing", deserialize_with = "Option::deserialize")]
     pub products_listing: Option<bool>,
     #[serde(rename = "result_set_too_large", deserialize_with = "Option::deserialize")]
@@ -33,19 +33,19 @@ pub struct AllegroPage {
     #[serde(rename = "market")]
     pub market: String,
     #[serde(rename = "page")]
-    pub page: i32,
+    pub page: i64,
     #[serde(rename = "total_results")]
-    pub total_results: i32,
+    pub total_results: i64,
     #[serde(rename = "total_pages")]
-    pub total_pages: i32,
+    pub total_pages: i64,
     #[serde(rename = "next_page", deserialize_with = "Option::deserialize")]
-    pub next_page: Option<i32>,
+    pub next_page: Option<i64>,
     #[serde(rename = "items")]
     pub items: Vec<models::AllegroItem>,
 }
 
 impl AllegroPage {
-    pub fn new(search_phrase: String, order: String, available_count: Option<i32>, products_count: Option<i32>, applied_filters_count: Option<i32>, products_listing: Option<bool>, result_set_too_large: Option<bool>, market: String, page: i32, total_results: i32, total_pages: i32, next_page: Option<i32>, items: Vec<models::AllegroItem>) -> AllegroPage {
+    pub fn new(search_phrase: String, order: String, available_count: Option<i64>, products_count: Option<i64>, applied_filters_count: Option<i64>, products_listing: Option<bool>, result_set_too_large: Option<bool>, market: String, page: i64, total_results: i64, total_pages: i64, next_page: Option<i64>, items: Vec<models::AllegroItem>) -> AllegroPage {
         AllegroPage {
             suggested_category_path: None,
             search_phrase,

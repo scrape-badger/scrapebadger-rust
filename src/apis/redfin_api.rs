@@ -78,7 +78,7 @@ pub enum RedfinSearchPropertiesError {
 
 
 /// Get a Redfin real-estate agent's profile and their active listings.
-pub async fn redfin_get_agent_profile_listings(configuration: &configuration::Configuration, url: Option<&str>, agent_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinGetAgentProfileListingsError>> {
+pub async fn redfin_get_agent_profile_listings(configuration: &configuration::Configuration, url: Option<&str>, agent_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinGetAgentProfileListingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -141,7 +141,7 @@ pub async fn redfin_get_agent_profile_listings(configuration: &configuration::Co
 }
 
 /// Get a single Redfin property's full detail by its numeric propertyId.
-pub async fn redfin_get_property_detail(configuration: &configuration::Configuration, property_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinGetPropertyDetailError>> {
+pub async fn redfin_get_property_detail(configuration: &configuration::Configuration, property_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinGetPropertyDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -198,7 +198,7 @@ pub async fn redfin_get_property_detail(configuration: &configuration::Configura
 }
 
 /// Get a single Redfin property's full detail by its home URL.
-pub async fn redfin_get_property_detail_by_url(configuration: &configuration::Configuration, url: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinGetPropertyDetailByUrlError>> {
+pub async fn redfin_get_property_detail_by_url(configuration: &configuration::Configuration, url: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinGetPropertyDetailByUrlError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -256,7 +256,7 @@ pub async fn redfin_get_property_detail_by_url(configuration: &configuration::Co
 }
 
 /// List Redfin coverage regions (US).
-pub async fn redfin_list_coverage_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinListCoverageMarketsError>> {
+pub async fn redfin_list_coverage_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinListCoverageMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -385,7 +385,7 @@ pub async fn redfin_redfin_scraper_health_check_head(configuration: &configurati
 }
 
 /// Resolve a search term to Redfin regions/addresses.
-pub async fn redfin_region_address_suggestions(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinRegionAddressSuggestionsError>> {
+pub async fn redfin_region_address_suggestions(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinRegionAddressSuggestionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -443,7 +443,7 @@ pub async fn redfin_region_address_suggestions(configuration: &configuration::Co
 }
 
 /// Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
-pub async fn redfin_search_properties(configuration: &configuration::Configuration, location: &str, page: Option<i32>, sort: Option<&str>, price_min: Option<i32>, price_max: Option<i32>, beds_min: Option<i32>, baths_min: Option<f64>, home_type: Option<&str>, sqft_min: Option<i32>, sqft_max: Option<i32>, lot_min: Option<i32>, lot_max: Option<i32>, year_built_min: Option<i32>, year_built_max: Option<i32>, max_days_on_market: Option<i32>, north: Option<f64>, south: Option<f64>, east: Option<f64>, west: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinSearchPropertiesError>> {
+pub async fn redfin_search_properties(configuration: &configuration::Configuration, location: &str, page: Option<i64>, sort: Option<&str>, price_min: Option<i64>, price_max: Option<i64>, beds_min: Option<i64>, baths_min: Option<f64>, home_type: Option<&str>, sqft_min: Option<i64>, sqft_max: Option<i64>, lot_min: Option<i64>, lot_max: Option<i64>, year_built_min: Option<i64>, year_built_max: Option<i64>, max_days_on_market: Option<i64>, north: Option<f64>, south: Option<f64>, east: Option<f64>, west: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<RedfinSearchPropertiesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

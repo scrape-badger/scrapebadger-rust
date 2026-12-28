@@ -18,7 +18,7 @@ pub struct BatchItem {
     #[serde(rename = "path")]
     pub path: String,
     #[serde(rename = "query", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub query: Option<Option<std::collections::HashMap<String, models::BatchItemQueryValue>>>,
+    pub query: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
 }
 
 impl BatchItem {

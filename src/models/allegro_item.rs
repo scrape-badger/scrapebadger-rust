@@ -34,7 +34,7 @@ pub struct AllegroItem {
     #[serde(rename = "rating", deserialize_with = "Option::deserialize")]
     pub rating: Option<f64>,
     #[serde(rename = "rating_count", deserialize_with = "Option::deserialize")]
-    pub rating_count: Option<i32>,
+    pub rating_count: Option<i64>,
     #[serde(rename = "parameters")]
     pub parameters: std::collections::HashMap<String, Vec<String>>,
     #[serde(rename = "large_image", skip_serializing_if = "Option::is_none")]
@@ -74,7 +74,7 @@ pub struct AllegroItem {
     #[serde(rename = "popularity_tooltip")]
     pub popularity_tooltip: String,
     #[serde(rename = "position")]
-    pub position: i32,
+    pub position: i64,
     #[serde(rename = "images")]
     pub images: Vec<String>,
     #[serde(rename = "company", deserialize_with = "Option::deserialize")]
@@ -108,7 +108,7 @@ pub struct AllegroItem {
     #[serde(rename = "popularity")]
     pub popularity: String,
     #[serde(rename = "offer_count", deserialize_with = "Option::deserialize")]
-    pub offer_count: Option<i32>,
+    pub offer_count: Option<i64>,
     #[serde(rename = "sponsored")]
     pub sponsored: bool,
     #[serde(rename = "promoted")]
@@ -116,7 +116,7 @@ pub struct AllegroItem {
 }
 
 impl AllegroItem {
-    pub fn new(offer_id: String, product_id: String, title: String, url: String, price: String, currency: String, seller: String, seller_id: String, super_seller: Option<bool>, rating: Option<f64>, rating_count: Option<i32>, parameters: std::collections::HashMap<String, Vec<String>>, product_name: String, representative_offer_id: String, product_url: String, product_slug: String, seller_title: String, seller_brand: String, seller_logo: String, navigation_tree: String, unit_prices: Vec<String>, badges: std::collections::HashMap<String, Vec<String>>, popularity_tooltip: String, position: i32, images: Vec<String>, company: Option<bool>, seller_url: String, positive_feedback_percent: Option<f64>, category_id: String, category_path: Vec<String>, navigation_category_id: String, free_delivery: Option<bool>, free_return: Option<bool>, best_price_guarantee: Option<bool>, featured: Option<bool>, image: String, shipping: Option<String>, price_with_delivery: Option<String>, delivery: String, popularity: String, offer_count: Option<i32>, sponsored: bool, promoted: bool) -> AllegroItem {
+    pub fn new(offer_id: String, product_id: String, title: String, url: String, price: String, currency: String, seller: String, seller_id: String, super_seller: Option<bool>, rating: Option<f64>, rating_count: Option<i64>, parameters: std::collections::HashMap<String, Vec<String>>, product_name: String, representative_offer_id: String, product_url: String, product_slug: String, seller_title: String, seller_brand: String, seller_logo: String, navigation_tree: String, unit_prices: Vec<String>, badges: std::collections::HashMap<String, Vec<String>>, popularity_tooltip: String, position: i64, images: Vec<String>, company: Option<bool>, seller_url: String, positive_feedback_percent: Option<f64>, category_id: String, category_path: Vec<String>, navigation_category_id: String, free_delivery: Option<bool>, free_return: Option<bool>, best_price_guarantee: Option<bool>, featured: Option<bool>, image: String, shipping: Option<String>, price_with_delivery: Option<String>, delivery: String, popularity: String, offer_count: Option<i64>, sponsored: bool, promoted: bool) -> AllegroItem {
         AllegroItem {
             offer_id,
             product_id,

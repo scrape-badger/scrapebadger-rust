@@ -18,11 +18,11 @@ pub struct PortalApiRoutersV1TrustpilotSearchResponse {
     #[serde(rename = "country")]
     pub country: String,
     #[serde(rename = "page")]
-    pub page: i32,
+    pub page: i64,
     #[serde(rename = "total_pages")]
-    pub total_pages: i32,
+    pub total_pages: i64,
     #[serde(rename = "total_results")]
-    pub total_results: i32,
+    pub total_results: i64,
     #[serde(rename = "has_more")]
     pub has_more: bool,
     #[serde(rename = "businesses")]
@@ -30,7 +30,7 @@ pub struct PortalApiRoutersV1TrustpilotSearchResponse {
 }
 
 impl PortalApiRoutersV1TrustpilotSearchResponse {
-    pub fn new(query: String, country: String, page: i32, total_pages: i32, total_results: i32, has_more: bool, businesses: Vec<models::SearchBusiness>) -> PortalApiRoutersV1TrustpilotSearchResponse {
+    pub fn new(query: String, country: String, page: i64, total_pages: i64, total_results: i64, has_more: bool, businesses: Vec<models::SearchBusiness>) -> PortalApiRoutersV1TrustpilotSearchResponse {
         PortalApiRoutersV1TrustpilotSearchResponse {
             query,
             country,

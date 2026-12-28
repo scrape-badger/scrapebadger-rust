@@ -18,22 +18,21 @@ pub struct ReviewsResponse {
     #[serde(rename = "reviews")]
     pub reviews: Vec<models::Review>,
     #[serde(rename = "page")]
-    pub page: i32,
+    pub page: i64,
     /// Pages reachable, at most 10.
     #[serde(rename = "total_pages")]
-    pub total_pages: i32,
+    pub total_pages: i64,
     /// Reviews matching the filters.
     #[serde(rename = "total_reviews")]
-    pub total_reviews: i32,
+    pub total_reviews: i64,
     #[serde(rename = "has_more")]
     pub has_more: bool,
-    /// The filters Trustpilot applied.
     #[serde(rename = "filters")]
     pub filters: models::AppliedFilters,
 }
 
 impl ReviewsResponse {
-    pub fn new(business: models::BusinessRef, reviews: Vec<models::Review>, page: i32, total_pages: i32, total_reviews: i32, has_more: bool, filters: models::AppliedFilters) -> ReviewsResponse {
+    pub fn new(business: models::BusinessRef, reviews: Vec<models::Review>, page: i64, total_pages: i64, total_reviews: i64, has_more: bool, filters: models::AppliedFilters) -> ReviewsResponse {
         ReviewsResponse {
             business,
             reviews,

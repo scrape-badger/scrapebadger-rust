@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**variant_id** | Option<**i32**> |  | [optional]
-**id** | Option<**i32**> |  | [optional]
+**variant_id** | Option<**i64**> |  | [optional]
+**id** | Option<**i64**> |  | [optional]
 **size** | Option<**String**> |  | [optional]
 **brand_size** | Option<**String**> |  | [optional]
-**size_id** | Option<**i32**> |  | [optional]
+**size_id** | Option<**i64**> |  | [optional]
 **colour** | Option<**String**> |  | [optional]
-**colour_way_id** | Option<**i32**> |  | [optional]
+**colour_way_id** | Option<**i64**> |  | [optional]
 **sku** | Option<**String**> |  | [optional]
 **is_available** | Option<**bool**> |  | [optional]
 **is_in_stock** | Option<**bool**> |  | [optional]

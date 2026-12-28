@@ -20,11 +20,11 @@ pub struct AutoScout24ListingResponse {
     #[serde(rename = "listing")]
     pub listing: Box<models::AutoScout24ListingDetail>,
     #[serde(rename = "latency_ms")]
-    pub latency_ms: i32,
+    pub latency_ms: i64,
 }
 
 impl AutoScout24ListingResponse {
-    pub fn new(market: String, source_url: String, listing: models::AutoScout24ListingDetail, latency_ms: i32) -> AutoScout24ListingResponse {
+    pub fn new(market: String, source_url: String, listing: models::AutoScout24ListingDetail, latency_ms: i64) -> AutoScout24ListingResponse {
         AutoScout24ListingResponse {
             market,
             source_url,

@@ -19,7 +19,7 @@ pub struct AsyncAccepted {
     #[serde(rename = "status")]
     pub status: Status,
     #[serde(rename = "retry_after_seconds")]
-    pub retry_after_seconds: i32,
+    pub retry_after_seconds: i64,
     #[serde(rename = "next_action")]
     pub next_action: Box<models::AsyncAcceptedNextAction>,
     #[serde(rename = "detail", skip_serializing_if = "Option::is_none")]
@@ -31,7 +31,7 @@ pub struct AsyncAccepted {
 
 impl AsyncAccepted {
     /// The call is still running. Poll `next_action.url` (free) until it answers with the call's own status and body; do not re-submit the call (that would run and bill it again).
-    pub fn new(request_id: String, status: Status, retry_after_seconds: i32, next_action: models::AsyncAcceptedNextAction) -> AsyncAccepted {
+    pub fn new(request_id: String, status: Status, retry_after_seconds: i64, next_action: models::AsyncAcceptedNextAction) -> AsyncAccepted {
         AsyncAccepted {
             request_id,
             status,

@@ -463,7 +463,7 @@ pub enum TwitterValidateSearchQueryError {
 
 
 /// Search tweets with advanced options.
-pub async fn twitter_advanced_tweet_search(configuration: &configuration::Configuration, query: &str, query_type: Option<&str>, count: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterAdvancedTweetSearchError>> {
+pub async fn twitter_advanced_tweet_search(configuration: &configuration::Configuration, query: &str, query_type: Option<&str>, count: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterAdvancedTweetSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -530,7 +530,7 @@ pub async fn twitter_advanced_tweet_search(configuration: &configuration::Config
 }
 
 /// Get multiple user profiles by their numeric IDs (comma-separated).
-pub async fn twitter_batch_get_users_by_ids(configuration: &configuration::Configuration, user_ids: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterBatchGetUsersByIdsError>> {
+pub async fn twitter_batch_get_users_by_ids(configuration: &configuration::Configuration, user_ids: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterBatchGetUsersByIdsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -588,7 +588,7 @@ pub async fn twitter_batch_get_users_by_ids(configuration: &configuration::Confi
 }
 
 /// Get multiple user profiles by their usernames (comma-separated).
-pub async fn twitter_batch_get_users_by_usernames(configuration: &configuration::Configuration, usernames: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterBatchGetUsersByUsernamesError>> {
+pub async fn twitter_batch_get_users_by_usernames(configuration: &configuration::Configuration, usernames: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterBatchGetUsersByUsernamesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -829,7 +829,7 @@ pub async fn twitter_delete_stream_monitor(configuration: &configuration::Config
 }
 
 /// Get a long-form article by its ID.
-pub async fn twitter_get_article_by_id(configuration: &configuration::Configuration, article_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetArticleByIdError>> {
+pub async fn twitter_get_article_by_id(configuration: &configuration::Configuration, article_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetArticleByIdError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -886,7 +886,7 @@ pub async fn twitter_get_article_by_id(configuration: &configuration::Configurat
 }
 
 /// Get details of a live video broadcast.
-pub async fn twitter_get_broadcast_details(configuration: &configuration::Configuration, broadcast_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetBroadcastDetailsError>> {
+pub async fn twitter_get_broadcast_details(configuration: &configuration::Configuration, broadcast_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetBroadcastDetailsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -943,7 +943,7 @@ pub async fn twitter_get_broadcast_details(configuration: &configuration::Config
 }
 
 /// Get details of a specific community.
-pub async fn twitter_get_community_details(configuration: &configuration::Configuration, community_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetCommunityDetailsError>> {
+pub async fn twitter_get_community_details(configuration: &configuration::Configuration, community_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetCommunityDetailsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1000,7 +1000,7 @@ pub async fn twitter_get_community_details(configuration: &configuration::Config
 }
 
 /// Get community notes (Birdwatch) for a specific tweet.
-pub async fn twitter_get_community_notes(configuration: &configuration::Configuration, tweet_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetCommunityNotesError>> {
+pub async fn twitter_get_community_notes(configuration: &configuration::Configuration, tweet_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetCommunityNotesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1057,7 +1057,7 @@ pub async fn twitter_get_community_notes(configuration: &configuration::Configur
 }
 
 /// Get tweets from a specific community.
-pub async fn twitter_get_community_tweets(configuration: &configuration::Configuration, community_id: &str, tweet_type: Option<&str>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetCommunityTweetsError>> {
+pub async fn twitter_get_community_tweets(configuration: &configuration::Configuration, community_id: &str, tweet_type: Option<&str>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetCommunityTweetsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1192,7 +1192,7 @@ pub async fn twitter_get_filter_rule_per_poll_rates(configuration: &configuratio
 }
 
 /// Get details of a specific list.
-pub async fn twitter_get_list_details(configuration: &configuration::Configuration, list_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetListDetailsError>> {
+pub async fn twitter_get_list_details(configuration: &configuration::Configuration, list_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetListDetailsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1249,7 +1249,7 @@ pub async fn twitter_get_list_details(configuration: &configuration::Configurati
 }
 
 /// Get tweets from a specific list.
-pub async fn twitter_get_list_tweets(configuration: &configuration::Configuration, list_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetListTweetsError>> {
+pub async fn twitter_get_list_tweets(configuration: &configuration::Configuration, list_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetListTweetsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1309,7 +1309,7 @@ pub async fn twitter_get_list_tweets(configuration: &configuration::Configuratio
 }
 
 /// Get details of a specific place.
-pub async fn twitter_get_place_details(configuration: &configuration::Configuration, place_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetPlaceDetailsError>> {
+pub async fn twitter_get_place_details(configuration: &configuration::Configuration, place_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetPlaceDetailsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1366,7 +1366,7 @@ pub async fn twitter_get_place_details(configuration: &configuration::Configurat
 }
 
 /// Get tweets similar to a specific tweet.
-pub async fn twitter_get_similar_tweets(configuration: &configuration::Configuration, tweet_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetSimilarTweetsError>> {
+pub async fn twitter_get_similar_tweets(configuration: &configuration::Configuration, tweet_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetSimilarTweetsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1423,7 +1423,7 @@ pub async fn twitter_get_similar_tweets(configuration: &configuration::Configura
 }
 
 /// Get details of a Twitter Space.
-pub async fn twitter_get_space_details(configuration: &configuration::Configuration, space_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetSpaceDetailsError>> {
+pub async fn twitter_get_space_details(configuration: &configuration::Configuration, space_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetSpaceDetailsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1516,7 +1516,7 @@ pub async fn twitter_get_stream_monitor(configuration: &configuration::Configura
 }
 
 /// Get trending topics.
-pub async fn twitter_get_trending_topics(configuration: &configuration::Configuration, category: Option<&str>, count: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTrendingTopicsError>> {
+pub async fn twitter_get_trending_topics(configuration: &configuration::Configuration, category: Option<&str>, count: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTrendingTopicsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1579,7 +1579,7 @@ pub async fn twitter_get_trending_topics(configuration: &configuration::Configur
 }
 
 /// Get trending topics for a specific location (WOEID).
-pub async fn twitter_get_trends_by_location(configuration: &configuration::Configuration, woeid: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTrendsByLocationError>> {
+pub async fn twitter_get_trends_by_location(configuration: &configuration::Configuration, woeid: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTrendsByLocationError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1636,7 +1636,7 @@ pub async fn twitter_get_trends_by_location(configuration: &configuration::Confi
 }
 
 /// Get detailed information about a specific tweet.
-pub async fn twitter_get_tweet_details(configuration: &configuration::Configuration, tweet_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetDetailsError>> {
+pub async fn twitter_get_tweet_details(configuration: &configuration::Configuration, tweet_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetDetailsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1696,7 +1696,7 @@ pub async fn twitter_get_tweet_details(configuration: &configuration::Configurat
 }
 
 /// Get the edit history of a tweet.
-pub async fn twitter_get_tweet_edit_history(configuration: &configuration::Configuration, tweet_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetEditHistoryError>> {
+pub async fn twitter_get_tweet_edit_history(configuration: &configuration::Configuration, tweet_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetEditHistoryError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1753,7 +1753,7 @@ pub async fn twitter_get_tweet_edit_history(configuration: &configuration::Confi
 }
 
 /// Get users who favorited a specific tweet.
-pub async fn twitter_get_tweet_favoriters(configuration: &configuration::Configuration, tweet_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetFavoritersError>> {
+pub async fn twitter_get_tweet_favoriters(configuration: &configuration::Configuration, tweet_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetFavoritersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1813,7 +1813,7 @@ pub async fn twitter_get_tweet_favoriters(configuration: &configuration::Configu
 }
 
 /// Get tweets that quote a specific tweet.
-pub async fn twitter_get_tweet_quotes(configuration: &configuration::Configuration, tweet_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetQuotesError>> {
+pub async fn twitter_get_tweet_quotes(configuration: &configuration::Configuration, tweet_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetQuotesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1873,7 +1873,7 @@ pub async fn twitter_get_tweet_quotes(configuration: &configuration::Configurati
 }
 
 /// Get replies to a specific tweet.
-pub async fn twitter_get_tweet_replies(configuration: &configuration::Configuration, tweet_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetRepliesError>> {
+pub async fn twitter_get_tweet_replies(configuration: &configuration::Configuration, tweet_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetRepliesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1933,7 +1933,7 @@ pub async fn twitter_get_tweet_replies(configuration: &configuration::Configurat
 }
 
 /// Get users who retweeted a specific tweet.
-pub async fn twitter_get_tweet_retweeters(configuration: &configuration::Configuration, tweet_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetRetweetersError>> {
+pub async fn twitter_get_tweet_retweeters(configuration: &configuration::Configuration, tweet_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetRetweetersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1993,7 +1993,7 @@ pub async fn twitter_get_tweet_retweeters(configuration: &configuration::Configu
 }
 
 /// Get multiple tweets by their IDs.
-pub async fn twitter_get_tweets_by_ids(configuration: &configuration::Configuration, tweets: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetsByIdsError>> {
+pub async fn twitter_get_tweets_by_ids(configuration: &configuration::Configuration, tweets: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetTweetsByIdsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2051,7 +2051,7 @@ pub async fn twitter_get_tweets_by_ids(configuration: &configuration::Configurat
 }
 
 /// Get long-form articles written by a user.
-pub async fn twitter_get_user_articles(configuration: &configuration::Configuration, user_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserArticlesError>> {
+pub async fn twitter_get_user_articles(configuration: &configuration::Configuration, user_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserArticlesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2111,7 +2111,7 @@ pub async fn twitter_get_user_articles(configuration: &configuration::Configurat
 }
 
 /// Get user profile by user ID.
-pub async fn twitter_get_user_by_id(configuration: &configuration::Configuration, user_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserByIdError>> {
+pub async fn twitter_get_user_by_id(configuration: &configuration::Configuration, user_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserByIdError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2168,7 +2168,7 @@ pub async fn twitter_get_user_by_id(configuration: &configuration::Configuration
 }
 
 /// Get user profile by username.
-pub async fn twitter_get_user_by_username(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserByUsernameError>> {
+pub async fn twitter_get_user_by_username(configuration: &configuration::Configuration, username: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserByUsernameError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2225,7 +2225,7 @@ pub async fn twitter_get_user_by_username(configuration: &configuration::Configu
 }
 
 /// Get followers of a specific user.
-pub async fn twitter_get_user_followers(configuration: &configuration::Configuration, username: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserFollowersError>> {
+pub async fn twitter_get_user_followers(configuration: &configuration::Configuration, username: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserFollowersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2285,7 +2285,7 @@ pub async fn twitter_get_user_followers(configuration: &configuration::Configura
 }
 
 /// Get users that a specific user is following.
-pub async fn twitter_get_user_following(configuration: &configuration::Configuration, username: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserFollowingError>> {
+pub async fn twitter_get_user_following(configuration: &configuration::Configuration, username: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserFollowingError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2345,7 +2345,7 @@ pub async fn twitter_get_user_following(configuration: &configuration::Configura
 }
 
 /// Get tweets mentioning a specific user.
-pub async fn twitter_get_user_mentions(configuration: &configuration::Configuration, username: &str, count: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserMentionsError>> {
+pub async fn twitter_get_user_mentions(configuration: &configuration::Configuration, username: &str, count: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserMentionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2408,7 +2408,7 @@ pub async fn twitter_get_user_mentions(configuration: &configuration::Configurat
 }
 
 /// Get subscriptions of a specific user.
-pub async fn twitter_get_user_subscriptions(configuration: &configuration::Configuration, user_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserSubscriptionsError>> {
+pub async fn twitter_get_user_subscriptions(configuration: &configuration::Configuration, user_id: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserSubscriptionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2468,7 +2468,7 @@ pub async fn twitter_get_user_subscriptions(configuration: &configuration::Confi
 }
 
 /// Get latest tweets from a specific user.
-pub async fn twitter_get_user_tweets(configuration: &configuration::Configuration, username: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserTweetsError>> {
+pub async fn twitter_get_user_tweets(configuration: &configuration::Configuration, username: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterGetUserTweetsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2528,7 +2528,7 @@ pub async fn twitter_get_user_tweets(configuration: &configuration::Configuratio
 }
 
 /// List billing activity logs for the authenticated API key's monitors.
-pub async fn twitter_list_billing_logs(configuration: &configuration::Configuration, monitor_id: Option<&str>, page: Option<i32>, page_size: Option<i32>) -> Result<models::BillingLogListResponse, Error<TwitterListBillingLogsError>> {
+pub async fn twitter_list_billing_logs(configuration: &configuration::Configuration, monitor_id: Option<&str>, page: Option<i64>, page_size: Option<i64>) -> Result<models::BillingLogListResponse, Error<TwitterListBillingLogsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2609,7 +2609,7 @@ pub async fn twitter_list_delivery_logs_for_a_filter_rule(configuration: &config
 }
 
 /// List all filter rules for the authenticated API key.
-pub async fn twitter_list_filter_rules(configuration: &configuration::Configuration, status: Option<&str>, page: Option<i32>, page_size: Option<i32>) -> Result<models::FilterRuleListResponse, Error<TwitterListFilterRulesError>> {
+pub async fn twitter_list_filter_rules(configuration: &configuration::Configuration, status: Option<&str>, page: Option<i64>, page_size: Option<i64>) -> Result<models::FilterRuleListResponse, Error<TwitterListFilterRulesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2654,7 +2654,7 @@ pub async fn twitter_list_filter_rules(configuration: &configuration::Configurat
 }
 
 /// List all stream monitors for the authenticated API key.
-pub async fn twitter_list_stream_monitors(configuration: &configuration::Configuration, status: Option<&str>, page: Option<i32>, page_size: Option<i32>) -> Result<models::StreamMonitorListResponse, Error<TwitterListStreamMonitorsError>> {
+pub async fn twitter_list_stream_monitors(configuration: &configuration::Configuration, status: Option<&str>, page: Option<i64>, page_size: Option<i64>) -> Result<models::StreamMonitorListResponse, Error<TwitterListStreamMonitorsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2810,7 +2810,7 @@ pub async fn twitter_remove_webhook_from_monitor(configuration: &configuration::
 }
 
 /// Search for communities by query.
-pub async fn twitter_search_communities(configuration: &configuration::Configuration, query: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterSearchCommunitiesError>> {
+pub async fn twitter_search_communities(configuration: &configuration::Configuration, query: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterSearchCommunitiesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2871,7 +2871,7 @@ pub async fn twitter_search_communities(configuration: &configuration::Configura
 }
 
 /// Search tweets within a specific list.
-pub async fn twitter_search_list_tweets(configuration: &configuration::Configuration, list_id: &str, query: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterSearchListTweetsError>> {
+pub async fn twitter_search_list_tweets(configuration: &configuration::Configuration, list_id: &str, query: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterSearchListTweetsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2932,7 +2932,7 @@ pub async fn twitter_search_list_tweets(configuration: &configuration::Configura
 }
 
 /// Search for places by query or coordinates.
-pub async fn twitter_search_places(configuration: &configuration::Configuration, query: Option<&str>, lat: Option<f64>, long: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterSearchPlacesError>> {
+pub async fn twitter_search_places(configuration: &configuration::Configuration, query: Option<&str>, lat: Option<f64>, long: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterSearchPlacesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2998,7 +2998,7 @@ pub async fn twitter_search_places(configuration: &configuration::Configuration,
 }
 
 /// Search tweets posted in communities, across every community.  The Top and Latest tabs of X's community search page. `tweet_type` is `Top` (default) or `Latest`. Each tweet carries `community_id` and `community_name`, the community it was posted in. `/communities/search` finds communities by name; `/communities/{community_id}/search_tweets` searches inside one community.
-pub async fn twitter_search_tweets_across_communities(configuration: &configuration::Configuration, query: &str, tweet_type: Option<&str>, count: Option<i32>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterSearchTweetsAcrossCommunitiesError>> {
+pub async fn twitter_search_tweets_across_communities(configuration: &configuration::Configuration, query: &str, tweet_type: Option<&str>, count: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterSearchTweetsAcrossCommunitiesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3065,7 +3065,7 @@ pub async fn twitter_search_tweets_across_communities(configuration: &configurat
 }
 
 /// Search for users by query.
-pub async fn twitter_search_users(configuration: &configuration::Configuration, query: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterSearchUsersError>> {
+pub async fn twitter_search_users(configuration: &configuration::Configuration, query: &str, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TwitterSearchUsersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

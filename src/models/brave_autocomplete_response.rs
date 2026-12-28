@@ -20,7 +20,7 @@ pub struct BraveAutocompleteResponse {
     #[serde(rename = "suggestions")]
     pub suggestions: Vec<models::BraveSuggestion>,
     #[serde(rename = "result_count")]
-    pub result_count: i32,
+    pub result_count: i64,
     #[serde(rename = "source_url")]
     pub source_url: String,
     #[serde(rename = "fetched_at")]
@@ -30,7 +30,7 @@ pub struct BraveAutocompleteResponse {
 }
 
 impl BraveAutocompleteResponse {
-    pub fn new(query: String, country: String, suggestions: Vec<models::BraveSuggestion>, result_count: i32, source_url: String, fetched_at: String, fetched_utc: f64) -> BraveAutocompleteResponse {
+    pub fn new(query: String, country: String, suggestions: Vec<models::BraveSuggestion>, result_count: i64, source_url: String, fetched_at: String, fetched_utc: f64) -> BraveAutocompleteResponse {
         BraveAutocompleteResponse {
             query,
             country,

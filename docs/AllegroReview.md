@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **pros** | **String** |  | 
 **cons** | **String** |  | 
 **flags** | **Vec<String>** |  | 
-**helpful** | Option<**i32**> |  | 
+**helpful** | Option<**i64**> |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

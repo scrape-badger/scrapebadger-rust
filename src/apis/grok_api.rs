@@ -76,7 +76,7 @@ pub enum GrokMeasureBrandVisibilityInGrokPostError {
 
 
 /// Ask the real Grok assistant and get its answer, web sources, and X post references.
-pub async fn grok_ask_grok_a_question(configuration: &configuration::Configuration, prompt: &str, conversation_id: Option<&str>, mode: Option<&str>, web_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokAskGrokAQuestionError>> {
+pub async fn grok_ask_grok_a_question(configuration: &configuration::Configuration, prompt: &str, conversation_id: Option<&str>, mode: Option<&str>, web_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokAskGrokAQuestionError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -142,7 +142,7 @@ pub async fn grok_ask_grok_a_question(configuration: &configuration::Configurati
     }
 }
 
-pub async fn grok_ask_grok_a_question_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokAskGrokAQuestionPostError>> {
+pub async fn grok_ask_grok_a_question_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokAskGrokAQuestionPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -198,7 +198,7 @@ pub async fn grok_ask_grok_a_question_post(configuration: &configuration::Config
     }
 }
 
-pub async fn grok_get_a_grok_conversation(configuration: &configuration::Configuration, conversation_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokGetAGrokConversationError>> {
+pub async fn grok_get_a_grok_conversation(configuration: &configuration::Configuration, conversation_id: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokGetAGrokConversationError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -324,7 +324,7 @@ pub async fn grok_grok_scraper_health_check_head(configuration: &configuration::
     }
 }
 
-pub async fn grok_list_grok_assistant_modes(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokListGrokAssistantModesError>> {
+pub async fn grok_list_grok_assistant_modes(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokListGrokAssistantModesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -380,7 +380,7 @@ pub async fn grok_list_grok_assistant_modes(configuration: &configuration::Confi
     }
 }
 
-pub async fn grok_measure_brand_visibility_in_grok(configuration: &configuration::Configuration, prompt: &str, brand: &str, competitors: Option<Vec<String>>, brand_domain: Option<&str>, mode: Option<&str>, web_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokMeasureBrandVisibilityInGrokError>> {
+pub async fn grok_measure_brand_visibility_in_grok(configuration: &configuration::Configuration, prompt: &str, brand: &str, competitors: Option<Vec<String>>, brand_domain: Option<&str>, mode: Option<&str>, web_search: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokMeasureBrandVisibilityInGrokError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -453,7 +453,7 @@ pub async fn grok_measure_brand_visibility_in_grok(configuration: &configuration
     }
 }
 
-pub async fn grok_measure_brand_visibility_in_grok_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokMeasureBrandVisibilityInGrokPostError>> {
+pub async fn grok_measure_brand_visibility_in_grok_post(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GrokMeasureBrandVisibilityInGrokPostError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

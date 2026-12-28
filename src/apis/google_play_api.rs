@@ -95,7 +95,7 @@ pub enum GooglePlayTopChartsError {
 
 
 /// The top apps within a Play category.
-pub async fn google_play_browse_a_category(configuration: &configuration::Configuration, category_id: &str, country: Option<&str>, lang: Option<&str>, num: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayBrowseACategoryError>> {
+pub async fn google_play_browse_a_category(configuration: &configuration::Configuration, category_id: &str, country: Option<&str>, lang: Option<&str>, num: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayBrowseACategoryError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -161,7 +161,7 @@ pub async fn google_play_browse_a_category(configuration: &configuration::Config
 }
 
 /// Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what's-new.  `developer.developer_id` is the id from the app's developer link: numeric where Play has a custom developer page, otherwise the developer name (e.g. \"Spotify AB\"). Pass it as-is to `/developers/{developer}`. `version` and `android_version_text` can be \"Varies with device\"; `android_version` is then null.
-pub async fn google_play_get_app_detail(configuration: &configuration::Configuration, app_id: &str, country: Option<&str>, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetAppDetailError>> {
+pub async fn google_play_get_app_detail(configuration: &configuration::Configuration, app_id: &str, country: Option<&str>, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetAppDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -224,7 +224,7 @@ pub async fn google_play_get_app_detail(configuration: &configuration::Configura
 }
 
 /// The app's requested Android permissions, grouped.
-pub async fn google_play_get_app_permissions(configuration: &configuration::Configuration, app_id: &str, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetAppPermissionsError>> {
+pub async fn google_play_get_app_permissions(configuration: &configuration::Configuration, app_id: &str, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetAppPermissionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -284,7 +284,7 @@ pub async fn google_play_get_app_permissions(configuration: &configuration::Conf
 }
 
 /// Paginated app reviews: send `next_page_token` back as `page_token` for the next page.
-pub async fn google_play_get_app_reviews(configuration: &configuration::Configuration, app_id: &str, country: Option<&str>, lang: Option<&str>, sort: Option<&str>, count: Option<i32>, page_token: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetAppReviewsError>> {
+pub async fn google_play_get_app_reviews(configuration: &configuration::Configuration, app_id: &str, country: Option<&str>, lang: Option<&str>, sort: Option<&str>, count: Option<i64>, page_token: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetAppReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -356,7 +356,7 @@ pub async fn google_play_get_app_reviews(configuration: &configuration::Configur
 }
 
 /// A developer's published apps.
-pub async fn google_play_get_developer_apps(configuration: &configuration::Configuration, developer: &str, country: Option<&str>, lang: Option<&str>, num: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetDeveloperAppsError>> {
+pub async fn google_play_get_developer_apps(configuration: &configuration::Configuration, developer: &str, country: Option<&str>, lang: Option<&str>, num: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetDeveloperAppsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -422,7 +422,7 @@ pub async fn google_play_get_developer_apps(configuration: &configuration::Confi
 }
 
 /// Apps Google Play lists as similar to this one.
-pub async fn google_play_get_similar_apps(configuration: &configuration::Configuration, app_id: &str, country: Option<&str>, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetSimilarAppsError>> {
+pub async fn google_play_get_similar_apps(configuration: &configuration::Configuration, app_id: &str, country: Option<&str>, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetSimilarAppsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -485,7 +485,7 @@ pub async fn google_play_get_similar_apps(configuration: &configuration::Configu
 }
 
 /// The Google Play app/game category ids.
-pub async fn google_play_list_categories(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayListCategoriesError>> {
+pub async fn google_play_list_categories(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayListCategoriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -542,7 +542,7 @@ pub async fn google_play_list_categories(configuration: &configuration::Configur
 }
 
 /// Supported Google Play store countries and languages.
-pub async fn google_play_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayListMarketsError>> {
+pub async fn google_play_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayListMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -599,7 +599,7 @@ pub async fn google_play_list_markets(configuration: &configuration::Configurati
 }
 
 /// Search Google Play for apps and games (Play's first ~30 results; Play has no further pages).
-pub async fn google_play_search_apps(configuration: &configuration::Configuration, query: &str, country: Option<&str>, lang: Option<&str>, price: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlaySearchAppsError>> {
+pub async fn google_play_search_apps(configuration: &configuration::Configuration, query: &str, country: Option<&str>, lang: Option<&str>, price: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlaySearchAppsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -666,7 +666,7 @@ pub async fn google_play_search_apps(configuration: &configuration::Configuratio
 }
 
 /// Top charts for a collection, optionally scoped to a category.
-pub async fn google_play_top_charts(configuration: &configuration::Configuration, collection: &str, category: Option<&str>, country: Option<&str>, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayTopChartsError>> {
+pub async fn google_play_top_charts(configuration: &configuration::Configuration, collection: &str, category: Option<&str>, country: Option<&str>, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayTopChartsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

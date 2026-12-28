@@ -18,7 +18,7 @@ pub struct GitHubRepositoryFunding {
     #[serde(rename = "links", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub links: Option<Option<Vec<models::GitHubFundingLink>>>,
     #[serde(rename = "sponsorable_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub sponsorable_count: Option<Option<i32>>,
+    pub sponsorable_count: Option<Option<i64>>,
     #[serde(rename = "sponsors_link", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsors_link: Option<Option<String>>,
 }

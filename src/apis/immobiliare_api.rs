@@ -93,7 +93,7 @@ pub enum ImmobiliareSearchListingsError {
 
 
 /// Public agency/advertiser profile.
-pub async fn immobiliare_get_agency_profile(configuration: &configuration::Configuration, agency_id: i32, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareGetAgencyProfileError>> {
+pub async fn immobiliare_get_agency_profile(configuration: &configuration::Configuration, agency_id: i64, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareGetAgencyProfileError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -153,7 +153,7 @@ pub async fn immobiliare_get_agency_profile(configuration: &configuration::Confi
 }
 
 /// An agency's active listings.
-pub async fn immobiliare_get_an_agency_s_listings(configuration: &configuration::Configuration, agency_id: i32, market: Option<&str>, contract: Option<&str>, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareGetAnAgencySListingsError>> {
+pub async fn immobiliare_get_an_agency_s_listings(configuration: &configuration::Configuration, agency_id: i64, market: Option<&str>, contract: Option<&str>, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareGetAnAgencySListingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -219,7 +219,7 @@ pub async fn immobiliare_get_an_agency_s_listings(configuration: &configuration:
 }
 
 /// Full detail for a single listing.
-pub async fn immobiliare_get_listing_detail(configuration: &configuration::Configuration, listing_id: i32, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareGetListingDetailError>> {
+pub async fn immobiliare_get_listing_detail(configuration: &configuration::Configuration, listing_id: i64, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareGetListingDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -350,7 +350,7 @@ pub async fn immobiliare_immobiliare_scraper_health_check_head(configuration: &c
     }
 }
 
-pub async fn immobiliare_list_filter_enums(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareListFilterEnumsError>> {
+pub async fn immobiliare_list_filter_enums(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareListFilterEnumsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -406,7 +406,7 @@ pub async fn immobiliare_list_filter_enums(configuration: &configuration::Config
     }
 }
 
-pub async fn immobiliare_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareListMarketsError>> {
+pub async fn immobiliare_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareListMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -463,7 +463,7 @@ pub async fn immobiliare_list_markets(configuration: &configuration::Configurati
 }
 
 /// Resolve a place name to region/province/city ids usable in search.
-pub async fn immobiliare_location_autocomplete(configuration: &configuration::Configuration, query: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareLocationAutocompleteError>> {
+pub async fn immobiliare_location_autocomplete(configuration: &configuration::Configuration, query: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareLocationAutocompleteError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -524,7 +524,7 @@ pub async fn immobiliare_location_autocomplete(configuration: &configuration::Co
 }
 
 /// Historical €/m² price statistics for an area.
-pub async fn immobiliare_price_m_time_series(configuration: &configuration::Configuration, region_id: &str, market: Option<&str>, province_id: Option<&str>, city_id: Option<&str>, contract: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliarePriceMTimeSeriesError>> {
+pub async fn immobiliare_price_m_time_series(configuration: &configuration::Configuration, region_id: &str, market: Option<&str>, province_id: Option<&str>, city_id: Option<&str>, contract: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliarePriceMTimeSeriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -594,7 +594,7 @@ pub async fn immobiliare_price_m_time_series(configuration: &configuration::Conf
 }
 
 /// Search Immobiliare-group listings (scope by location + contract + filters).
-pub async fn immobiliare_search_listings(configuration: &configuration::Configuration, market: Option<&str>, location: Option<&str>, region_id: Option<&str>, province_id: Option<&str>, city_id: Option<&str>, contract: Option<&str>, category: Option<&str>, price_min: Option<i32>, price_max: Option<i32>, surface_min: Option<i32>, surface_max: Option<i32>, rooms_min: Option<i32>, rooms_max: Option<i32>, bathrooms_min: Option<i32>, sort: Option<&str>, page: Option<i32>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareSearchListingsError>> {
+pub async fn immobiliare_search_listings(configuration: &configuration::Configuration, market: Option<&str>, location: Option<&str>, region_id: Option<&str>, province_id: Option<&str>, city_id: Option<&str>, contract: Option<&str>, category: Option<&str>, price_min: Option<i64>, price_max: Option<i64>, surface_min: Option<i64>, surface_max: Option<i64>, rooms_min: Option<i64>, rooms_max: Option<i64>, bathrooms_min: Option<i64>, sort: Option<&str>, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<ImmobiliareSearchListingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

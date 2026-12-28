@@ -71,7 +71,7 @@ pub enum AppStoreTopChartsError {
 
 
 /// App detail: bundle id, version, pricing, ratings, genres, min OS, size, languages, screenshots, in-app purchases and version history.
-pub async fn app_store_get_app_detail(configuration: &configuration::Configuration, app_id: &str, country: Option<&str>, lang: Option<&str>, include_extras: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreGetAppDetailError>> {
+pub async fn app_store_get_app_detail(configuration: &configuration::Configuration, app_id: &str, country: Option<&str>, lang: Option<&str>, include_extras: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreGetAppDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -137,7 +137,7 @@ pub async fn app_store_get_app_detail(configuration: &configuration::Configurati
 }
 
 /// Paginated customer reviews (50 per page, up to 10 pages).
-pub async fn app_store_get_app_reviews(configuration: &configuration::Configuration, app_id: &str, country: Option<&str>, page: Option<i32>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreGetAppReviewsError>> {
+pub async fn app_store_get_app_reviews(configuration: &configuration::Configuration, app_id: &str, country: Option<&str>, page: Option<i64>, sort: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreGetAppReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -203,7 +203,7 @@ pub async fn app_store_get_app_reviews(configuration: &configuration::Configurat
 }
 
 /// Developer info and their published apps.
-pub async fn app_store_get_developer_apps(configuration: &configuration::Configuration, artist_id: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreGetDeveloperAppsError>> {
+pub async fn app_store_get_developer_apps(configuration: &configuration::Configuration, artist_id: &str, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreGetDeveloperAppsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -263,7 +263,7 @@ pub async fn app_store_get_developer_apps(configuration: &configuration::Configu
 }
 
 /// The Apple App Store genre/category ids.
-pub async fn app_store_list_genres(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreListGenresError>> {
+pub async fn app_store_list_genres(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreListGenresError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -320,7 +320,7 @@ pub async fn app_store_list_genres(configuration: &configuration::Configuration,
 }
 
 /// Supported App Store country codes.
-pub async fn app_store_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreListMarketsError>> {
+pub async fn app_store_list_markets(configuration: &configuration::Configuration, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreListMarketsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -377,7 +377,7 @@ pub async fn app_store_list_markets(configuration: &configuration::Configuration
 }
 
 /// Search the Apple App Store.
-pub async fn app_store_search_apps(configuration: &configuration::Configuration, query: &str, country: Option<&str>, entity: Option<&str>, limit: Option<i32>, offset: Option<i32>, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreSearchAppsError>> {
+pub async fn app_store_search_apps(configuration: &configuration::Configuration, query: &str, country: Option<&str>, entity: Option<&str>, limit: Option<i64>, offset: Option<i64>, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreSearchAppsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -450,7 +450,7 @@ pub async fn app_store_search_apps(configuration: &configuration::Configuration,
 }
 
 /// Top charts, optionally scoped to a genre.
-pub async fn app_store_top_charts(configuration: &configuration::Configuration, country: Option<&str>, r#type: Option<&str>, genre: Option<i32>, limit: Option<i32>, entity: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i32>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreTopChartsError>> {
+pub async fn app_store_top_charts(configuration: &configuration::Configuration, country: Option<&str>, r#type: Option<&str>, genre: Option<i64>, limit: Option<i64>, entity: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AppStoreTopChartsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

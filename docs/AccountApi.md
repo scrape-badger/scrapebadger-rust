@@ -104,7 +104,7 @@ This account's async-request webhook deliveries of the last 24 h, newest first. 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**limit** | Option<**i32**> | How many deliveries to return (1-200). |  |[default to 50]
+**limit** | Option<**i64**> | How many deliveries to return (1-200). |  |[default to 50]
 
 ### Return type
 

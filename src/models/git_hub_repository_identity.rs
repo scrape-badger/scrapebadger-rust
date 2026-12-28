@@ -24,7 +24,7 @@ pub struct GitHubRepositoryIdentity {
     #[serde(rename = "is_empty")]
     pub is_empty: bool,
     #[serde(rename = "id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub id: Option<Option<i32>>,
+    pub id: Option<Option<i64>>,
     #[serde(rename = "node_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub node_id: Option<Option<String>>,
     #[serde(rename = "description", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -66,17 +66,19 @@ pub struct GitHubRepositoryIdentity {
     #[serde(rename = "topics", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub topics: Option<Option<Vec<String>>>,
     #[serde(rename = "stars", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub stars: Option<Option<i32>>,
+    pub stars: Option<Option<i64>>,
+    /// Actual subscribers, not REST watchers_count's star alias.
     #[serde(rename = "watchers", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub watchers: Option<Option<i32>>,
+    pub watchers: Option<Option<i64>>,
     #[serde(rename = "forks", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub forks: Option<Option<i32>>,
+    pub forks: Option<Option<i64>>,
     #[serde(rename = "network_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub network_count: Option<Option<i32>>,
+    pub network_count: Option<Option<i64>>,
+    /// Website issue badge, excluding pull requests.
     #[serde(rename = "open_issues_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub open_issues_count: Option<Option<i32>>,
+    pub open_issues_count: Option<Option<i64>>,
     #[serde(rename = "open_pull_requests_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub open_pull_requests_count: Option<Option<i32>>,
+    pub open_pull_requests_count: Option<Option<i64>>,
     #[serde(rename = "open_issues_count_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub open_issues_count_approximate: Option<Option<bool>>,
     #[serde(rename = "open_pull_requests_count_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -89,34 +91,36 @@ pub struct GitHubRepositoryIdentity {
     pub is_open_issues_count_capped: Option<Option<bool>>,
     #[serde(rename = "is_open_pull_requests_count_capped", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub is_open_pull_requests_count_capped: Option<Option<bool>>,
+    /// Combined public REST count, when available.
     #[serde(rename = "open_issues_and_pull_requests_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub open_issues_and_pull_requests_count: Option<Option<i32>>,
+    pub open_issues_and_pull_requests_count: Option<Option<i64>>,
     #[serde(rename = "commits_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub commits_count: Option<Option<i32>>,
+    pub commits_count: Option<Option<i64>>,
     #[serde(rename = "commits_display", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub commits_display: Option<Option<String>>,
     #[serde(rename = "commits_count_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub commits_count_approximate: Option<Option<bool>>,
     #[serde(rename = "branches_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub branches_count: Option<Option<i32>>,
+    pub branches_count: Option<Option<i64>>,
     #[serde(rename = "branches_count_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub branches_count_approximate: Option<Option<bool>>,
     #[serde(rename = "tags_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub tags_count: Option<Option<i32>>,
+    pub tags_count: Option<Option<i64>>,
     #[serde(rename = "releases_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub releases_count: Option<Option<i32>>,
+    pub releases_count: Option<Option<i64>>,
     #[serde(rename = "contributors_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub contributors_count: Option<Option<i32>>,
+    pub contributors_count: Option<Option<i64>>,
     #[serde(rename = "contributors_count_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub contributors_count_approximate: Option<Option<bool>>,
     #[serde(rename = "used_by_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub used_by_count: Option<Option<i32>>,
+    pub used_by_count: Option<Option<i64>>,
     #[serde(rename = "used_by_count_approximate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub used_by_count_approximate: Option<Option<bool>>,
     #[serde(rename = "security_advisories_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub security_advisories_count: Option<Option<i32>>,
+    pub security_advisories_count: Option<Option<i64>>,
+    /// Root entries, including directories; not a recursive file count.
     #[serde(rename = "files_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub files_count: Option<Option<i32>>,
+    pub files_count: Option<Option<i64>>,
     #[serde(rename = "files_truncated", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub files_truncated: Option<Option<bool>>,
     #[serde(rename = "has_issues", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -148,7 +152,7 @@ pub struct GitHubRepositoryIdentity {
     #[serde(rename = "pull_request_creation_policy", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub pull_request_creation_policy: Option<Option<String>>,
     #[serde(rename = "size_kb", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub size_kb: Option<Option<i32>>,
+    pub size_kb: Option<Option<i64>>,
     #[serde(rename = "clone_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub clone_url: Option<Option<String>>,
     #[serde(rename = "ssh_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

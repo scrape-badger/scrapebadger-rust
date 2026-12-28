@@ -21,7 +21,7 @@ pub struct FilterRuleUpdate {
     #[serde(rename = "interval_seconds", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub interval_seconds: Option<Option<f64>>,
     #[serde(rename = "max_results_per_poll", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub max_results_per_poll: Option<Option<i32>>,
+    pub max_results_per_poll: Option<Option<i64>>,
     #[serde(rename = "status", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub status: Option<Option<String>>,
     #[serde(rename = "webhook_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

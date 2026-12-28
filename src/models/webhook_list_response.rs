@@ -17,12 +17,12 @@ pub struct WebhookListResponse {
     #[serde(rename = "webhooks")]
     pub webhooks: Vec<models::WebhookListItem>,
     #[serde(rename = "total")]
-    pub total: i32,
+    pub total: i64,
 }
 
 impl WebhookListResponse {
     /// List of webhooks.
-    pub fn new(webhooks: Vec<models::WebhookListItem>, total: i32) -> WebhookListResponse {
+    pub fn new(webhooks: Vec<models::WebhookListItem>, total: i64) -> WebhookListResponse {
         WebhookListResponse {
             webhooks,
             total,
