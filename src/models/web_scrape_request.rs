@@ -38,7 +38,7 @@ pub struct WebScrapeRequest {
     /// Output format for the scraped content. Default: html.
     #[serde(rename = "format", skip_serializing_if = "Option::is_none")]
     pub format: Option<Format>,
-    /// Force JavaScript rendering. Default: false.
+    /// Render the page in a browser. Default: false.
     #[serde(rename = "render_js", skip_serializing_if = "Option::is_none")]
     pub render_js: Option<bool>,
     /// CSS selector or XPath to wait for before extracting.
@@ -62,7 +62,7 @@ pub struct WebScrapeRequest {
     /// Auto-retry on blocking page detection. Default: true.
     #[serde(rename = "retry_on_block", skip_serializing_if = "Option::is_none")]
     pub retry_on_block: Option<bool>,
-    /// ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A per-host override that pins a country takes precedence. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
+    /// ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A host whose preset enforces a country keeps it; the response's preset.used.country is the country used. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
     #[serde(rename = "country", skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
     /// Additional HTTP headers for the target request.
@@ -89,6 +89,18 @@ pub struct WebScrapeRequest {
     /// Natural language instruction for AI extraction.
     #[serde(rename = "ai_prompt", skip_serializing_if = "Option::is_none")]
     pub ai_prompt: Option<String>,
+    /// Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded.
+    #[serde(rename = "wait_until", skip_serializing_if = "Option::is_none")]
+    pub wait_until: Option<WaitUntil>,
+    /// false returns the target's first answer (a 301 or 302 with its Location header) instead of following it. It is always an HTTP fetch, so it cannot be combined with render_js or other browser options. Default: true.
+    #[serde(rename = "follow_redirects", skip_serializing_if = "Option::is_none")]
+    pub follow_redirects: Option<bool>,
+    /// false returns whatever the target answered, including a page that looks blocked or empty, as a normal billed result. Use it for a site whose real pages are mistaken for a block. Default: true.
+    #[serde(rename = "block_detection", skip_serializing_if = "Option::is_none")]
+    pub block_detection: Option<bool>,
+    /// How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto.
+    #[serde(rename = "preset", skip_serializing_if = "Option::is_none")]
+    pub preset: Option<Preset>,
 }
 
 impl WebScrapeRequest {
@@ -120,6 +132,10 @@ impl WebScrapeRequest {
             max_cost: None,
             ai_extract: None,
             ai_prompt: None,
+            wait_until: None,
+            follow_redirects: None,
+            block_detection: None,
+            preset: None,
         }
     }
 }
@@ -191,6 +207,40 @@ pub enum Format {
 impl Default for Format {
     fn default() -> Format {
         Self::Html
+    }
+}
+/// Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum WaitUntil {
+    #[serde(rename = "commit")]
+    Commit,
+    #[serde(rename = "domcontentloaded")]
+    Domcontentloaded,
+    #[serde(rename = "load")]
+    Load,
+    #[serde(rename = "networkidle")]
+    Networkidle,
+}
+
+impl Default for WaitUntil {
+    fn default() -> WaitUntil {
+        Self::Commit
+    }
+}
+/// How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Preset {
+    #[serde(rename = "auto")]
+    Auto,
+    #[serde(rename = "prefer")]
+    Prefer,
+    #[serde(rename = "off")]
+    Off,
+}
+
+impl Default for Preset {
+    fn default() -> Preset {
+        Self::Auto
     }
 }
 

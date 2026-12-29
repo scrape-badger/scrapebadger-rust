@@ -228,6 +228,8 @@ docs/WallapopApi.md
 docs/WalmartApi.md
 docs/WebApi.md
 docs/WebDetectRequest.md
+docs/WebPreset.md
+docs/WebPresetSettings.md
 docs/WebScrapeRequest.md
 docs/WebhookCreate.md
 docs/WebhookDeliveries.md
@@ -489,6 +491,8 @@ src/models/vinted_status.rs
 src/models/vinted_user_profile.rs
 src/models/vinted_user_summary.rs
 src/models/web_detect_request.rs
+src/models/web_preset.rs
+src/models/web_preset_settings.rs
 src/models/web_scrape_request.rs
 src/models/webhook_create.rs
 src/models/webhook_deliveries.rs
