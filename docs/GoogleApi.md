@@ -1875,7 +1875,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_search_products
 
-> serde_json::Value google_search_products(q, gl, min_price, max_price, sort_by, hl, domain, lr, page, start, free_shipping, on_sale, safe, nfpr, tbs, shoprs, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_search_products(q, gl, min_price, max_price, sort_by, hl, domain, lr, page, start, free_shipping, on_sale, include_ads, safe, nfpr, tbs, shoprs, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Search products
 
 ### Parameters
@@ -1895,6 +1895,7 @@ Name | Type | Description  | Required | Notes
 **start** | Option<**i64**> | Number of results to skip. |  |
 **free_shipping** | Option<**bool**> | Only products with free shipping. |  |[default to false]
 **on_sale** | Option<**bool**> | Only products on sale. |  |[default to false]
+**include_ads** | Option<**bool**> | When the results page has no sponsored products, read them from Google's ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. |  |[default to false]
 **safe** | Option<**String**> | SafeSearch: `active` or `off`. |  |[default to off]
 **nfpr** | Option<**i64**> | `1` turns off results for a corrected spelling. |  |[default to 0]
 **tbs** | Option<**String**> | Google's own advanced filter string. |  |

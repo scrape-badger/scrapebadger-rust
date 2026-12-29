@@ -3686,7 +3686,7 @@ pub async fn google_search_patents(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn google_search_products(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, min_price: Option<i64>, max_price: Option<i64>, sort_by: Option<&str>, hl: Option<&str>, domain: Option<&str>, lr: Option<&str>, page: Option<i64>, start: Option<i64>, free_shipping: Option<bool>, on_sale: Option<bool>, safe: Option<&str>, nfpr: Option<i64>, tbs: Option<&str>, shoprs: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchProductsError>> {
+pub async fn google_search_products(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, min_price: Option<i64>, max_price: Option<i64>, sort_by: Option<&str>, hl: Option<&str>, domain: Option<&str>, lr: Option<&str>, page: Option<i64>, start: Option<i64>, free_shipping: Option<bool>, on_sale: Option<bool>, include_ads: Option<bool>, safe: Option<&str>, nfpr: Option<i64>, tbs: Option<&str>, shoprs: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3727,6 +3727,9 @@ pub async fn google_search_products(configuration: &configuration::Configuration
     }
     if let Some(ref local_var_str) = on_sale {
         local_var_req_builder = local_var_req_builder.query(&[("on_sale", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = include_ads {
+        local_var_req_builder = local_var_req_builder.query(&[("include_ads", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = safe {
         local_var_req_builder = local_var_req_builder.query(&[("safe", &local_var_str.to_string())]);
