@@ -942,7 +942,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_google_web_search
 
-> serde_json::Value google_google_web_search(q, gl, hl, num, start, domain, device, user_agent, require_resolved_links, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, ai_overview, mode, expand_related_questions, oq, sourceid, ie, google_domain, lat, lon, radius, color_scheme, tbm, udm, no_cache, as_dt, as_epq, as_eq, as_lq, as_nlo, as_nhi, as_oq, as_q, as_qdr, as_rq, as_sitesearch, pages, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_google_web_search(q, gl, hl, num, start, domain, device, user_agent, require_resolved_links, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, ai_overview, include_ads, mode, expand_related_questions, oq, sourceid, ie, google_domain, lat, lon, radius, color_scheme, tbm, udm, no_cache, as_dt, as_epq, as_eq, as_lq, as_nlo, as_nhi, as_oq, as_q, as_qdr, as_rq, as_sitesearch, pages, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Google web search
 
 Search Google and get structured results (organic, ads, KG, AI overview, PAA).
@@ -977,6 +977,7 @@ Name | Type | Description  | Required | Notes
 **ibp** | Option<**String**> | Layout control |  |
 **uds** | Option<**String**> | Google filter string |  |
 **ai_overview** | Option<**bool**> | Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged. |  |[default to false]
+**include_ads** | Option<**bool**> | When the results page has no text ads, read them from Google's ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only. |  |[default to false]
 **mode** | Option<**String**> |  |  |[default to full]
 **expand_related_questions** | Option<**String**> | Open all People Also Ask answers (true) or the first N (0-99). |  |
 **oq** | Option<**String**> | Original query sent to Google. Defaults to q; an empty string omits it. |  |

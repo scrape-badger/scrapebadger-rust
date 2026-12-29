@@ -1968,7 +1968,7 @@ pub async fn google_google_shorts_search(configuration: &configuration::Configur
 }
 
 /// Search Google and get structured results (organic, ads, KG, AI overview, PAA).
-pub async fn google_google_web_search(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, hl: Option<&str>, num: Option<i64>, start: Option<i64>, domain: Option<&str>, device: Option<&str>, user_agent: Option<&str>, require_resolved_links: Option<bool>, output: Option<&str>, location: Option<&str>, lr: Option<&str>, tbs: Option<&str>, safe: Option<&str>, uule: Option<&str>, filter: Option<i64>, nfpr: Option<i64>, cr: Option<&str>, ludocid: Option<&str>, lsig: Option<&str>, kgmid: Option<&str>, si: Option<&str>, ibp: Option<&str>, uds: Option<&str>, ai_overview: Option<bool>, mode: Option<&str>, expand_related_questions: Option<&str>, oq: Option<&str>, sourceid: Option<&str>, ie: Option<&str>, google_domain: Option<&str>, lat: Option<f64>, lon: Option<f64>, radius: Option<f64>, color_scheme: Option<&str>, tbm: Option<&str>, udm: Option<&str>, no_cache: Option<bool>, as_dt: Option<&str>, as_epq: Option<&str>, as_eq: Option<&str>, as_lq: Option<&str>, as_nlo: Option<&str>, as_nhi: Option<&str>, as_oq: Option<&str>, as_q: Option<&str>, as_qdr: Option<&str>, as_rq: Option<&str>, as_sitesearch: Option<&str>, pages: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleWebSearchError>> {
+pub async fn google_google_web_search(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, hl: Option<&str>, num: Option<i64>, start: Option<i64>, domain: Option<&str>, device: Option<&str>, user_agent: Option<&str>, require_resolved_links: Option<bool>, output: Option<&str>, location: Option<&str>, lr: Option<&str>, tbs: Option<&str>, safe: Option<&str>, uule: Option<&str>, filter: Option<i64>, nfpr: Option<i64>, cr: Option<&str>, ludocid: Option<&str>, lsig: Option<&str>, kgmid: Option<&str>, si: Option<&str>, ibp: Option<&str>, uds: Option<&str>, ai_overview: Option<bool>, include_ads: Option<bool>, mode: Option<&str>, expand_related_questions: Option<&str>, oq: Option<&str>, sourceid: Option<&str>, ie: Option<&str>, google_domain: Option<&str>, lat: Option<f64>, lon: Option<f64>, radius: Option<f64>, color_scheme: Option<&str>, tbm: Option<&str>, udm: Option<&str>, no_cache: Option<bool>, as_dt: Option<&str>, as_epq: Option<&str>, as_eq: Option<&str>, as_lq: Option<&str>, as_nlo: Option<&str>, as_nhi: Option<&str>, as_oq: Option<&str>, as_q: Option<&str>, as_qdr: Option<&str>, as_rq: Option<&str>, as_sitesearch: Option<&str>, pages: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleWebSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2048,6 +2048,9 @@ pub async fn google_google_web_search(configuration: &configuration::Configurati
     }
     if let Some(ref local_var_str) = ai_overview {
         local_var_req_builder = local_var_req_builder.query(&[("ai_overview", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = include_ads {
+        local_var_req_builder = local_var_req_builder.query(&[("include_ads", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = mode {
         local_var_req_builder = local_var_req_builder.query(&[("mode", &local_var_str.to_string())]);
