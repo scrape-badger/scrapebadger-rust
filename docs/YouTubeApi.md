@@ -84,7 +84,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_channel_about
 
-> serde_json::Value youtube_channel_about(channel_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_channel_about(channel_id, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Channel about
 
 ### Parameters
@@ -93,6 +93,8 @@ Channel about
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **channel_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -119,7 +121,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_channel_playlists
 
-> serde_json::Value youtube_channel_playlists(channel_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_channel_playlists(channel_id, gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Channel playlists
 
 ### Parameters
@@ -128,6 +130,9 @@ Channel playlists
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **channel_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -154,7 +159,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_channel_shorts
 
-> serde_json::Value youtube_channel_shorts(channel_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_channel_shorts(channel_id, include_published_at, gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Channel shorts
 
 ### Parameters
@@ -163,6 +168,10 @@ Channel shorts
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **channel_id** | **String** |  | [required] |
+**include_published_at** | Option<**bool**> | Also look up when each Short was published. Slower. |  |[default to false]
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -189,7 +198,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_channel_streams
 
-> serde_json::Value youtube_channel_streams(channel_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_channel_streams(channel_id, gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Channel streams
 
 ### Parameters
@@ -198,6 +207,9 @@ Channel streams
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **channel_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -224,7 +236,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_channel_videos
 
-> serde_json::Value youtube_channel_videos(channel_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_channel_videos(channel_id, gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Channel videos
 
 ### Parameters
@@ -233,6 +245,9 @@ Channel videos
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **channel_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -259,7 +274,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_comment_replies
 
-> serde_json::Value youtube_comment_replies(video_id, comment_id, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_comment_replies(video_id, comment_id, continuation, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Comment replies
 
 ### Parameters
@@ -270,6 +285,8 @@ Name | Type | Description  | Required | Notes
 **video_id** | **String** |  | [required] |
 **comment_id** | **String** |  | [required] |
 **continuation** | **String** | Replies continuation token | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -296,7 +313,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_community_post_comments
 
-> serde_json::Value youtube_community_post_comments(post_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_community_post_comments(post_id, gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Community post comments
 
 ### Parameters
@@ -305,6 +322,9 @@ Community post comments
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **post_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -331,7 +351,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_community_posts
 
-> serde_json::Value youtube_community_posts(channel_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_community_posts(channel_id, gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Community posts
 
 ### Parameters
@@ -340,6 +360,9 @@ Community posts
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **channel_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -400,7 +423,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_get_a_community_post
 
-> serde_json::Value youtube_get_a_community_post(post_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_get_a_community_post(post_id, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get a community post
 
 ### Parameters
@@ -409,6 +432,8 @@ Get a community post
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **post_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -435,7 +460,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_get_a_mix_radio_queue
 
-> serde_json::Value youtube_get_a_mix_radio_queue(playlist_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_get_a_mix_radio_queue(playlist_id, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get a mix / radio queue
 
 ### Parameters
@@ -444,6 +469,8 @@ Get a mix / radio queue
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **playlist_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -470,7 +497,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_get_a_short
 
-> serde_json::Value youtube_get_a_short(video_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_get_a_short(video_id, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get a Short
 
 ### Parameters
@@ -479,6 +506,8 @@ Get a Short
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **video_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -544,7 +573,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_get_playlist_detail
 
-> serde_json::Value youtube_get_playlist_detail(playlist_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_get_playlist_detail(playlist_id, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get playlist detail
 
 ### Parameters
@@ -553,6 +582,8 @@ Get playlist detail
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **playlist_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -618,7 +649,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_guest_home_feed
 
-> serde_json::Value youtube_guest_home_feed(prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_guest_home_feed(gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Guest home feed
 
 ### Parameters
@@ -626,6 +657,9 @@ Guest home feed
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -691,7 +725,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_list_caption_tracks
 
-> serde_json::Value youtube_list_caption_tracks(video_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_list_caption_tracks(video_id, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 List caption tracks
 
 ### Parameters
@@ -700,6 +734,8 @@ List caption tracks
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **video_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -726,7 +762,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_live_chat_messages
 
-> serde_json::Value youtube_live_chat_messages(video_id, continuation, replay, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_live_chat_messages(video_id, continuation, replay, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Live chat messages
 
 ### Parameters
@@ -737,6 +773,8 @@ Name | Type | Description  | Required | Notes
 **video_id** | **String** |  | [required] |
 **continuation** | Option<**String**> |  |  |
 **replay** | Option<**bool**> |  |  |[default to false]
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -798,7 +836,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_playlist_items_page
 
-> serde_json::Value youtube_playlist_items_page(playlist_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_playlist_items_page(playlist_id, gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Playlist items page
 
 ### Parameters
@@ -807,6 +845,9 @@ Playlist items page
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **playlist_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -833,7 +874,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_related_videos
 
-> serde_json::Value youtube_related_videos(video_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_related_videos(video_id, gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Related videos
 
 ### Parameters
@@ -842,6 +883,9 @@ Related videos
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **video_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -868,7 +912,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_resolve_handle_url_to_id
 
-> serde_json::Value youtube_resolve_handle_url_to_id(handle, url, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_resolve_handle_url_to_id(handle, url, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Resolve handle/URL to id
 
 ### Parameters
@@ -878,6 +922,8 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **handle** | Option<**String**> |  |  |
 **url** | Option<**String**> |  |  |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -904,7 +950,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_search_within_a_channel
 
-> serde_json::Value youtube_search_within_a_channel(channel_id, query, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_search_within_a_channel(channel_id, query, gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Search within a channel
 
 ### Parameters
@@ -914,6 +960,9 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **channel_id** | **String** |  | [required] |
 **query** | **String** | Search keywords | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -985,7 +1034,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_search_youtube_music
 
-> serde_json::Value youtube_search_youtube_music(query, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_search_youtube_music(query, gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Search YouTube Music
 
 ### Parameters
@@ -994,6 +1043,9 @@ Search YouTube Music
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **query** | **String** | Search keywords | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1020,7 +1072,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_shorts_by_sound
 
-> serde_json::Value youtube_shorts_by_sound(sound_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_shorts_by_sound(sound_id, gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Shorts by sound
 
 ### Parameters
@@ -1029,6 +1081,9 @@ Shorts by sound
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **sound_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1055,7 +1110,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_stream_formats
 
-> serde_json::Value youtube_stream_formats(video_id, client, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_stream_formats(video_id, client, gl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Stream formats
 
 Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
@@ -1067,6 +1122,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **video_id** | **String** |  | [required] |
 **client** | Option<**String**> | IOS|ANDROID|WEB |  |[default to IOS]
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1093,7 +1149,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_subscriber_count_fast
 
-> serde_json::Value youtube_subscriber_count_fast(channel_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_subscriber_count_fast(channel_id, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Subscriber count (fast)
 
 ### Parameters
@@ -1102,6 +1158,8 @@ Subscriber count (fast)
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **channel_id** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1162,7 +1220,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_trending_shorts
 
-> serde_json::Value youtube_trending_shorts(prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_trending_shorts(gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Trending shorts
 
 ### Parameters
@@ -1170,6 +1228,9 @@ Trending shorts
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1196,7 +1257,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_trending_videos
 
-> serde_json::Value youtube_trending_videos(gl, r#type, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_trending_videos(gl, r#type, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Trending videos
 
 ### Parameters
@@ -1206,6 +1267,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **gl** | Option<**String**> |  |  |
 **r#type** | Option<**String**> | now|music|gaming|movies |  |[default to now]
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1301,7 +1363,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_video_comments
 
-> serde_json::Value youtube_video_comments(video_id, sort_by, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_video_comments(video_id, sort_by, continuation, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Video comments
 
 ### Parameters
@@ -1312,6 +1374,8 @@ Name | Type | Description  | Required | Notes
 **video_id** | **String** |  | [required] |
 **sort_by** | Option<**String**> | top|newest |  |[default to top]
 **continuation** | Option<**String**> |  |  |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1338,7 +1402,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_video_transcript
 
-> serde_json::Value youtube_video_transcript(video_id, language, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_video_transcript(video_id, language, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Video transcript
 
 ### Parameters
@@ -1348,6 +1412,8 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **video_id** | **String** |  | [required] |
 **language** | Option<**String**> | BCP-47 language code |  |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1374,7 +1440,7 @@ Name | Type | Description  | Required | Notes
 
 ## youtube_videos_under_a_hashtag
 
-> serde_json::Value youtube_videos_under_a_hashtag(tag, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value youtube_videos_under_a_hashtag(tag, gl, hl, continuation, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Videos under a hashtag
 
 ### Parameters
@@ -1383,6 +1449,9 @@ Videos under a hashtag
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **tag** | **String** |  | [required] |
+**gl** | Option<**String**> | Country of the answer, a two-letter code, e.g. `us`. |  |
+**hl** | Option<**String**> | Language of the answer, e.g. `en`. |  |
+**continuation** | Option<**String**> | Token of the next page, from the previous answer. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |

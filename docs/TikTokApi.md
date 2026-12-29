@@ -130,7 +130,7 @@ Name | Type | Description  | Required | Notes
 
 ## tiktok_get_comment_replies
 
-> serde_json::Value tiktok_get_comment_replies(comment_id, video_id, region, count, cursor, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value tiktok_get_comment_replies(comment_id, video_id, region, count, cursor, username, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get comment replies
 
 Get replies to a TikTok comment (best-effort).
@@ -145,6 +145,7 @@ Name | Type | Description  | Required | Notes
 **region** | Option<**String**> |  |  |[default to US]
 **count** | Option<**i64**> |  |  |[default to 20]
 **cursor** | Option<**String**> | Pagination cursor from a prior page's pagination.cursor |  |
+**username** | Option<**String**> | Username of the video's author; makes the lookup faster and more reliable. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -171,7 +172,7 @@ Name | Type | Description  | Required | Notes
 
 ## tiktok_get_comments
 
-> serde_json::Value tiktok_get_comments(video_id, region, count, cursor, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value tiktok_get_comments(video_id, region, count, cursor, username, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get comments
 
 Get top-level comments on a TikTok video.
@@ -185,6 +186,7 @@ Name | Type | Description  | Required | Notes
 **region** | Option<**String**> |  |  |[default to US]
 **count** | Option<**i64**> |  |  |[default to 20]
 **cursor** | Option<**String**> | Pagination cursor from a prior page's pagination.cursor |  |
+**username** | Option<**String**> | Username of the video's author; makes the lookup faster and more reliable. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -567,7 +569,7 @@ Name | Type | Description  | Required | Notes
 
 ## tiktok_get_related_videos
 
-> serde_json::Value tiktok_get_related_videos(video_id, region, count, cursor, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value tiktok_get_related_videos(video_id, region, count, cursor, username, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get related videos
 
 Get TikTok's related videos for a given video.
@@ -581,6 +583,7 @@ Name | Type | Description  | Required | Notes
 **region** | Option<**String**> |  |  |[default to US]
 **count** | Option<**i64**> |  |  |[default to 16]
 **cursor** | Option<**String**> | Continuation cursor from the previous page |  |
+**username** | Option<**String**> | Username of the video's author; makes the lookup faster and more reliable. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -685,7 +688,7 @@ Name | Type | Description  | Required | Notes
 
 ## tiktok_get_transcript
 
-> serde_json::Value tiktok_get_transcript(video_id, region, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value tiktok_get_transcript(video_id, region, username, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get transcript
 
 Get subtitle/caption tracks for a TikTok video.
@@ -697,6 +700,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **video_id** | **String** |  | [required] |
 **region** | Option<**String**> |  |  |[default to US]
+**username** | Option<**String**> | Username of the video's author; makes the lookup faster and more reliable. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |

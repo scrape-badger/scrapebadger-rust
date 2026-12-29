@@ -98,7 +98,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_play_get_app_permissions
 
-> serde_json::Value google_play_get_app_permissions(app_id, lang, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_play_get_app_permissions(app_id, lang, country, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get app permissions
 
 The app's requested Android permissions, grouped.
@@ -110,6 +110,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **app_id** | **String** | Android package id, e.g. 'com.whatsapp'. | [required] |
 **lang** | Option<**String**> | Play content language (hl), e.g. 'en' or 'pt-BR' |  |[default to en]
+**country** | Option<**String**> | Play storefront country, a two-letter code. |  |[default to US]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |

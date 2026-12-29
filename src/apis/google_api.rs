@@ -15,6 +15,30 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration};
 
 
+/// struct for typed errors of method [`google_flight_booking_options`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GoogleFlightBookingOptionsError {
+    Status422(models::HttpValidationError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`google_get_an_ad`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GoogleGetAnAdError {
+    Status422(models::HttpValidationError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`google_get_an_advertiser`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GoogleGetAnAdvertiserError {
+    Status422(models::HttpValidationError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`google_get_author_citations_per_year_chart`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -238,6 +262,22 @@ pub enum GoogleResolveError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`google_search_ads`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GoogleSearchAdsError {
+    Status422(models::HttpValidationError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`google_search_advertisers`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GoogleSearchAdvertisersError {
+    Status422(models::HttpValidationError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`google_search_google_images`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -274,6 +314,14 @@ pub enum GoogleSearchGoogleNewsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GoogleSearchGoogleScholarError {
+    Status422(models::HttpValidationError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`google_search_google_trends`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GoogleSearchGoogleTrendsError {
     Status422(models::HttpValidationError),
     UnknownValue(serde_json::Value),
 }
@@ -326,6 +374,14 @@ pub enum GoogleTrendingNewsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`google_trending_now`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GoogleTrendingNowError {
+    Status422(models::HttpValidationError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`google_trending_searches`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -342,6 +398,205 @@ pub enum GoogleTrendsTopicAutocompleteError {
     UnknownValue(serde_json::Value),
 }
 
+
+/// Where a selected flight can be booked (the airline and travel agencies) and at what price. Slower than a flight search.
+pub async fn google_flight_booking_options(configuration: &configuration::Configuration, selection_token: &str, currency: Option<&str>, gl: Option<&str>, hl: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleFlightBookingOptionsError>> {
+    let local_var_configuration = configuration;
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/google/flights/booking_options", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    local_var_req_builder = local_var_req_builder.query(&[("selection_token", &selection_token.to_string())]);
+    if let Some(ref local_var_str) = currency {
+        local_var_req_builder = local_var_req_builder.query(&[("currency", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = gl {
+        local_var_req_builder = local_var_req_builder.query(&[("gl", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = hl {
+        local_var_req_builder = local_var_req_builder.query(&[("hl", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = r#async {
+        local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = async_wait {
+        local_var_req_builder = local_var_req_builder.query(&[("async_wait", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = callback_url {
+        local_var_req_builder = local_var_req_builder.query(&[("callback_url", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = idempotency_key2 {
+        local_var_req_builder = local_var_req_builder.query(&[("idempotency_key", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(local_var_param_value) = prefer {
+        local_var_req_builder = local_var_req_builder.header("Prefer", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = x_callback_url {
+        local_var_req_builder = local_var_req_builder.header("X-Callback-URL", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = idempotency_key {
+        local_var_req_builder = local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
+    }
+    if let Some(ref local_var_apikey) = local_var_configuration.api_key {
+        let local_var_key = local_var_apikey.key.clone();
+        let local_var_value = match local_var_apikey.prefix {
+            Some(ref local_var_prefix) => format!("{} {}", local_var_prefix, local_var_key),
+            None => local_var_key,
+        };
+        local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = local_var_client.execute(local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GoogleFlightBookingOptionsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// One ad of the Google Ads Transparency Center with its variants, dates and regions.
+pub async fn google_get_an_ad(configuration: &configuration::Configuration, advertiser_id: &str, creative_id: &str, region: Option<&str>, political: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGetAnAdError>> {
+    let local_var_configuration = configuration;
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/google/ads/creative", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    local_var_req_builder = local_var_req_builder.query(&[("advertiser_id", &advertiser_id.to_string())]);
+    local_var_req_builder = local_var_req_builder.query(&[("creative_id", &creative_id.to_string())]);
+    if let Some(ref local_var_str) = region {
+        local_var_req_builder = local_var_req_builder.query(&[("region", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = political {
+        local_var_req_builder = local_var_req_builder.query(&[("political", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = r#async {
+        local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = async_wait {
+        local_var_req_builder = local_var_req_builder.query(&[("async_wait", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = callback_url {
+        local_var_req_builder = local_var_req_builder.query(&[("callback_url", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = idempotency_key2 {
+        local_var_req_builder = local_var_req_builder.query(&[("idempotency_key", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(local_var_param_value) = prefer {
+        local_var_req_builder = local_var_req_builder.header("Prefer", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = x_callback_url {
+        local_var_req_builder = local_var_req_builder.header("X-Callback-URL", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = idempotency_key {
+        local_var_req_builder = local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
+    }
+    if let Some(ref local_var_apikey) = local_var_configuration.api_key {
+        let local_var_key = local_var_apikey.key.clone();
+        let local_var_value = match local_var_apikey.prefix {
+            Some(ref local_var_prefix) => format!("{} {}", local_var_prefix, local_var_key),
+            None => local_var_key,
+        };
+        local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = local_var_client.execute(local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GoogleGetAnAdError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// An advertiser of the Google Ads Transparency Center: name, country, verification and number of ads.
+pub async fn google_get_an_advertiser(configuration: &configuration::Configuration, advertiser_id: &str, region: Option<&str>, start_date: Option<&str>, end_date: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGetAnAdvertiserError>> {
+    let local_var_configuration = configuration;
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/google/ads/advertiser", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    local_var_req_builder = local_var_req_builder.query(&[("advertiser_id", &advertiser_id.to_string())]);
+    if let Some(ref local_var_str) = region {
+        local_var_req_builder = local_var_req_builder.query(&[("region", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = start_date {
+        local_var_req_builder = local_var_req_builder.query(&[("start_date", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = end_date {
+        local_var_req_builder = local_var_req_builder.query(&[("end_date", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = r#async {
+        local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = async_wait {
+        local_var_req_builder = local_var_req_builder.query(&[("async_wait", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = callback_url {
+        local_var_req_builder = local_var_req_builder.query(&[("callback_url", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = idempotency_key2 {
+        local_var_req_builder = local_var_req_builder.query(&[("idempotency_key", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(local_var_param_value) = prefer {
+        local_var_req_builder = local_var_req_builder.header("Prefer", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = x_callback_url {
+        local_var_req_builder = local_var_req_builder.header("X-Callback-URL", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = idempotency_key {
+        local_var_req_builder = local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
+    }
+    if let Some(ref local_var_apikey) = local_var_configuration.api_key {
+        let local_var_key = local_var_apikey.key.clone();
+        let local_var_value = match local_var_apikey.prefix {
+            Some(ref local_var_prefix) => format!("{} {}", local_var_prefix, local_var_key),
+            None => local_var_key,
+        };
+        local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = local_var_client.execute(local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GoogleGetAnAdvertiserError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
 
 /// Return the citations-per-year chart for a Google Scholar author.
 pub async fn google_get_author_citations_per_year_chart(configuration: &configuration::Configuration, author_id: &str, hl: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGetAuthorCitationsPerYearChartError>> {
@@ -404,7 +659,7 @@ pub async fn google_get_author_citations_per_year_chart(configuration: &configur
     }
 }
 
-pub async fn google_get_business_posts(configuration: &configuration::Configuration, data_id: &str, next_page_token: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGetBusinessPostsError>> {
+pub async fn google_get_business_posts(configuration: &configuration::Configuration, data_id: &str, next_page_token: Option<&str>, gl: Option<&str>, hl: Option<&str>, place_id: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGetBusinessPostsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -415,6 +670,15 @@ pub async fn google_get_business_posts(configuration: &configuration::Configurat
     local_var_req_builder = local_var_req_builder.query(&[("data_id", &data_id.to_string())]);
     if let Some(ref local_var_str) = next_page_token {
         local_var_req_builder = local_var_req_builder.query(&[("next_page_token", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = gl {
+        local_var_req_builder = local_var_req_builder.query(&[("gl", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = hl {
+        local_var_req_builder = local_var_req_builder.query(&[("hl", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = place_id {
+        local_var_req_builder = local_var_req_builder.query(&[("place_id", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -593,7 +857,7 @@ pub async fn google_get_place_details(configuration: &configuration::Configurati
     }
 }
 
-pub async fn google_get_place_photos(configuration: &configuration::Configuration, data_id: &str, hl: Option<&str>, next_page_token: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGetPlacePhotosError>> {
+pub async fn google_get_place_photos(configuration: &configuration::Configuration, data_id: &str, hl: Option<&str>, next_page_token: Option<&str>, gl: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGetPlacePhotosError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -607,6 +871,9 @@ pub async fn google_get_place_photos(configuration: &configuration::Configuratio
     }
     if let Some(ref local_var_str) = next_page_token {
         local_var_req_builder = local_var_req_builder.query(&[("next_page_token", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = gl {
+        local_var_req_builder = local_var_req_builder.query(&[("gl", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -656,7 +923,7 @@ pub async fn google_get_place_photos(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn google_get_place_reviews(configuration: &configuration::Configuration, data_id: &str, sort_by: Option<&str>, hl: Option<&str>, next_page_token: Option<&str>, results: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGetPlaceReviewsError>> {
+pub async fn google_get_place_reviews(configuration: &configuration::Configuration, data_id: &str, sort_by: Option<&str>, hl: Option<&str>, next_page_token: Option<&str>, results: Option<i64>, gl: Option<&str>, offset: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGetPlaceReviewsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -676,6 +943,12 @@ pub async fn google_get_place_reviews(configuration: &configuration::Configurati
     }
     if let Some(ref local_var_str) = results {
         local_var_req_builder = local_var_req_builder.query(&[("results", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = gl {
+        local_var_req_builder = local_var_req_builder.query(&[("gl", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = offset {
+        local_var_req_builder = local_var_req_builder.query(&[("offset", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -793,7 +1066,7 @@ pub async fn google_get_scholar_author_profile(configuration: &configuration::Co
 }
 
 /// Get a stock or index quote from Google Finance.
-pub async fn google_get_stock_index_quote(configuration: &configuration::Configuration, q: &str, hl: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGetStockIndexQuoteError>> {
+pub async fn google_get_stock_index_quote(configuration: &configuration::Configuration, q: &str, hl: Option<&str>, gl: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGetStockIndexQuoteError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -804,6 +1077,9 @@ pub async fn google_get_stock_index_quote(configuration: &configuration::Configu
     local_var_req_builder = local_var_req_builder.query(&[("q", &q.to_string())]);
     if let Some(ref local_var_str) = hl {
         local_var_req_builder = local_var_req_builder.query(&[("hl", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = gl {
+        local_var_req_builder = local_var_req_builder.query(&[("gl", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -1094,7 +1370,7 @@ pub async fn google_google_flights_calendar_cheapest_fare_per_date(configuration
 }
 
 /// Search Google Flights for available itineraries.
-pub async fn google_google_flights_search(configuration: &configuration::Configuration, departure_id: &str, arrival_id: &str, outbound_date: &str, return_date: Option<&str>, trip_type: Option<&str>, adults: Option<i64>, children: Option<i64>, infants_in_seat: Option<i64>, infants_on_lap: Option<i64>, travel_class: Option<&str>, currency: Option<&str>, gl: Option<&str>, hl: Option<&str>, stops: Option<&str>, max_price: Option<i64>, sort_by: Option<&str>, departure_token: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleFlightsSearchError>> {
+pub async fn google_google_flights_search(configuration: &configuration::Configuration, departure_id: &str, arrival_id: &str, outbound_date: &str, return_date: Option<&str>, trip_type: Option<&str>, adults: Option<i64>, children: Option<i64>, infants_in_seat: Option<i64>, infants_on_lap: Option<i64>, travel_class: Option<&str>, currency: Option<&str>, gl: Option<&str>, hl: Option<&str>, stops: Option<&str>, max_price: Option<i64>, sort_by: Option<&str>, departure_token: Option<&str>, legs: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleFlightsSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1146,6 +1422,9 @@ pub async fn google_google_flights_search(configuration: &configuration::Configu
     }
     if let Some(ref local_var_str) = departure_token {
         local_var_req_builder = local_var_req_builder.query(&[("departure_token", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = legs {
+        local_var_req_builder = local_var_req_builder.query(&[("legs", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -1607,7 +1886,7 @@ pub async fn google_google_search_suggestions(configuration: &configuration::Con
 }
 
 /// Return short-form video results (YouTube Shorts, TikToks) from Google Shorts mode.
-pub async fn google_google_shorts_search(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, hl: Option<&str>, domain: Option<&str>, num: Option<i64>, start: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleShortsSearchError>> {
+pub async fn google_google_shorts_search(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, hl: Option<&str>, domain: Option<&str>, num: Option<i64>, start: Option<i64>, safe: Option<&str>, nfpr: Option<i64>, tbs: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleShortsSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1630,6 +1909,15 @@ pub async fn google_google_shorts_search(configuration: &configuration::Configur
     }
     if let Some(ref local_var_str) = start {
         local_var_req_builder = local_var_req_builder.query(&[("start", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = safe {
+        local_var_req_builder = local_var_req_builder.query(&[("safe", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = nfpr {
+        local_var_req_builder = local_var_req_builder.query(&[("nfpr", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = tbs {
+        local_var_req_builder = local_var_req_builder.query(&[("tbs", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -1680,7 +1968,7 @@ pub async fn google_google_shorts_search(configuration: &configuration::Configur
 }
 
 /// Search Google and get structured results (organic, ads, KG, AI overview, PAA).
-pub async fn google_google_web_search(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, hl: Option<&str>, num: Option<i64>, start: Option<i64>, domain: Option<&str>, device: Option<&str>, user_agent: Option<&str>, require_resolved_links: Option<bool>, output: Option<&str>, location: Option<&str>, lr: Option<&str>, tbs: Option<&str>, safe: Option<&str>, uule: Option<&str>, filter: Option<i64>, nfpr: Option<i64>, cr: Option<&str>, ludocid: Option<&str>, lsig: Option<&str>, kgmid: Option<&str>, si: Option<&str>, ibp: Option<&str>, uds: Option<&str>, ai_overview: Option<bool>, mode: Option<&str>, expand_related_questions: Option<&str>, oq: Option<&str>, sourceid: Option<&str>, ie: Option<&str>, google_domain: Option<&str>, lat: Option<f64>, lon: Option<f64>, radius: Option<f64>, color_scheme: Option<&str>, tbm: Option<&str>, udm: Option<&str>, no_cache: Option<bool>, as_dt: Option<&str>, as_epq: Option<&str>, as_eq: Option<&str>, as_lq: Option<&str>, as_nlo: Option<&str>, as_nhi: Option<&str>, as_oq: Option<&str>, as_q: Option<&str>, as_qdr: Option<&str>, as_rq: Option<&str>, as_sitesearch: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleWebSearchError>> {
+pub async fn google_google_web_search(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, hl: Option<&str>, num: Option<i64>, start: Option<i64>, domain: Option<&str>, device: Option<&str>, user_agent: Option<&str>, require_resolved_links: Option<bool>, output: Option<&str>, location: Option<&str>, lr: Option<&str>, tbs: Option<&str>, safe: Option<&str>, uule: Option<&str>, filter: Option<i64>, nfpr: Option<i64>, cr: Option<&str>, ludocid: Option<&str>, lsig: Option<&str>, kgmid: Option<&str>, si: Option<&str>, ibp: Option<&str>, uds: Option<&str>, ai_overview: Option<bool>, mode: Option<&str>, expand_related_questions: Option<&str>, oq: Option<&str>, sourceid: Option<&str>, ie: Option<&str>, google_domain: Option<&str>, lat: Option<f64>, lon: Option<f64>, radius: Option<f64>, color_scheme: Option<&str>, tbm: Option<&str>, udm: Option<&str>, no_cache: Option<bool>, as_dt: Option<&str>, as_epq: Option<&str>, as_eq: Option<&str>, as_lq: Option<&str>, as_nlo: Option<&str>, as_nhi: Option<&str>, as_oq: Option<&str>, as_q: Option<&str>, as_qdr: Option<&str>, as_rq: Option<&str>, as_sitesearch: Option<&str>, pages: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleGoogleWebSearchError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1833,6 +2121,9 @@ pub async fn google_google_web_search(configuration: &configuration::Configurati
     if let Some(ref local_var_str) = as_sitesearch {
         local_var_req_builder = local_var_req_builder.query(&[("as_sitesearch", &local_var_str.to_string())]);
     }
+    if let Some(ref local_var_str) = pages {
+        local_var_req_builder = local_var_req_builder.query(&[("pages", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
     }
@@ -1953,7 +2244,7 @@ pub async fn google_hotel_details(configuration: &configuration::Configuration, 
 }
 
 /// Get deep product details from Google's immersive product page.
-pub async fn google_immersive_product_detail(configuration: &configuration::Configuration, page_token: Option<&str>, product_id: Option<&str>, q: Option<&str>, gl: Option<&str>, hl: Option<&str>, catalog_id: Option<&str>, image_docid: Option<&str>, headline_offer_docid: Option<&str>, mid: Option<&str>, include_offers: Option<bool>, include_variants: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleImmersiveProductDetailError>> {
+pub async fn google_immersive_product_detail(configuration: &configuration::Configuration, page_token: Option<&str>, product_id: Option<&str>, q: Option<&str>, gl: Option<&str>, hl: Option<&str>, catalog_id: Option<&str>, image_docid: Option<&str>, headline_offer_docid: Option<&str>, mid: Option<&str>, include_offers: Option<bool>, include_variants: Option<bool>, domain: Option<&str>, resolve_deep_urls: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleImmersiveProductDetailError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1993,6 +2284,12 @@ pub async fn google_immersive_product_detail(configuration: &configuration::Conf
     }
     if let Some(ref local_var_str) = include_variants {
         local_var_req_builder = local_var_req_builder.query(&[("include_variants", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = domain {
+        local_var_req_builder = local_var_req_builder.query(&[("domain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = resolve_deep_urls {
+        local_var_req_builder = local_var_req_builder.query(&[("resolve_deep_urls", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -2042,7 +2339,7 @@ pub async fn google_immersive_product_detail(configuration: &configuration::Conf
     }
 }
 
-pub async fn google_interest_by_region(configuration: &configuration::Configuration, q: &str, geo: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleInterestByRegionError>> {
+pub async fn google_interest_by_region(configuration: &configuration::Configuration, q: &str, geo: Option<&str>, date: Option<&str>, resolution: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleInterestByRegionError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2053,6 +2350,12 @@ pub async fn google_interest_by_region(configuration: &configuration::Configurat
     local_var_req_builder = local_var_req_builder.query(&[("q", &q.to_string())]);
     if let Some(ref local_var_str) = geo {
         local_var_req_builder = local_var_req_builder.query(&[("geo", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = date {
+        local_var_req_builder = local_var_req_builder.query(&[("date", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = resolution {
+        local_var_req_builder = local_var_req_builder.query(&[("resolution", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -2102,7 +2405,7 @@ pub async fn google_interest_by_region(configuration: &configuration::Configurat
     }
 }
 
-pub async fn google_interest_over_time(configuration: &configuration::Configuration, q: &str, geo: Option<&str>, date: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleInterestOverTimeError>> {
+pub async fn google_interest_over_time(configuration: &configuration::Configuration, q: &str, geo: Option<&str>, date: Option<&str>, category: Option<i64>, gprop: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleInterestOverTimeError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2116,6 +2419,12 @@ pub async fn google_interest_over_time(configuration: &configuration::Configurat
     }
     if let Some(ref local_var_str) = date {
         local_var_req_builder = local_var_req_builder.query(&[("date", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = gprop {
+        local_var_req_builder = local_var_req_builder.query(&[("gprop", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -2361,7 +2670,7 @@ pub async fn google_patent_details(configuration: &configuration::Configuration,
 }
 
 /// Related queries for a search term. Related topics are not available.
-pub async fn google_related_topics_queries(configuration: &configuration::Configuration, q: &str, geo: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleRelatedTopicsQueriesError>> {
+pub async fn google_related_topics_queries(configuration: &configuration::Configuration, q: &str, geo: Option<&str>, date: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleRelatedTopicsQueriesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2372,6 +2681,9 @@ pub async fn google_related_topics_queries(configuration: &configuration::Config
     local_var_req_builder = local_var_req_builder.query(&[("q", &q.to_string())]);
     if let Some(ref local_var_str) = geo {
         local_var_req_builder = local_var_req_builder.query(&[("geo", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = date {
+        local_var_req_builder = local_var_req_builder.query(&[("date", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -2458,8 +2770,171 @@ pub async fn google_resolve(configuration: &configuration::Configuration, google
     }
 }
 
+/// Ads in the Google Ads Transparency Center, by advertiser id or by domain or name.
+pub async fn google_search_ads(configuration: &configuration::Configuration, advertiser_id: Option<&str>, query: Option<&str>, region: Option<&str>, platform: Option<&str>, format: Option<&str>, start_date: Option<&str>, end_date: Option<&str>, political: Option<bool>, num: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchAdsError>> {
+    let local_var_configuration = configuration;
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/google/ads/search", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = advertiser_id {
+        local_var_req_builder = local_var_req_builder.query(&[("advertiser_id", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = query {
+        local_var_req_builder = local_var_req_builder.query(&[("query", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = region {
+        local_var_req_builder = local_var_req_builder.query(&[("region", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = platform {
+        local_var_req_builder = local_var_req_builder.query(&[("platform", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = format {
+        local_var_req_builder = local_var_req_builder.query(&[("format", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = start_date {
+        local_var_req_builder = local_var_req_builder.query(&[("start_date", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = end_date {
+        local_var_req_builder = local_var_req_builder.query(&[("end_date", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = political {
+        local_var_req_builder = local_var_req_builder.query(&[("political", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = num {
+        local_var_req_builder = local_var_req_builder.query(&[("num", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = r#async {
+        local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = async_wait {
+        local_var_req_builder = local_var_req_builder.query(&[("async_wait", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = callback_url {
+        local_var_req_builder = local_var_req_builder.query(&[("callback_url", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = idempotency_key2 {
+        local_var_req_builder = local_var_req_builder.query(&[("idempotency_key", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(local_var_param_value) = prefer {
+        local_var_req_builder = local_var_req_builder.header("Prefer", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = x_callback_url {
+        local_var_req_builder = local_var_req_builder.header("X-Callback-URL", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = idempotency_key {
+        local_var_req_builder = local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
+    }
+    if let Some(ref local_var_apikey) = local_var_configuration.api_key {
+        let local_var_key = local_var_apikey.key.clone();
+        let local_var_value = match local_var_apikey.prefix {
+            Some(ref local_var_prefix) => format!("{} {}", local_var_prefix, local_var_key),
+            None => local_var_key,
+        };
+        local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = local_var_client.execute(local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GoogleSearchAdsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Find advertisers and domains in the Google Ads Transparency Center by name.
+pub async fn google_search_advertisers(configuration: &configuration::Configuration, query: &str, region: Option<&str>, num: Option<i64>, num_domains: Option<i64>, country: Option<&str>, cursor: Option<&str>, fuzzy: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchAdvertisersError>> {
+    let local_var_configuration = configuration;
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/google/ads/advertisers", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    local_var_req_builder = local_var_req_builder.query(&[("query", &query.to_string())]);
+    if let Some(ref local_var_str) = region {
+        local_var_req_builder = local_var_req_builder.query(&[("region", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = num {
+        local_var_req_builder = local_var_req_builder.query(&[("num", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = num_domains {
+        local_var_req_builder = local_var_req_builder.query(&[("num_domains", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = country {
+        local_var_req_builder = local_var_req_builder.query(&[("country", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = fuzzy {
+        local_var_req_builder = local_var_req_builder.query(&[("fuzzy", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = r#async {
+        local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = async_wait {
+        local_var_req_builder = local_var_req_builder.query(&[("async_wait", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = callback_url {
+        local_var_req_builder = local_var_req_builder.query(&[("callback_url", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = idempotency_key2 {
+        local_var_req_builder = local_var_req_builder.query(&[("idempotency_key", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(local_var_param_value) = prefer {
+        local_var_req_builder = local_var_req_builder.header("Prefer", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = x_callback_url {
+        local_var_req_builder = local_var_req_builder.header("X-Callback-URL", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = idempotency_key {
+        local_var_req_builder = local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
+    }
+    if let Some(ref local_var_apikey) = local_var_configuration.api_key {
+        let local_var_key = local_var_apikey.key.clone();
+        let local_var_value = match local_var_apikey.prefix {
+            Some(ref local_var_prefix) => format!("{} {}", local_var_prefix, local_var_key),
+            None => local_var_key,
+        };
+        local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = local_var_client.execute(local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GoogleSearchAdvertisersError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
 /// Search Google Images for visual content.
-pub async fn google_search_google_images(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, hl: Option<&str>, tbs: Option<&str>, imgsz: Option<&str>, imgcolor: Option<&str>, imgtype: Option<&str>, safe: Option<&str>, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchGoogleImagesError>> {
+pub async fn google_search_google_images(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, hl: Option<&str>, tbs: Option<&str>, imgsz: Option<&str>, imgcolor: Option<&str>, imgtype: Option<&str>, safe: Option<&str>, page: Option<i64>, results: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchGoogleImagesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2491,6 +2966,9 @@ pub async fn google_search_google_images(configuration: &configuration::Configur
     }
     if let Some(ref local_var_str) = page {
         local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = results {
+        local_var_req_builder = local_var_req_builder.query(&[("results", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -2857,8 +3335,90 @@ pub async fn google_search_google_scholar(configuration: &configuration::Configu
     }
 }
 
+/// One endpoint for every kind of Google Trends data: pick interest over time, interest by region or related queries with `data_type`.
+pub async fn google_search_google_trends(configuration: &configuration::Configuration, q: &str, data_type: Option<&str>, geo: Option<&str>, date: Option<&str>, cat: Option<i64>, gprop: Option<&str>, region: Option<&str>, language: Option<&str>, tz: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchGoogleTrendsError>> {
+    let local_var_configuration = configuration;
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/google/trends/search", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    local_var_req_builder = local_var_req_builder.query(&[("q", &q.to_string())]);
+    if let Some(ref local_var_str) = data_type {
+        local_var_req_builder = local_var_req_builder.query(&[("data_type", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = geo {
+        local_var_req_builder = local_var_req_builder.query(&[("geo", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = date {
+        local_var_req_builder = local_var_req_builder.query(&[("date", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = cat {
+        local_var_req_builder = local_var_req_builder.query(&[("cat", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = gprop {
+        local_var_req_builder = local_var_req_builder.query(&[("gprop", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = region {
+        local_var_req_builder = local_var_req_builder.query(&[("region", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = language {
+        local_var_req_builder = local_var_req_builder.query(&[("language", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = tz {
+        local_var_req_builder = local_var_req_builder.query(&[("tz", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = r#async {
+        local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = async_wait {
+        local_var_req_builder = local_var_req_builder.query(&[("async_wait", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = callback_url {
+        local_var_req_builder = local_var_req_builder.query(&[("callback_url", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = idempotency_key2 {
+        local_var_req_builder = local_var_req_builder.query(&[("idempotency_key", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(local_var_param_value) = prefer {
+        local_var_req_builder = local_var_req_builder.header("Prefer", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = x_callback_url {
+        local_var_req_builder = local_var_req_builder.header("X-Callback-URL", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = idempotency_key {
+        local_var_req_builder = local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
+    }
+    if let Some(ref local_var_apikey) = local_var_configuration.api_key {
+        let local_var_key = local_var_apikey.key.clone();
+        let local_var_value = match local_var_apikey.prefix {
+            Some(ref local_var_prefix) => format!("{} {}", local_var_prefix, local_var_key),
+            None => local_var_key,
+        };
+        local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = local_var_client.execute(local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GoogleSearchGoogleTrendsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
 /// Search Google for video results.
-pub async fn google_search_google_videos(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, hl: Option<&str>, tbs: Option<&str>, safe: Option<&str>, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchGoogleVideosError>> {
+pub async fn google_search_google_videos(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, hl: Option<&str>, tbs: Option<&str>, safe: Option<&str>, page: Option<i64>, domain: Option<&str>, location: Option<&str>, uule: Option<&str>, lr: Option<&str>, nfpr: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchGoogleVideosError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -2881,6 +3441,21 @@ pub async fn google_search_google_videos(configuration: &configuration::Configur
     }
     if let Some(ref local_var_str) = page {
         local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = domain {
+        local_var_req_builder = local_var_req_builder.query(&[("domain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = location {
+        local_var_req_builder = local_var_req_builder.query(&[("location", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = uule {
+        local_var_req_builder = local_var_req_builder.query(&[("uule", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = lr {
+        local_var_req_builder = local_var_req_builder.query(&[("lr", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = nfpr {
+        local_var_req_builder = local_var_req_builder.query(&[("nfpr", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -3108,7 +3683,7 @@ pub async fn google_search_patents(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn google_search_products(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, min_price: Option<i64>, max_price: Option<i64>, sort_by: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchProductsError>> {
+pub async fn google_search_products(configuration: &configuration::Configuration, q: &str, gl: Option<&str>, min_price: Option<i64>, max_price: Option<i64>, sort_by: Option<&str>, hl: Option<&str>, domain: Option<&str>, lr: Option<&str>, page: Option<i64>, start: Option<i64>, free_shipping: Option<bool>, on_sale: Option<bool>, safe: Option<&str>, nfpr: Option<i64>, tbs: Option<&str>, shoprs: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleSearchProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3128,6 +3703,39 @@ pub async fn google_search_products(configuration: &configuration::Configuration
     }
     if let Some(ref local_var_str) = sort_by {
         local_var_req_builder = local_var_req_builder.query(&[("sort_by", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = hl {
+        local_var_req_builder = local_var_req_builder.query(&[("hl", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = domain {
+        local_var_req_builder = local_var_req_builder.query(&[("domain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = lr {
+        local_var_req_builder = local_var_req_builder.query(&[("lr", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = start {
+        local_var_req_builder = local_var_req_builder.query(&[("start", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = free_shipping {
+        local_var_req_builder = local_var_req_builder.query(&[("free_shipping", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = on_sale {
+        local_var_req_builder = local_var_req_builder.query(&[("on_sale", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = safe {
+        local_var_req_builder = local_var_req_builder.query(&[("safe", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = nfpr {
+        local_var_req_builder = local_var_req_builder.query(&[("nfpr", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = tbs {
+        local_var_req_builder = local_var_req_builder.query(&[("tbs", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = shoprs {
+        local_var_req_builder = local_var_req_builder.query(&[("shoprs", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -3309,7 +3917,82 @@ pub async fn google_trending_news(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn google_trending_searches(configuration: &configuration::Configuration, geo: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleTrendingSearchesError>> {
+/// Searches trending right now in a country, with the filters of Google Trends.
+pub async fn google_trending_now(configuration: &configuration::Configuration, geo: Option<&str>, hours: Option<i64>, category: Option<&str>, status: Option<&str>, sort: Option<&str>, hl: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleTrendingNowError>> {
+    let local_var_configuration = configuration;
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/google/trends/trending-now", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = geo {
+        local_var_req_builder = local_var_req_builder.query(&[("geo", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = hours {
+        local_var_req_builder = local_var_req_builder.query(&[("hours", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort {
+        local_var_req_builder = local_var_req_builder.query(&[("sort", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = hl {
+        local_var_req_builder = local_var_req_builder.query(&[("hl", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = r#async {
+        local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = async_wait {
+        local_var_req_builder = local_var_req_builder.query(&[("async_wait", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = callback_url {
+        local_var_req_builder = local_var_req_builder.query(&[("callback_url", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = idempotency_key2 {
+        local_var_req_builder = local_var_req_builder.query(&[("idempotency_key", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(local_var_param_value) = prefer {
+        local_var_req_builder = local_var_req_builder.header("Prefer", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = x_callback_url {
+        local_var_req_builder = local_var_req_builder.header("X-Callback-URL", local_var_param_value.to_string());
+    }
+    if let Some(local_var_param_value) = idempotency_key {
+        local_var_req_builder = local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
+    }
+    if let Some(ref local_var_apikey) = local_var_configuration.api_key {
+        let local_var_key = local_var_apikey.key.clone();
+        let local_var_value = match local_var_apikey.prefix {
+            Some(ref local_var_prefix) => format!("{} {}", local_var_prefix, local_var_key),
+            None => local_var_key,
+        };
+        local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = local_var_client.execute(local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GoogleTrendingNowError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn google_trending_searches(configuration: &configuration::Configuration, geo: Option<&str>, hl: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GoogleTrendingSearchesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -3319,6 +4002,9 @@ pub async fn google_trending_searches(configuration: &configuration::Configurati
 
     if let Some(ref local_var_str) = geo {
         local_var_req_builder = local_var_req_builder.query(&[("geo", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = hl {
+        local_var_req_builder = local_var_req_builder.query(&[("hl", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);

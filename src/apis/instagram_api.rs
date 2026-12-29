@@ -1390,7 +1390,7 @@ pub async fn instagram_search_hashtags(configuration: &configuration::Configurat
     }
 }
 
-pub async fn instagram_search_users(configuration: &configuration::Configuration, query: &str, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramSearchUsersError>> {
+pub async fn instagram_search_users(configuration: &configuration::Configuration, query: &str, amount: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<InstagramSearchUsersError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1399,6 +1399,9 @@ pub async fn instagram_search_users(configuration: &configuration::Configuration
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
     local_var_req_builder = local_var_req_builder.query(&[("query", &query.to_string())]);
+    if let Some(ref local_var_str) = amount {
+        local_var_req_builder = local_var_req_builder.query(&[("amount", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
     }

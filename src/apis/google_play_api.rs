@@ -224,7 +224,7 @@ pub async fn google_play_get_app_detail(configuration: &configuration::Configura
 }
 
 /// The app's requested Android permissions, grouped.
-pub async fn google_play_get_app_permissions(configuration: &configuration::Configuration, app_id: &str, lang: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetAppPermissionsError>> {
+pub async fn google_play_get_app_permissions(configuration: &configuration::Configuration, app_id: &str, lang: Option<&str>, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<GooglePlayGetAppPermissionsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -234,6 +234,9 @@ pub async fn google_play_get_app_permissions(configuration: &configuration::Conf
 
     if let Some(ref local_var_str) = lang {
         local_var_req_builder = local_var_req_builder.query(&[("lang", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = country {
+        local_var_req_builder = local_var_req_builder.query(&[("country", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);

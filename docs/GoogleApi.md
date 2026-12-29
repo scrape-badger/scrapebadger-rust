@@ -4,6 +4,9 @@ All URIs are relative to *https://scrapebadger.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**google_flight_booking_options**](GoogleApi.md#google_flight_booking_options) | **GET** /v1/google/flights/booking_options | Flight booking options
+[**google_get_an_ad**](GoogleApi.md#google_get_an_ad) | **GET** /v1/google/ads/creative | Get an ad
+[**google_get_an_advertiser**](GoogleApi.md#google_get_an_advertiser) | **GET** /v1/google/ads/advertiser | Get an advertiser
 [**google_get_author_citations_per_year_chart**](GoogleApi.md#google_get_author_citations_per_year_chart) | **GET** /v1/google/scholar/author/citation | Get author citations-per-year chart
 [**google_get_business_posts**](GoogleApi.md#google_get_business_posts) | **GET** /v1/google/maps/posts | Get business posts
 [**google_get_citation_formats_for_a_scholar_paper**](GoogleApi.md#google_get_citation_formats_for_a_scholar_paper) | **GET** /v1/google/scholar/cite | Get citation formats for a Scholar paper
@@ -32,20 +35,144 @@ Method | HTTP request | Description
 [**google_patent_details**](GoogleApi.md#google_patent_details) | **GET** /v1/google/patents/detail | Patent details
 [**google_related_topics_queries**](GoogleApi.md#google_related_topics_queries) | **GET** /v1/google/trends/related | Related topics & queries
 [**google_resolve**](GoogleApi.md#google_resolve) | **POST** /v1/google/resolve | Resolve
+[**google_search_ads**](GoogleApi.md#google_search_ads) | **GET** /v1/google/ads/search | Search ads
+[**google_search_advertisers**](GoogleApi.md#google_search_advertisers) | **GET** /v1/google/ads/advertisers | Search advertisers
 [**google_search_google_images**](GoogleApi.md#google_search_google_images) | **GET** /v1/google/images/search | Search Google Images
 [**google_search_google_jobs**](GoogleApi.md#google_search_google_jobs) | **GET** /v1/google/jobs/search | Search Google Jobs
 [**google_search_google_maps_places**](GoogleApi.md#google_search_google_maps_places) | **GET** /v1/google/maps/search | Search Google Maps places
 [**google_search_google_news**](GoogleApi.md#google_search_google_news) | **GET** /v1/google/news/search | Search Google News
 [**google_search_google_scholar**](GoogleApi.md#google_search_google_scholar) | **GET** /v1/google/scholar/search | Search Google Scholar
+[**google_search_google_trends**](GoogleApi.md#google_search_google_trends) | **GET** /v1/google/trends/search | Search Google Trends
 [**google_search_google_videos**](GoogleApi.md#google_search_google_videos) | **GET** /v1/google/videos/search | Search Google Videos
 [**google_search_hotels**](GoogleApi.md#google_search_hotels) | **GET** /v1/google/hotels/search | Search hotels
 [**google_search_patents**](GoogleApi.md#google_search_patents) | **GET** /v1/google/patents/search | Search patents
 [**google_search_products**](GoogleApi.md#google_search_products) | **GET** /v1/google/shopping/search | Search products
 [**google_search_scholar_author_profiles**](GoogleApi.md#google_search_scholar_author_profiles) | **GET** /v1/google/scholar/profiles | Search Scholar author profiles
 [**google_trending_news**](GoogleApi.md#google_trending_news) | **GET** /v1/google/news/trending | Trending news
+[**google_trending_now**](GoogleApi.md#google_trending_now) | **GET** /v1/google/trends/trending-now | Trending now
 [**google_trending_searches**](GoogleApi.md#google_trending_searches) | **GET** /v1/google/trends/trending | Trending searches
 [**google_trends_topic_autocomplete**](GoogleApi.md#google_trends_topic_autocomplete) | **GET** /v1/google/trends/autocomplete | Trends topic autocomplete
 
+
+
+## google_flight_booking_options
+
+> serde_json::Value google_flight_booking_options(selection_token, currency, gl, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+Flight booking options
+
+Where a selected flight can be booked (the airline and travel agencies) and at what price. Slower than a flight search.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**selection_token** | **String** | `selection_token` from a `/flights/search` offer (one-way or fully-selected itinerary). | [required] |
+**currency** | Option<**String**> | ISO-4217 currency code. |  |[default to USD]
+**gl** | Option<**String**> | Country code. |  |[default to us]
+**hl** | Option<**String**> | Language for the returned `booking_url`. |  |[default to en]
+**prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
+**x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
+**idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
+**r#async** | Option<**bool**> | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper. |  |
+**async_wait** | Option<**i64**> | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper. |  |
+**callback_url** | Option<**String**> | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper. |  |
+**idempotency_key2** | Option<**String**> | Query form of `Idempotency-Key`. Not sent to the scraper. |  |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## google_get_an_ad
+
+> serde_json::Value google_get_an_ad(advertiser_id, creative_id, region, political, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+Get an ad
+
+One ad of the Google Ads Transparency Center with its variants, dates and regions.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**advertiser_id** | **String** | Advertiser id, e.g. `AR01614014350098432001`. | [required] |
+**creative_id** | **String** | Creative id, e.g. `CR01234567890123456789`. | [required] |
+**region** | Option<**String**> | Country the ads were shown in, e.g. `US`; `anywhere` for all. |  |[default to US]
+**political** | Option<**bool**> | Only political ads. Accepted but not applied yet. |  |[default to false]
+**prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
+**x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
+**idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
+**r#async** | Option<**bool**> | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper. |  |
+**async_wait** | Option<**i64**> | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper. |  |
+**callback_url** | Option<**String**> | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper. |  |
+**idempotency_key2** | Option<**String**> | Query form of `Idempotency-Key`. Not sent to the scraper. |  |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## google_get_an_advertiser
+
+> serde_json::Value google_get_an_advertiser(advertiser_id, region, start_date, end_date, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+Get an advertiser
+
+An advertiser of the Google Ads Transparency Center: name, country, verification and number of ads.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**advertiser_id** | **String** | Advertiser id, e.g. `AR01614014350098432001`. | [required] |
+**region** | Option<**String**> | Country the ads were shown in, e.g. `US`; `anywhere` for all. |  |[default to US]
+**start_date** | Option<**String**> | Only ads still running on or after this day (YYYY-MM-DD). |  |
+**end_date** | Option<**String**> | Only ads first shown on or before this day (YYYY-MM-DD). |  |
+**prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
+**x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
+**idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
+**r#async** | Option<**bool**> | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper. |  |
+**async_wait** | Option<**i64**> | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper. |  |
+**callback_url** | Option<**String**> | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper. |  |
+**idempotency_key2** | Option<**String**> | Query form of `Idempotency-Key`. Not sent to the scraper. |  |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## google_get_author_citations_per_year_chart
@@ -88,7 +215,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_get_business_posts
 
-> serde_json::Value google_get_business_posts(data_id, next_page_token, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_get_business_posts(data_id, next_page_token, gl, hl, place_id, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get business posts
 
 ### Parameters
@@ -98,6 +225,9 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **data_id** | **String** | Maps data ID | [required] |
 **next_page_token** | Option<**String**> |  |  |
+**gl** | Option<**String**> | Country code |  |[default to us]
+**hl** | Option<**String**> | Language code |  |[default to en]
+**place_id** | Option<**String**> | Google place ID (ChIJ...) |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -200,7 +330,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_get_place_photos
 
-> serde_json::Value google_get_place_photos(data_id, hl, next_page_token, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_get_place_photos(data_id, hl, next_page_token, gl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get place photos
 
 ### Parameters
@@ -211,6 +341,7 @@ Name | Type | Description  | Required | Notes
 **data_id** | **String** | Maps data ID | [required] |
 **hl** | Option<**String**> |  |  |[default to en]
 **next_page_token** | Option<**String**> |  |  |
+**gl** | Option<**String**> | Country code |  |[default to us]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -237,7 +368,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_get_place_reviews
 
-> serde_json::Value google_get_place_reviews(data_id, sort_by, hl, next_page_token, results, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_get_place_reviews(data_id, sort_by, hl, next_page_token, results, gl, offset, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get place reviews
 
 ### Parameters
@@ -250,6 +381,8 @@ Name | Type | Description  | Required | Notes
 **hl** | Option<**String**> |  |  |[default to en]
 **next_page_token** | Option<**String**> | Cursor from the previous response's pagination.next; omit for page 1. |  |
 **results** | Option<**i64**> |  |  |[default to 10]
+**gl** | Option<**String**> | Country code |  |[default to us]
+**offset** | Option<**i64**> | Review offset (0-based) |  |[default to 0]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -316,7 +449,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_get_stock_index_quote
 
-> serde_json::Value google_get_stock_index_quote(q, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_get_stock_index_quote(q, hl, gl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get stock/index quote
 
 Get a stock or index quote from Google Finance.
@@ -328,6 +461,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **q** | **String** | Ticker and exchange (e.g. \"AAPL:NASDAQ\", \"BTC-USD\") | [required] |
 **hl** | Option<**String**> | Language code |  |[default to en]
+**gl** | Option<**String**> | Country of the answer, a two-letter code. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -489,7 +623,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_google_flights_search
 
-> serde_json::Value google_google_flights_search(departure_id, arrival_id, outbound_date, return_date, trip_type, adults, children, infants_in_seat, infants_on_lap, travel_class, currency, gl, hl, stops, max_price, sort_by, departure_token, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_google_flights_search(departure_id, arrival_id, outbound_date, return_date, trip_type, adults, children, infants_in_seat, infants_on_lap, travel_class, currency, gl, hl, stops, max_price, sort_by, departure_token, legs, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Google Flights search
 
 Search Google Flights for available itineraries.
@@ -516,6 +650,7 @@ Name | Type | Description  | Required | Notes
 **max_price** | Option<**i64**> |  |  |
 **sort_by** | Option<**String**> | top (Google's order) | price (cheapest first) |  |[default to top]
 **departure_token** | Option<**String**> | A round-trip offer's departure_token; returns the return-leg flights for that selected outbound (round-trip only). |  |
+**legs** | Option<**String**> | Multi-city trips only (`trip_type=multi_city`): a JSON array of 2-5 flights, each `{\"departure_id\",\"arrival_id\",\"date\"}`. `departure_id`, `arrival_id` and `outbound_date` are then ignored. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -762,7 +897,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_google_shorts_search
 
-> serde_json::Value google_google_shorts_search(q, gl, hl, domain, num, start, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_google_shorts_search(q, gl, hl, domain, num, start, safe, nfpr, tbs, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Google Shorts search
 
 Return short-form video results (YouTube Shorts, TikToks) from Google Shorts mode.
@@ -778,6 +913,9 @@ Name | Type | Description  | Required | Notes
 **domain** | Option<**String**> | Google domain |  |[default to google.com]
 **num** | Option<**i64**> | Results per page |  |[default to 20]
 **start** | Option<**i64**> | Pagination offset |  |[default to 0]
+**safe** | Option<**String**> | SafeSearch: `active` or `off`. |  |[default to off]
+**nfpr** | Option<**i64**> | `1` turns off results for a corrected spelling. |  |[default to 0]
+**tbs** | Option<**String**> | Google's own advanced filter string. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -804,7 +942,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_google_web_search
 
-> serde_json::Value google_google_web_search(q, gl, hl, num, start, domain, device, user_agent, require_resolved_links, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, ai_overview, mode, expand_related_questions, oq, sourceid, ie, google_domain, lat, lon, radius, color_scheme, tbm, udm, no_cache, as_dt, as_epq, as_eq, as_lq, as_nlo, as_nhi, as_oq, as_q, as_qdr, as_rq, as_sitesearch, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_google_web_search(q, gl, hl, num, start, domain, device, user_agent, require_resolved_links, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, ai_overview, mode, expand_related_questions, oq, sourceid, ie, google_domain, lat, lon, radius, color_scheme, tbm, udm, no_cache, as_dt, as_epq, as_eq, as_lq, as_nlo, as_nhi, as_oq, as_q, as_qdr, as_rq, as_sitesearch, pages, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Google web search
 
 Search Google and get structured results (organic, ads, KG, AI overview, PAA).
@@ -863,6 +1001,7 @@ Name | Type | Description  | Required | Notes
 **as_qdr** | Option<**String**> | Time range, such as d, w, m or y1. |  |
 **as_rq** | Option<**String**> | Related URL; availability depends on Google. |  |
 **as_sitesearch** | Option<**String**> | Restrict results to a site. |  |
+**pages** | Option<**i64**> | Consecutive result pages to fetch together as one consistent set of pages, starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html. Each page is billed as one Search request; a request that cannot deliver every page fails with 503 (X-Upstream-Status: 502) and is not billed. |  |[default to 1]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -930,7 +1069,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_immersive_product_detail
 
-> serde_json::Value google_immersive_product_detail(page_token, product_id, q, gl, hl, catalog_id, image_docid, headline_offer_docid, mid, include_offers, include_variants, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_immersive_product_detail(page_token, product_id, q, gl, hl, catalog_id, image_docid, headline_offer_docid, mid, include_offers, include_variants, domain, resolve_deep_urls, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Immersive product detail
 
 Get deep product details from Google's immersive product page.
@@ -951,6 +1090,8 @@ Name | Type | Description  | Required | Notes
 **mid** | Option<**String**> | Optional Google Knowledge-Graph ``mid``. |  |
 **include_offers** | Option<**bool**> | When true, also return the full merchant-offer list. Adds ~1 s. |  |[default to false]
 **include_variants** | Option<**bool**> | When true, also return size/colour variants. Adds ~1 s. |  |[default to false]
+**domain** | Option<**String**> | Google domain (\"google.com\" / \"google.co.uk\" / …) to look the product up on. |  |[default to google.com]
+**resolve_deep_urls** | Option<**bool**> | When true (only meaningful with `include_offers=true`), every offer whose `link` is still Google's redirect (`https://www.google.com/goto?url=...`) gets the merchant's own product URL, read from the product's seller pages. Usually adds 10–30 s. An offer whose merchant is not on those pages keeps the redirect, which still opens the store in a browser. |  |[default to false]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -977,7 +1118,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_interest_by_region
 
-> serde_json::Value google_interest_by_region(q, geo, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_interest_by_region(q, geo, date, resolution, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Interest by region
 
 ### Parameters
@@ -987,6 +1128,8 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **q** | **String** | Search term | [required] |
 **geo** | Option<**String**> |  |  |[default to ]
+**date** | Option<**String**> |  |  |[default to today 12-m]
+**resolution** | Option<**String**> | Region granularity. `auto` (default) uses Google's widget default, which is `COUNTRY` for worldwide queries and `REGION` (state/province) for single-country queries. Overriding to `COUNTRY` when `geo` is set returns HTTP 400 from Google — use `REGION`, `DMA`, or `CITY` in that case. |  |[default to auto]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1013,7 +1156,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_interest_over_time
 
-> serde_json::Value google_interest_over_time(q, geo, date, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_interest_over_time(q, geo, date, category, gprop, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Interest over time
 
 ### Parameters
@@ -1024,6 +1167,8 @@ Name | Type | Description  | Required | Notes
 **q** | **String** | Search terms | [required] |
 **geo** | Option<**String**> |  |  |[default to ]
 **date** | Option<**String**> |  |  |[default to today 12-m]
+**category** | Option<**i64**> | Category filter (0 = all) |  |[default to 0]
+**gprop** | Option<**String**> | Property: web, images, news, froogle, youtube |  |[default to ]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1164,7 +1309,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_related_topics_queries
 
-> serde_json::Value google_related_topics_queries(q, geo, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_related_topics_queries(q, geo, date, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Related topics & queries
 
 Related queries for a search term. Related topics are not available.
@@ -1176,6 +1321,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **q** | **String** | Search term | [required] |
 **geo** | Option<**String**> |  |  |[default to ]
+**date** | Option<**String**> |  |  |[default to today 12-m]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1230,9 +1376,98 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## google_search_ads
+
+> serde_json::Value google_search_ads(advertiser_id, query, region, platform, format, start_date, end_date, political, num, cursor, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+Search ads
+
+Ads in the Google Ads Transparency Center, by advertiser id or by domain or name.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**advertiser_id** | Option<**String**> | Advertiser id. Give this or `query`. |  |
+**query** | Option<**String**> | Domain or advertiser name. Give this or `advertiser_id`. |  |
+**region** | Option<**String**> | Country the ads were shown in, e.g. `US`; `anywhere` for all. |  |[default to US]
+**platform** | Option<**String**> | Google product the ads ran on: `SEARCH`, `MAPS`, `PLAY`, `SHOPPING` or `YOUTUBE`. Checked but not applied yet: see `filters_applied`. |  |
+**format** | Option<**String**> | Ad format: `TEXT`, `IMAGE` or `VIDEO`. Applied to the returned page. |  |
+**start_date** | Option<**String**> | Only ads still running on or after this day (YYYY-MM-DD). |  |
+**end_date** | Option<**String**> | Only ads first shown on or before this day (YYYY-MM-DD). |  |
+**political** | Option<**bool**> | Only political ads. Accepted but not applied yet. |  |[default to false]
+**num** | Option<**i64**> | Most ads to return, 1-100. |  |[default to 40]
+**cursor** | Option<**String**> | `next_page_token` of the previous page. |  |
+**prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
+**x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
+**idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
+**r#async** | Option<**bool**> | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper. |  |
+**async_wait** | Option<**i64**> | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper. |  |
+**callback_url** | Option<**String**> | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper. |  |
+**idempotency_key2** | Option<**String**> | Query form of `Idempotency-Key`. Not sent to the scraper. |  |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## google_search_advertisers
+
+> serde_json::Value google_search_advertisers(query, region, num, num_domains, country, cursor, fuzzy, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+Search advertisers
+
+Find advertisers and domains in the Google Ads Transparency Center by name.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**query** | **String** | Advertiser name or domain, at least 2 characters. | [required] |
+**region** | Option<**String**> | Country the ads were shown in, e.g. `US`; `anywhere` for all. |  |[default to US]
+**num** | Option<**i64**> | Most advertisers to return. |  |[default to 10]
+**num_domains** | Option<**i64**> | Most domains to return. |  |[default to 10]
+**country** | Option<**String**> | Only advertisers based in this country (two-letter code). |  |
+**cursor** | Option<**String**> | `next_page_token` of the previous page. |  |
+**fuzzy** | Option<**bool**> | Also return misspelled and look-alike names. Costs three lookups. |  |[default to false]
+**prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
+**x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
+**idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
+**r#async** | Option<**bool**> | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper. |  |
+**async_wait** | Option<**i64**> | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper. |  |
+**callback_url** | Option<**String**> | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper. |  |
+**idempotency_key2** | Option<**String**> | Query form of `Idempotency-Key`. Not sent to the scraper. |  |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## google_search_google_images
 
-> serde_json::Value google_search_google_images(q, gl, hl, tbs, imgsz, imgcolor, imgtype, safe, page, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_search_google_images(q, gl, hl, tbs, imgsz, imgcolor, imgtype, safe, page, results, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Search Google Images
 
 Search Google Images for visual content.
@@ -1251,6 +1486,7 @@ Name | Type | Description  | Required | Notes
 **imgtype** | Option<**String**> | Image type: face, photo, clipart |  |
 **safe** | Option<**String**> | Safe search |  |[default to off]
 **page** | Option<**i64**> | Page number |  |[default to 0]
+**results** | Option<**i64**> | Most images to return, 1-500. |  |[default to 100]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1448,9 +1684,54 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## google_search_google_trends
+
+> serde_json::Value google_search_google_trends(q, data_type, geo, date, cat, gprop, region, language, tz, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+Search Google Trends
+
+One endpoint for every kind of Google Trends data: pick interest over time, interest by region or related queries with `data_type`.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**q** | **String** | Search term(s). Up to 5 comma-separated terms for TIMESERIES / GEO_MAP; single term for GEO_MAP_0 / RELATED_TOPICS / RELATED_QUERIES. Also accepts a topic MID. | [required] |
+**data_type** | Option<**String**> | Dispatch on: TIMESERIES (interest over time), GEO_MAP (compared breakdown, multi-query), GEO_MAP_0 (interest by region, single query), RELATED_TOPICS (top + rising topics; currently not available), RELATED_QUERIES (top + rising queries). |  |[default to TIMESERIES]
+**geo** | Option<**String**> | Country / region code (e.g. US, GB, US-CA). |  |[default to ]
+**date** | Option<**String**> | Time range. |  |[default to today 12-m]
+**cat** | Option<**i64**> | Category filter ID (0 = all). |  |[default to 0]
+**gprop** | Option<**String**> | Property filter: \"\" (web), \"images\", \"news\", \"froogle\", \"youtube\". |  |[default to ]
+**region** | Option<**String**> | Geo resolution for GEO_MAP / GEO_MAP_0: COUNTRY / REGION / DMA / CITY. Omit to use the widget's own default. |  |
+**language** | Option<**String**> | Alias for `hl`. Defaults to en-US. |  |
+**tz** | Option<**String**> | Timezone offset in minutes. |  |[default to 0]
+**prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
+**x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
+**idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
+**r#async** | Option<**bool**> | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper. |  |
+**async_wait** | Option<**i64**> | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper. |  |
+**callback_url** | Option<**String**> | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper. |  |
+**idempotency_key2** | Option<**String**> | Query form of `Idempotency-Key`. Not sent to the scraper. |  |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## google_search_google_videos
 
-> serde_json::Value google_search_google_videos(q, gl, hl, tbs, safe, page, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_search_google_videos(q, gl, hl, tbs, safe, page, domain, location, uule, lr, nfpr, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Search Google Videos
 
 Search Google for video results.
@@ -1466,6 +1747,11 @@ Name | Type | Description  | Required | Notes
 **tbs** | Option<**String**> | Time filter (e.g. qdr:d) |  |
 **safe** | Option<**String**> | Safe search |  |[default to off]
 **page** | Option<**i64**> | Page number |  |[default to 0]
+**domain** | Option<**String**> | Google domain to search. |  |[default to google.com]
+**location** | Option<**String**> | Place to search from. |  |
+**uule** | Option<**String**> | Google's own encoded location. |  |
+**lr** | Option<**String**> | Only results in these languages, e.g. `lang_en`. |  |
+**nfpr** | Option<**i64**> | `1` turns off results for a corrected spelling. |  |[default to 0]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1588,7 +1874,7 @@ Name | Type | Description  | Required | Notes
 
 ## google_search_products
 
-> serde_json::Value google_search_products(q, gl, min_price, max_price, sort_by, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_search_products(q, gl, min_price, max_price, sort_by, hl, domain, lr, page, start, free_shipping, on_sale, safe, nfpr, tbs, shoprs, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Search products
 
 ### Parameters
@@ -1601,6 +1887,17 @@ Name | Type | Description  | Required | Notes
 **min_price** | Option<**i64**> | Minimum price |  |
 **max_price** | Option<**i64**> | Maximum price; below `min_price` is a 422 |  |
 **sort_by** | Option<**String**> | price_low | price_high | rating |  |
+**hl** | Option<**String**> | Language of the results. |  |[default to en]
+**domain** | Option<**String**> | Google domain to search. |  |[default to google.com]
+**lr** | Option<**String**> | Only results in these languages, e.g. `lang_en`. |  |
+**page** | Option<**i64**> | Page number, starting at 0. |  |
+**start** | Option<**i64**> | Number of results to skip. |  |
+**free_shipping** | Option<**bool**> | Only products with free shipping. |  |[default to false]
+**on_sale** | Option<**bool**> | Only products on sale. |  |[default to false]
+**safe** | Option<**String**> | SafeSearch: `active` or `off`. |  |[default to off]
+**nfpr** | Option<**i64**> | `1` turns off results for a corrected spelling. |  |[default to 0]
+**tbs** | Option<**String**> | Google's own advanced filter string. |  |
+**shoprs** | Option<**String**> | Google's own token for a set of filters, from a filter link. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -1702,9 +1999,51 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## google_trending_now
+
+> serde_json::Value google_trending_now(geo, hours, category, status, sort, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+Trending now
+
+Searches trending right now in a country, with the filters of Google Trends.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**geo** | Option<**String**> | Country code (e.g. `US`, `LT`, `GB`). |  |[default to US]
+**hours** | Option<**i64**> | Look-back window in hours. Google's UI supports 4, 24, 48, 168. Passed to Google, which currently ignores this filter. |  |[default to 24]
+**category** | Option<**String**> | Category filter. Accepts Google's letter codes (`b` business, `e` entertainment, `m` health, `t` sci/tech, `s` sports, `h` top stories) or the friendly aliases (`business`, `entertainment`, `health`, `sci_tech`/`technology`, `sports`, `top_stories`). `all` (default) returns every category. |  |[default to all]
+**status** | Option<**String**> | Trend state. `active` keeps only entries with a non-zero search volume (still surging); `all` (default) returns every entry including ended ones. |  |[default to all]
+**sort** | Option<**String**> | Sort order. `relevance` (default) keeps Google's ordering; `search_volume` orders by parsed traffic descending; `title` sorts alphabetically; `recency` falls back to relevance when the feed omits publication timestamps. |  |[default to relevance]
+**hl** | Option<**String**> | Language code. |  |[default to en-US]
+**prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
+**x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
+**idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
+**r#async** | Option<**bool**> | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper. |  |
+**async_wait** | Option<**i64**> | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper. |  |
+**callback_url** | Option<**String**> | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper. |  |
+**idempotency_key2** | Option<**String**> | Query form of `Idempotency-Key`. Not sent to the scraper. |  |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## google_trending_searches
 
-> serde_json::Value google_trending_searches(geo, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value google_trending_searches(geo, hl, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Trending searches
 
 ### Parameters
@@ -1713,6 +2052,7 @@ Trending searches
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **geo** | Option<**String**> |  |  |[default to US]
+**hl** | Option<**String**> |  |  |[default to en-US]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |

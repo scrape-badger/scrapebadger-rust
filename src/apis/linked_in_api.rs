@@ -830,7 +830,7 @@ pub async fn linkedin_search_linkedin_jobs(configuration: &configuration::Config
 }
 
 /// Resolve a name to LinkedIn ids (job-search ``geo_id`` / ``company_id`` helper).
-pub async fn linkedin_suggest_location_geo_ids(configuration: &configuration::Configuration, query: &str, r#type: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LinkedinSuggestLocationGeoIdsError>> {
+pub async fn linkedin_suggest_location_geo_ids(configuration: &configuration::Configuration, query: &str, r#type: Option<&str>, country: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<LinkedinSuggestLocationGeoIdsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -841,6 +841,9 @@ pub async fn linkedin_suggest_location_geo_ids(configuration: &configuration::Co
     local_var_req_builder = local_var_req_builder.query(&[("query", &query.to_string())]);
     if let Some(ref local_var_str) = r#type {
         local_var_req_builder = local_var_req_builder.query(&[("type", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = country {
+        local_var_req_builder = local_var_req_builder.query(&[("country", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);

@@ -595,7 +595,7 @@ pub async fn vinted_read_vinted_mobile_data(configuration: &configuration::Confi
 }
 
 /// Search Vinted brands.
-pub async fn vinted_search_brands(configuration: &configuration::Configuration, keyword: &str, market: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BrandsResponse, Error<VintedSearchBrandsError>> {
+pub async fn vinted_search_brands(configuration: &configuration::Configuration, keyword: &str, market: Option<&str>, per_page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<models::BrandsResponse, Error<VintedSearchBrandsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -606,6 +606,9 @@ pub async fn vinted_search_brands(configuration: &configuration::Configuration, 
     local_var_req_builder = local_var_req_builder.query(&[("keyword", &keyword.to_string())]);
     if let Some(ref local_var_str) = market {
         local_var_req_builder = local_var_req_builder.query(&[("market", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = per_page {
+        local_var_req_builder = local_var_req_builder.query(&[("per_page", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);

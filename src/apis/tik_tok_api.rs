@@ -478,7 +478,7 @@ pub async fn tiktok_general_search(configuration: &configuration::Configuration,
 }
 
 /// Get replies to a TikTok comment (best-effort).
-pub async fn tiktok_get_comment_replies(configuration: &configuration::Configuration, comment_id: &str, video_id: &str, region: Option<&str>, count: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokGetCommentRepliesError>> {
+pub async fn tiktok_get_comment_replies(configuration: &configuration::Configuration, comment_id: &str, video_id: &str, region: Option<&str>, count: Option<i64>, cursor: Option<&str>, username: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokGetCommentRepliesError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -495,6 +495,9 @@ pub async fn tiktok_get_comment_replies(configuration: &configuration::Configura
     }
     if let Some(ref local_var_str) = cursor {
         local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = username {
+        local_var_req_builder = local_var_req_builder.query(&[("username", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -545,7 +548,7 @@ pub async fn tiktok_get_comment_replies(configuration: &configuration::Configura
 }
 
 /// Get top-level comments on a TikTok video.
-pub async fn tiktok_get_comments(configuration: &configuration::Configuration, video_id: &str, region: Option<&str>, count: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokGetCommentsError>> {
+pub async fn tiktok_get_comments(configuration: &configuration::Configuration, video_id: &str, region: Option<&str>, count: Option<i64>, cursor: Option<&str>, username: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokGetCommentsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -561,6 +564,9 @@ pub async fn tiktok_get_comments(configuration: &configuration::Configuration, v
     }
     if let Some(ref local_var_str) = cursor {
         local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = username {
+        local_var_req_builder = local_var_req_builder.query(&[("username", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -1194,7 +1200,7 @@ pub async fn tiktok_get_oembed_metadata(configuration: &configuration::Configura
 }
 
 /// Get TikTok's related videos for a given video.
-pub async fn tiktok_get_related_videos(configuration: &configuration::Configuration, video_id: &str, region: Option<&str>, count: Option<i64>, cursor: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokGetRelatedVideosError>> {
+pub async fn tiktok_get_related_videos(configuration: &configuration::Configuration, video_id: &str, region: Option<&str>, count: Option<i64>, cursor: Option<&str>, username: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokGetRelatedVideosError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1210,6 +1216,9 @@ pub async fn tiktok_get_related_videos(configuration: &configuration::Configurat
     }
     if let Some(ref local_var_str) = cursor {
         local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = username {
+        local_var_req_builder = local_var_req_builder.query(&[("username", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -1386,7 +1395,7 @@ pub async fn tiktok_get_tiktok_ad_detail(configuration: &configuration::Configur
 }
 
 /// Get subtitle/caption tracks for a TikTok video.
-pub async fn tiktok_get_transcript(configuration: &configuration::Configuration, video_id: &str, region: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokGetTranscriptError>> {
+pub async fn tiktok_get_transcript(configuration: &configuration::Configuration, video_id: &str, region: Option<&str>, username: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<TiktokGetTranscriptError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -1396,6 +1405,9 @@ pub async fn tiktok_get_transcript(configuration: &configuration::Configuration,
 
     if let Some(ref local_var_str) = region {
         local_var_req_builder = local_var_req_builder.query(&[("region", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = username {
+        local_var_req_builder = local_var_req_builder.query(&[("username", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
