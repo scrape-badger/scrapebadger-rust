@@ -26,6 +26,9 @@ pub struct WebPreset {
     /// The recommended settings, or null when there is no preset.
     #[serde(rename = "preset", deserialize_with = "Option::deserialize")]
     pub preset: Option<Box<models::WebPresetSettings>>,
+    /// What a request that renders runs on instead, on a host whose preset is a plain request; null when nothing special is known.
+    #[serde(rename = "rendering", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub rendering: Option<Option<Box<models::WebPresetSettings>>>,
     /// Share of recent requests with this preset that returned the page (0 to 1), or null when there were too few.
     #[serde(rename = "success_rate", deserialize_with = "Option::deserialize")]
     pub success_rate: Option<f64>,
@@ -42,6 +45,7 @@ impl WebPreset {
             mode,
             locked,
             preset: if let Some(x) = preset {Some(Box::new(x))} else {None},
+            rendering: None,
             success_rate,
             requests,
         }
