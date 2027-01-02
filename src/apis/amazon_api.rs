@@ -689,7 +689,7 @@ pub async fn amazon_get_seller_profile(configuration: &configuration::Configurat
 }
 
 /// Products listed in a seller's storefront.
-pub async fn amazon_get_seller_storefront_products(configuration: &configuration::Configuration, seller_id: &str, domain: Option<&str>, page: Option<i64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AmazonGetSellerStorefrontProductsError>> {
+pub async fn amazon_get_seller_storefront_products(configuration: &configuration::Configuration, seller_id: &str, domain: Option<&str>, page: Option<i64>, min_price: Option<f64>, max_price: Option<f64>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<AmazonGetSellerStorefrontProductsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -702,6 +702,12 @@ pub async fn amazon_get_seller_storefront_products(configuration: &configuration
     }
     if let Some(ref local_var_str) = page {
         local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = min_price {
+        local_var_req_builder = local_var_req_builder.query(&[("min_price", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = max_price {
+        local_var_req_builder = local_var_req_builder.query(&[("max_price", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);

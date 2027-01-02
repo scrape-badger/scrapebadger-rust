@@ -362,7 +362,7 @@ Name | Type | Description  | Required | Notes
 
 ## amazon_get_seller_storefront_products
 
-> serde_json::Value amazon_get_seller_storefront_products(seller_id, domain, page, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value amazon_get_seller_storefront_products(seller_id, domain, page, min_price, max_price, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Get seller storefront products
 
 Products listed in a seller's storefront.
@@ -374,7 +374,9 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **seller_id** | **String** |  | [required] |
 **domain** | Option<**String**> |  |  |[default to com]
-**page** | Option<**i64**> |  |  |[default to 1]
+**page** | Option<**i64**> | Page number, up to 170: Amazon repeats the last page after that. A page past the end of a shorter storefront has no products and is not billed. |  |[default to 1]
+**min_price** | Option<**f64**> | Lowest price, to the cent, in the marketplace's currency. Read a storefront of more than 170 pages in price ranges. |  |
+**max_price** | Option<**f64**> | Highest price, to the cent, in the marketplace's currency. |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
