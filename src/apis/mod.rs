@@ -122,6 +122,7 @@ pub mod gumtree_api;
 pub mod idealista_api;
 pub mod immobiliare_api;
 pub mod instagram_api;
+pub mod kayak_api;
 pub mod leboncoin_api;
 pub mod linked_in_api;
 pub mod loop_net_api;
