@@ -182,6 +182,8 @@ docs/KayakFlightOffer.md
 docs/KayakFlightSearch.md
 docs/KayakFlightSegment.md
 docs/KayakHotel.md
+docs/KayakHotelCalendar.md
+docs/KayakHotelCalendarDay.md
 docs/KayakHotelDetails.md
 docs/KayakHotelFilters.md
 docs/KayakHotelOffer.md
@@ -510,6 +512,8 @@ src/models/kayak_flight_offer.rs
 src/models/kayak_flight_search.rs
 src/models/kayak_flight_segment.rs
 src/models/kayak_hotel.rs
+src/models/kayak_hotel_calendar.rs
+src/models/kayak_hotel_calendar_day.rs
 src/models/kayak_hotel_details.rs
 src/models/kayak_hotel_filters.rs
 src/models/kayak_hotel_offer.rs

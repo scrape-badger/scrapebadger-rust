@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**kayak_get_car_price_calendar**](KayakApi.md#kayak_get_car_price_calendar) | **GET** /v1/kayak/cars/calendar | Get car price calendar
 [**kayak_get_flight_price_calendar**](KayakApi.md#kayak_get_flight_price_calendar) | **GET** /v1/kayak/flights/calendar | Get flight price calendar
 [**kayak_get_hotel**](KayakApi.md#kayak_get_hotel) | **GET** /v1/kayak/hotels/{hotel_id} | Get hotel
+[**kayak_get_hotel_calendar**](KayakApi.md#kayak_get_hotel_calendar) | **GET** /v1/kayak/hotels/calendar | Get hotel calendar
 [**kayak_get_hotel_rates**](KayakApi.md#kayak_get_hotel_rates) | **GET** /v1/kayak/hotels/{hotel_id}/rates | Get hotel rates
 [**kayak_get_hotel_reviews**](KayakApi.md#kayak_get_hotel_reviews) | **GET** /v1/kayak/hotels/{hotel_id}/reviews | Get hotel reviews
 [**kayak_kayak_scraper_health_check**](KayakApi.md#kayak_kayak_scraper_health_check) | **GET** /v1/kayak/health | Kayak scraper health check
@@ -207,6 +208,44 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::KayakHotelDetails**](KayakHotelDetails.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## kayak_get_hotel_calendar
+
+> models::KayakHotelCalendar kayak_get_hotel_calendar(destination, market, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+Get hotel calendar
+
+Which days of the coming year are low, medium or high for hotels in a city, as Kayak rates them. Levels only, no prices, and only for the days Kayak has rated: usually 100 to 340 of them, depending on the city and the market. 5 credits; empty results free.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**destination** | **String** | A city: a `place_id` of `/v1/kayak/places` such as `city:28501`, or a name such as `London`, for which the first match is taken. Kayak has no such calendar for a region, an airport or a landmark. | [required] |
+**market** | Option<**String**> | The country site to ask, as a two-letter code: each has a calendar of its own. All of them: `/v1/kayak/markets`. |  |[default to us]
+**prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
+**x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
+**idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
+**r#async** | Option<**bool**> | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper. |  |
+**async_wait** | Option<**i64**> | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper. |  |
+**callback_url** | Option<**String**> | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper. |  |
+**idempotency_key2** | Option<**String**> | Query form of `Idempotency-Key`. Not sent to the scraper. |  |
+
+### Return type
+
+[**models::KayakHotelCalendar**](KayakHotelCalendar.md)
 
 ### Authorization
 
