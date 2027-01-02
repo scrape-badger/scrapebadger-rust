@@ -66,7 +66,7 @@ Name | Type | Description  | Required | Notes
 
 ## ebay_completed_sold_listings
 
-> serde_json::Value ebay_completed_sold_listings(query, seller, domain, category_id, page, per_page, sort_by, condition, min_price, max_price, location, language, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value ebay_completed_sold_listings(query, seller, domain, category_id, page, per_page, sort_by, condition, min_price, max_price, location, language, seller_type, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Completed / sold listings
 
 Search completed/sold listings — eBay's sold-price history.  Pass ``query``, ``seller`` or both. ``seller`` alone returns everything that seller sold, page by page, with no keyword needed.  eBay pads a short result set with \"results matching fewer words\" and counts only the exact ones in ``pagination.total_results``. Results come back in eBay's own ranking order with the exact matches first, and each one carries ``exact_match`` (true/false) so a price series can be built without parsing titles. An empty ``results`` with ``total_results: 0`` is eBay's own answer and costs 0 credits — a fetch failure is never a 200.  ``price`` is what the listing sold for, including the market's buyer-protection fee, as a local buyer sees it. It is ``null`` on one shape: an auction that also accepted offers (``bids`` set). eBay's sold index answers those with either the listing's start/Buy-It-Now price or the price it sold at, varying between identical requests with nothing to say which, so no number there is trustworthy — ``/v1/ebay/items/{item_id}`` carries the winning bid for them (before the fee). A listing that closed purely on an accepted Best Offer prices normally: eBay's sold index carries the listed price for it, not the accepted amount, so ``price`` is the listed one. ``/v1/ebay/items/{item_id}`` carries the accepted amount where eBay's item page publishes it (``best_offer_accepted``, ``price``, ``original_price``).
@@ -88,6 +88,7 @@ Name | Type | Description  | Required | Notes
 **max_price** | Option<**f64**> |  |  |
 **location** | Option<**String**> | domestic|worldwide |  |
 **language** | Option<**String**> | english|japanese|chinese|korean |  |
+**seller_type** | Option<**String**> | private|business: only sellers of that kind, as registered with eBay (UK and EU sellers) |  |
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |
@@ -511,7 +512,7 @@ Name | Type | Description  | Required | Notes
 
 ## ebay_search_listings
 
-> serde_json::Value ebay_search_listings(query, domain, category_id, page, per_page, sort_by, condition, buying_format, min_price, max_price, free_shipping, location, language, postal_code, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
+> serde_json::Value ebay_search_listings(query, domain, category_id, page, per_page, sort_by, condition, buying_format, min_price, max_price, free_shipping, location, language, postal_code, seller_type, include_seller_type, prefer, x_callback_url, idempotency_key, r#async, async_wait, callback_url, idempotency_key2)
 Search listings
 
 Search an eBay marketplace for active listings.
@@ -535,6 +536,8 @@ Name | Type | Description  | Required | Notes
 **location** | Option<**String**> | domestic|worldwide |  |
 **language** | Option<**String**> | english|japanese|chinese|korean |  |
 **postal_code** | Option<**String**> | Buyer's postal code, in the marketplace's own country, that delivery is priced for |  |
+**seller_type** | Option<**String**> | private|business: only sellers of that kind, as registered with eBay (UK and EU sellers) |  |
+**include_seller_type** | Option<**bool**> | Fill each result's seller_type, which eBay does not print on every marketplace. Takes a few seconds longer |  |[default to false]
 **prefer** | Option<**String**> | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. |  |
 **x_callback_url** | Option<**String**> | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. |  |
 **idempotency_key** | Option<**String**> | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. |  |

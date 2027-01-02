@@ -200,7 +200,7 @@ pub async fn ebay_browse_a_category(configuration: &configuration::Configuration
 }
 
 /// Search completed/sold listings — eBay's sold-price history.  Pass ``query``, ``seller`` or both. ``seller`` alone returns everything that seller sold, page by page, with no keyword needed.  eBay pads a short result set with \"results matching fewer words\" and counts only the exact ones in ``pagination.total_results``. Results come back in eBay's own ranking order with the exact matches first, and each one carries ``exact_match`` (true/false) so a price series can be built without parsing titles. An empty ``results`` with ``total_results: 0`` is eBay's own answer and costs 0 credits — a fetch failure is never a 200.  ``price`` is what the listing sold for, including the market's buyer-protection fee, as a local buyer sees it. It is ``null`` on one shape: an auction that also accepted offers (``bids`` set). eBay's sold index answers those with either the listing's start/Buy-It-Now price or the price it sold at, varying between identical requests with nothing to say which, so no number there is trustworthy — ``/v1/ebay/items/{item_id}`` carries the winning bid for them (before the fee). A listing that closed purely on an accepted Best Offer prices normally: eBay's sold index carries the listed price for it, not the accepted amount, so ``price`` is the listed one. ``/v1/ebay/items/{item_id}`` carries the accepted amount where eBay's item page publishes it (``best_offer_accepted``, ``price``, ``original_price``).
-pub async fn ebay_completed_sold_listings(configuration: &configuration::Configuration, query: Option<&str>, seller: Option<&str>, domain: Option<&str>, category_id: Option<&str>, page: Option<i64>, per_page: Option<i64>, sort_by: Option<&str>, condition: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, location: Option<&str>, language: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EbayCompletedSoldListingsError>> {
+pub async fn ebay_completed_sold_listings(configuration: &configuration::Configuration, query: Option<&str>, seller: Option<&str>, domain: Option<&str>, category_id: Option<&str>, page: Option<i64>, per_page: Option<i64>, sort_by: Option<&str>, condition: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, location: Option<&str>, language: Option<&str>, seller_type: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EbayCompletedSoldListingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -243,6 +243,9 @@ pub async fn ebay_completed_sold_listings(configuration: &configuration::Configu
     }
     if let Some(ref local_var_str) = language {
         local_var_req_builder = local_var_req_builder.query(&[("language", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = seller_type {
+        local_var_req_builder = local_var_req_builder.query(&[("seller_type", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
@@ -916,7 +919,7 @@ pub async fn ebay_search_by_image(configuration: &configuration::Configuration, 
 }
 
 /// Search an eBay marketplace for active listings.
-pub async fn ebay_search_listings(configuration: &configuration::Configuration, query: &str, domain: Option<&str>, category_id: Option<&str>, page: Option<i64>, per_page: Option<i64>, sort_by: Option<&str>, condition: Option<&str>, buying_format: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, free_shipping: Option<bool>, location: Option<&str>, language: Option<&str>, postal_code: Option<&str>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EbaySearchListingsError>> {
+pub async fn ebay_search_listings(configuration: &configuration::Configuration, query: &str, domain: Option<&str>, category_id: Option<&str>, page: Option<i64>, per_page: Option<i64>, sort_by: Option<&str>, condition: Option<&str>, buying_format: Option<&str>, min_price: Option<f64>, max_price: Option<f64>, free_shipping: Option<bool>, location: Option<&str>, language: Option<&str>, postal_code: Option<&str>, seller_type: Option<&str>, include_seller_type: Option<bool>, prefer: Option<&str>, x_callback_url: Option<&str>, idempotency_key: Option<&str>, r#async: Option<bool>, async_wait: Option<i64>, callback_url: Option<&str>, idempotency_key2: Option<&str>) -> Result<serde_json::Value, Error<EbaySearchListingsError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
@@ -963,6 +966,12 @@ pub async fn ebay_search_listings(configuration: &configuration::Configuration, 
     }
     if let Some(ref local_var_str) = postal_code {
         local_var_req_builder = local_var_req_builder.query(&[("postal_code", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = seller_type {
+        local_var_req_builder = local_var_req_builder.query(&[("seller_type", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = include_seller_type {
+        local_var_req_builder = local_var_req_builder.query(&[("include_seller_type", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = r#async {
         local_var_req_builder = local_var_req_builder.query(&[("async", &local_var_str.to_string())]);
